@@ -1,0 +1,14 @@
+need to create a table batch_year columns name should be.
+
+year_id, title, slug, code, created_at
+
+
+and configure admin also need functions to export data in json file when create new data or delete data
+
+need some default data is:
+
+
+title: Fist Year, Slug: make form name, code: 1st
+title: Second Year, Slug: make form name, code: 2nd
+title: Third Year, Slug: make form name, code: 3rd
+title: Fourth Year, Slug: make form name, code: 4th

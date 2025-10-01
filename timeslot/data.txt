@@ -1,0 +1,1 @@
+make viewset for day app and urls 

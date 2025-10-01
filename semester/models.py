@@ -1,0 +1,15 @@
+from django.db import models
+from django.utils.text import slugify
+
+class Semester(models.Model):
+    semester_id = models.AutoField(primary_key=True)
+    title = models.CharField(max_length=100)
+    slug = models.SlugField(max_length=100, unique=True, blank=True)
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            self.slug = slugify(self.title)
+        super(Semester, self).save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title

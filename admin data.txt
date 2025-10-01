@@ -1,0 +1,3 @@
+user: admin
+email: azadkh92558@gmail.com
+pass: azad1234

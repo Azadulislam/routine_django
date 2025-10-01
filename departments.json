@@ -1,0 +1,34 @@
+[
+    {
+        "department_id": 2,
+        "department_name": "Computer science and Engineering",
+        "slug": "computer-science-and-engineering",
+        "department_code": "CSE",
+        "status": "Active",
+        "created_at": "2025-09-17 09:56:57.863469+00:00"
+    },
+    {
+        "department_id": 3,
+        "department_name": "Civil Engineering",
+        "slug": "civil-engineering",
+        "department_code": "CE",
+        "status": "Active",
+        "created_at": "2025-09-17 09:56:57.889800+00:00"
+    },
+    {
+        "department_id": 4,
+        "department_name": "Electronics and Electronics Engineering",
+        "slug": "electronics-and-electronics-engineering",
+        "department_code": "EEE",
+        "status": "Active",
+        "created_at": "2025-09-17 09:56:57.898589+00:00"
+    },
+    {
+        "department_id": 5,
+        "department_name": "Department of Business Administration",
+        "slug": "department-of-business-administration",
+        "department_code": "DBA",
+        "status": "Active",
+        "created_at": "2025-09-17 09:56:57.906983+00:00"
+    }
+]

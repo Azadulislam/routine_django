@@ -1,0 +1,1 @@
+in modal for this app for status we need to show options as status which statues type is department can you do it in modals directly

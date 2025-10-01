@@ -1,0 +1,14 @@
+need to get corresponding teacher of the course and need to check that if that teacher is taken in any others routine for same timeslots
+
+and send response of them like 
+
+
+{
+    id:
+    name: 
+    ... all courese data
+    status: (if coresponding teacher is availe or not in this time slot)
+    teachers: teachers for that course
+}
+
+do this in efficient 

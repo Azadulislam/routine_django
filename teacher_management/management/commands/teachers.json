@@ -1,0 +1,26 @@
+[
+    {
+        "first_name": "John",
+        "last_name": "Doe",
+        "code": "JD001",
+        "email": "john.doe@example.com",
+        "phone": "123-456-7890",
+        "title": "Professor",
+        "department": "Computer Science and Engineering",
+        "hire_date": "2020-08-15",
+        "status": "Active",
+        "courses": ["Database Systems", "Data Communication"]
+    },
+    {
+        "first_name": "Jane",
+        "last_name": "Smith",
+        "code": "JS002",
+        "email": "jane.smith@example.com",
+        "phone": "987-654-3210",
+        "title": "Assistant Professor",
+        "department": "Civil Engineering",
+        "hire_date": "2021-09-01",
+        "status": "Active",
+        "courses": ["Web Based Application Lab/Project", "Mathematics-V"]
+    }
+]

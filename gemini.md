@@ -1,0 +1,1 @@
+this project uses django signals to export data to json files in the `settings.DATA_CACHE_DIR` directory.

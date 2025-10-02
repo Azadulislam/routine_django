@@ -1,4 +1,5 @@
 from batch_year.serializers import YearListSerializer
+from course.models import Course
 from course.serializers import CourseSerializer
 from rest_framework import serializers
 from .models import Routine, RoutineData
@@ -7,17 +8,39 @@ from departments.serializers import DepartmentListSerializer
 from batch.serializers import BatchSerializer
 from status.serializers import StatusSerializer
 from teacher_management.models import Teacher
+from teacher_management.serializers import TeacherSerializer
+
+class CourseCodeSerializer(CourseSerializer):
+    course_code = serializers.CharField(source='code')
+
+    class Meta(CourseSerializer.Meta):
+        fields = ('id', 'name', 'course_code', 'credit_hours', 'slug', 'credit', 'created_at', 'updated_at', 'teachers', 'status')
+
+class TeacherCodeSerializer(TeacherSerializer):
+    teacher_code = serializers.CharField(source='code')
+
+    class Meta(TeacherSerializer.Meta):
+        fields = ('teacher_id', 'first_name', 'last_name', 'teacher_code', 'slug', 'status')
 
 class RoutineDataSerializer(serializers.ModelSerializer):
-    teacher = serializers.SlugRelatedField(
-        queryset=Teacher.objects.all(),
-        slug_field='slug'
-    )
+    teacher = TeacherSerializer()
     routine = serializers.SlugRelatedField(
         queryset=Routine.objects.all(),
         slug_field='slug'
     )
     course = CourseSerializer()
+
+    class Meta:
+        model = RoutineData
+        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine')
+
+class RoutineDataListSerializer(serializers.ModelSerializer):
+    teacher = TeacherCodeSerializer()
+    routine = serializers.SlugRelatedField(
+        queryset=Routine.objects.all(),
+        slug_field='slug'
+    )
+    course = CourseCodeSerializer()
 
     class Meta:
         model = RoutineData
@@ -41,8 +64,26 @@ class RoutineListSerializer(serializers.ModelSerializer):
     year = YearListSerializer()
     semester = SemesterSerializer()
     status = StatusSerializer()
-    routine_data = RoutineDataSerializer(many=True, read_only=True)
+    routine_data = RoutineDataListSerializer(many=True, read_only=True)
 
     class Meta:
         model = Routine
         fields = ('name', 'slug', 'department', 'batch', 'year', 'semester', 'status', 'routine_data', 'created_at', 'updated_at')
+
+
+class SaveRoutineDataSerializer(serializers.ModelSerializer):
+    teacher = serializers.SlugRelatedField(
+        queryset=Teacher.objects.all(),
+        slug_field='slug'
+    )
+    routine = serializers.SlugRelatedField(
+        queryset=Routine.objects.all(),
+        slug_field='slug'
+    )
+    course = serializers.PrimaryKeyRelatedField(
+        queryset=Course.objects.all()
+    )
+
+    class Meta:
+        model = RoutineData
+        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine')

@@ -1,8 +1,9 @@
 from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from teacher_management.models import Teacher
 from .models import Routine, RoutineData
-from .serializers import RoutineRoomDataSerializer
+from .serializers import RoutineRoomDataSerializer, SaveRoutineDataSerializer
 from .serializers import RoutineSerializer, RoutineListSerializer, RoutineDataSerializer # Import RoutineListSerializer
 
 class RoutineViewSet(viewsets.ModelViewSet):
@@ -30,7 +31,7 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
     def get_serializer_class(self):
         if self.action == 'list' or self.action == 'retrieve':
             return RoutineDataSerializer
-        return RoutineDataSerializer
+        return SaveRoutineDataSerializer
     
     @action(detail=False, methods=['post'])
     def save_room(self, request):

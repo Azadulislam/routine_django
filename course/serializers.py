@@ -9,10 +9,11 @@ class CourseSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Course
-        fields = ('id', 'name', 'code', 'slug', 'credit', 'created_at', 'updated_at', 'teachers', 'status')
+        fields = ('id', 'name', 'code', 'slug', 'credit', 'credit_hours', 'created_at', 'updated_at', 'teachers', 'status')
 
     def get_status(self, obj):
         timeslot_id = self.context.get('timeslot')
+        day_of_week = self.context.get('day_of_week')
         if not timeslot_id:
             return "Not Applicable"
 
@@ -21,7 +22,7 @@ class CourseSerializer(serializers.ModelSerializer):
 
         # Check if any of the teachers are already booked in the given timeslot
         for teacher in course_teachers:
-            if RoutineData.objects.filter(teacher=teacher, time_slot_id=timeslot_id).exists():
+            if RoutineData.objects.filter(teacher=teacher, time_slot_id=timeslot_id, day_of_week_id=day_of_week).exists():
                 return "Unavailable"
         
         return "Available"

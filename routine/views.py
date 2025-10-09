@@ -33,6 +33,27 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
             return RoutineDataSerializer
         return SaveRoutineDataSerializer
     
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        if serializer.is_valid():
+            # Check if routine data already exists
+            try:
+                existing = RoutineData.objects.get(
+                    day_of_week=serializer.validated_data['day_of_week'],
+                    time_slot=serializer.validated_data['time_slot'],
+                    routine=serializer.validated_data['routine']
+                )
+                # Update existing record
+                for attr, value in serializer.validated_data.items():
+                    setattr(existing, attr, value)
+                existing.save()
+                return Response(self.get_serializer(existing).data, status=200)
+            except RoutineData.DoesNotExist:
+                # Create new record
+                self.perform_create(serializer)
+                return Response(serializer.data, status=201)
+        return Response(serializer.errors, status=400)
+    
     @action(detail=False, methods=['post'])
     def save_room(self, request):
         serializer = RoutineRoomDataSerializer(data=request.data)
@@ -40,3 +61,20 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
             serializer.save()
             return Response(serializer.data, status=201)
         return Response(serializer.errors, status=400)
+    
+    @action(detail=False, methods=['delete'])
+    def delete_slot(self, request):
+        day_of_week = request.data.get('day_of_week')
+        time_slot = request.data.get('time_slot')
+        routine_slug = request.data.get('routine')
+        
+        try:
+            routine_data = RoutineData.objects.get(
+                day_of_week=day_of_week,
+                time_slot=time_slot,
+                routine__slug=routine_slug
+            )
+            routine_data.delete()
+            return Response({'message': 'Routine data deleted successfully'}, status=204)
+        except RoutineData.DoesNotExist:
+            return Response({'error': 'Routine data not found'}, status=404)

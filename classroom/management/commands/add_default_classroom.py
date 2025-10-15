@@ -36,7 +36,7 @@ class Command(BaseCommand):
             classroom, created = Classroom.objects.get_or_create(
                 room_number=room_number,
                 building=building,
-                defaults={'capacity': capacity, 'status': available_status, 'slug': slugify(classroom_slug), 'classroom_id': classroom_slug}
+                defaults={'capacity': capacity, 'status': available_status, 'slug': slugify(classroom_slug)}
             )
 
             if created:

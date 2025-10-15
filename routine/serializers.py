@@ -9,6 +9,7 @@ from batch.serializers import BatchSerializer
 from status.serializers import StatusSerializer
 from teacher_management.models import Teacher
 from teacher_management.serializers import TeacherSerializer
+from classroom.serializers import ClassroomListSerializer
 
 class CourseCodeSerializer(CourseSerializer):
     course_code = serializers.CharField(source='code')
@@ -29,10 +30,11 @@ class RoutineDataSerializer(serializers.ModelSerializer):
         slug_field='slug'
     )
     course = CourseSerializer()
+    room = ClassroomListSerializer()
 
     class Meta:
         model = RoutineData
-        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine')
+        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine', 'room')
 
 class RoutineDataListSerializer(serializers.ModelSerializer):
     teacher = TeacherCodeSerializer()
@@ -41,10 +43,11 @@ class RoutineDataListSerializer(serializers.ModelSerializer):
         slug_field='slug'
     )
     course = CourseCodeSerializer()
+    room = ClassroomListSerializer()
 
     class Meta:
         model = RoutineData
-        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine')
+        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine', 'room')
         
 class RoutineRoomDataSerializer(serializers.ModelSerializer):
     class Meta:
@@ -87,3 +90,12 @@ class SaveRoutineDataSerializer(serializers.ModelSerializer):
     class Meta:
         model = RoutineData
         fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine')
+
+class UpdateRoomSerializer(serializers.Serializer):
+    day_of_week = serializers.IntegerField()
+    time_slot = serializers.IntegerField()
+    routine = serializers.SlugRelatedField(
+        queryset=Routine.objects.all(),
+        slug_field='slug'
+    )
+    room = serializers.IntegerField(required=False, allow_null=True)

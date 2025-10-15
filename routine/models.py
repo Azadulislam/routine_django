@@ -59,7 +59,7 @@ class RoutineData(models.Model):
     class Meta:
         db_table = 'routine_data'
         ordering = ['routine', 'time_slot']
-        unique_together = ('routine', 'time_slot', 'room') # A room can only be used once per time slot within a routine
+        unique_together = ('routine', 'day_of_week', 'time_slot', 'room') # A room can only be used once per day and time slot within a routine
         verbose_name = "Routine Data"
         verbose_name_plural = "Routine Data"
 

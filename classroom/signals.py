@@ -4,6 +4,7 @@ from django.dispatch import receiver
 from .models import Classroom
 from django.core.serializers import serialize
 import os
+from django.conf import settings
 
 def export_classroom_data():
     classrooms = Classroom.objects.all()

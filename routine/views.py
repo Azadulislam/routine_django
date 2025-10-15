@@ -2,8 +2,9 @@ from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from teacher_management.models import Teacher
+from classroom.models import Classroom
 from .models import Routine, RoutineData
-from .serializers import RoutineRoomDataSerializer, SaveRoutineDataSerializer
+from .serializers import RoutineRoomDataSerializer, SaveRoutineDataSerializer, UpdateRoomSerializer
 from .serializers import RoutineSerializer, RoutineListSerializer, RoutineDataSerializer # Import RoutineListSerializer
 
 class RoutineViewSet(viewsets.ModelViewSet):
@@ -61,6 +62,40 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
             serializer.save()
             return Response(serializer.data, status=201)
         return Response(serializer.errors, status=400)
+    
+    @action(detail=False, methods=['put'])
+    def update_room(self, request):
+        serializer = UpdateRoomSerializer(data=request.data)
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=400)
+        
+        validated_data = serializer.validated_data
+        room = validated_data.get('room')
+        
+        # Validate room exists
+        if room and not Classroom.objects.filter(classroom_id=room).exists():
+            return Response({'error': 'Room not found'}, status=404)
+        
+        try:
+            routine_data = RoutineData.objects.get(
+                day_of_week=validated_data['day_of_week'],
+                time_slot=validated_data['time_slot'],
+                routine=validated_data['routine']
+            )
+            # Check if room is already occupied for this routine, day, and time slot (matches DB constraint)
+            if room and RoutineData.objects.filter(
+                routine=validated_data['routine'],
+                day_of_week=validated_data['day_of_week'],
+                time_slot=validated_data['time_slot'],
+                room_id=room
+            ).exclude(id=routine_data.id).exists():
+                return Response({'error': 'Room is already occupied for this day and time slot'}, status=400)
+            
+            routine_data.room_id = room
+            routine_data.save()
+            return Response({'message': 'Room updated successfully'}, status=200)
+        except RoutineData.DoesNotExist:
+            return Response({'error': 'Routine data not found'}, status=404)
     
     @action(detail=False, methods=['delete'])
     def delete_slot(self, request):

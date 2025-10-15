@@ -14,10 +14,14 @@ def export_status_to_json():
         status_data[status.type].append({
             'id': status.id,
             'title': status.title,
+            'type': status.type,
             'slug': status.slug,
             'description': status.description,
         })
 
+    # Create directory if it doesn't exist
+    os.makedirs(settings.DATA_CACHE_DIR, exist_ok=True)
+    
     with open(os.path.join(settings.DATA_CACHE_DIR, 'status.json'), 'w') as f:
         json.dump(status_data, f, indent=4)
 

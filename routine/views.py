@@ -3,6 +3,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from teacher_management.models import Teacher
 from classroom.models import Classroom
+from departments.models import Department
 from .models import Routine, RoutineData
 from .serializers import RoutineRoomDataSerializer, SaveRoutineDataSerializer, UpdateRoomSerializer
 from .serializers import RoutineSerializer, RoutineListSerializer, RoutineDataSerializer # Import RoutineListSerializer
@@ -113,3 +114,23 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
             return Response({'message': 'Routine data deleted successfully'}, status=204)
         except RoutineData.DoesNotExist:
             return Response({'error': 'Routine data not found'}, status=404)
+    
+    @action(detail=False, methods=['get'])
+    def filtered(self, request):
+        teacher = request.query_params.get('teacher')
+        department = request.query_params.get('department')
+        classroom = request.query_params.get('classroom')
+        
+        queryset = RoutineData.objects.all()
+        
+        if teacher:
+            queryset = queryset.filter(teacher__slug=teacher)
+        elif department:
+            queryset = queryset.filter(routine__department__slug=department)
+        elif classroom:
+            queryset = queryset.filter(room__slug=classroom)
+        else:
+            return Response([], status=200)
+        
+        serializer = RoutineDataSerializer(queryset, many=True)
+        return Response(serializer.data)

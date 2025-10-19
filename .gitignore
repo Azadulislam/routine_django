@@ -129,7 +129,6 @@ ehthumbs.db
 Thumbs.db
 
 # Project specific
-data_cache/
 media/
 staticfiles/
 static/

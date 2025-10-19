@@ -1,0 +1,46 @@
+[
+    {
+        "model": "classroom.classroom",
+        "pk": 4,
+        "fields": {
+            "room_number": "101",
+            "slug": "room_1-101",
+            "building": "1",
+            "capacity": 30,
+            "status": 23
+        }
+    },
+    {
+        "model": "classroom.classroom",
+        "pk": 1,
+        "fields": {
+            "room_number": "201",
+            "slug": "room_2-201",
+            "building": "2",
+            "capacity": 50,
+            "status": 23
+        }
+    },
+    {
+        "model": "classroom.classroom",
+        "pk": 2,
+        "fields": {
+            "room_number": "202",
+            "slug": "room_2-202",
+            "building": "2",
+            "capacity": 40,
+            "status": 23
+        }
+    },
+    {
+        "model": "classroom.classroom",
+        "pk": 3,
+        "fields": {
+            "room_number": "301",
+            "slug": "room_3-301",
+            "building": "3",
+            "capacity": 60,
+            "status": 23
+        }
+    }
+]

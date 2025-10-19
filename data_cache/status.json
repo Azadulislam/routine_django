@@ -1,0 +1,158 @@
+{
+    "teacher": [
+        {
+            "id": 24,
+            "title": "Active",
+            "type": "teacher",
+            "slug": "active-teacher",
+            "description": ""
+        },
+        {
+            "id": 25,
+            "title": "Inactive",
+            "type": "teacher",
+            "slug": "inactive-teacher",
+            "description": ""
+        },
+        {
+            "id": 26,
+            "title": "On Leave",
+            "type": "teacher",
+            "slug": "on-leave-teacher",
+            "description": ""
+        }
+    ],
+    "department": [
+        {
+            "id": 27,
+            "title": "Active",
+            "type": "department",
+            "slug": "active-department",
+            "description": ""
+        },
+        {
+            "id": 28,
+            "title": "Inactive",
+            "type": "department",
+            "slug": "inactive-department",
+            "description": ""
+        }
+    ],
+    "batch": [
+        {
+            "id": 29,
+            "title": "Active",
+            "type": "batch",
+            "slug": "active-batch",
+            "description": ""
+        },
+        {
+            "id": 30,
+            "title": "Passed",
+            "type": "batch",
+            "slug": "passed-batch",
+            "description": ""
+        }
+    ],
+    "class_room": [
+        {
+            "id": 31,
+            "title": "Available",
+            "type": "class_room",
+            "slug": "available-class_room",
+            "description": ""
+        },
+        {
+            "id": 32,
+            "title": "Occupied",
+            "type": "class_room",
+            "slug": "occupied-class_room",
+            "description": ""
+        }
+    ],
+    "day": [
+        {
+            "id": 33,
+            "title": "Available",
+            "type": "day",
+            "slug": "available-day",
+            "description": ""
+        },
+        {
+            "id": 34,
+            "title": "Unavailable",
+            "type": "day",
+            "slug": "unavailable-day",
+            "description": ""
+        },
+        {
+            "id": 35,
+            "title": "Weekend",
+            "type": "day",
+            "slug": "weekend-day",
+            "description": ""
+        }
+    ],
+    "time_slot": [
+        {
+            "id": 36,
+            "title": "Available",
+            "type": "time_slot",
+            "slug": "available-time_slot",
+            "description": ""
+        },
+        {
+            "id": 37,
+            "title": "Unavailable",
+            "type": "time_slot",
+            "slug": "unavailable-time_slot",
+            "description": ""
+        },
+        {
+            "id": 38,
+            "title": "Break",
+            "type": "time_slot",
+            "slug": "break-time_slot",
+            "description": ""
+        }
+    ],
+    "course": [
+        {
+            "id": 39,
+            "title": "Active",
+            "type": "course",
+            "slug": "active-course",
+            "description": ""
+        },
+        {
+            "id": 40,
+            "title": "Inactive",
+            "type": "course",
+            "slug": "inactive-course",
+            "description": ""
+        }
+    ],
+    "routine": [
+        {
+            "id": 41,
+            "title": "Draft",
+            "type": "routine",
+            "slug": "draft-routine",
+            "description": ""
+        },
+        {
+            "id": 42,
+            "title": "Published",
+            "type": "routine",
+            "slug": "published-routine",
+            "description": ""
+        },
+        {
+            "id": 43,
+            "title": "Archived",
+            "type": "routine",
+            "slug": "archived-routine",
+            "description": ""
+        }
+    ]
+}

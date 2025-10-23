@@ -14,6 +14,12 @@ from timeslot.models import TimeSlot
 from status.models import Status
 
 
+def get_draft_status():
+    try:
+        return Status.objects.get(slug='draft-routine').id
+    except Status.DoesNotExist:
+        return None
+
 class Routine(models.Model):
     id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=255, unique=True)
@@ -22,7 +28,7 @@ class Routine(models.Model):
     batch = models.ForeignKey(Batch, on_delete=models.CASCADE, related_name='routines')
     year = models.ForeignKey(BatchYear, on_delete=models.CASCADE, related_name='routines')
     semester = models.ForeignKey(Semester, on_delete=models.CASCADE, related_name='routines')
-    status = models.ForeignKey(Status, on_delete=models.SET_NULL, null=True, blank=True, limit_choices_to={'type': 'routine'})
+    status = models.ForeignKey(Status, on_delete=models.SET_NULL, null=True, blank=True, limit_choices_to={'type': 'routine'}, default=get_draft_status)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -35,10 +41,6 @@ class Routine(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slugify(self.name)
-            try:
-                self.status = Status.objects.get(type='routine', slug='draft')
-            except Status.DoesNotExist:
-                self.status = None
         super().save(*args, **kwargs)
 
     def __str__(self):

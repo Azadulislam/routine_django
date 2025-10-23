@@ -10,6 +10,7 @@ from status.serializers import StatusSerializer
 from teacher_management.models import Teacher
 from teacher_management.serializers import TeacherSerializer
 from classroom.serializers import ClassroomListSerializer
+from status.models import Status
 
 class CourseCodeSerializer(CourseSerializer):
     course_code = serializers.CharField(source='code')
@@ -56,6 +57,10 @@ class RoutineRoomDataSerializer(serializers.ModelSerializer):
 
 class RoutineSerializer(serializers.ModelSerializer):
     routine_data = RoutineDataSerializer(many=True, read_only=True)
+    status = serializers.SlugRelatedField(
+        queryset=Status.objects.all(),
+        slug_field='slug'
+    )
 
     class Meta:
         model = Routine

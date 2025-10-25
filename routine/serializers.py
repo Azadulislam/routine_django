@@ -11,6 +11,8 @@ from teacher_management.models import Teacher
 from teacher_management.serializers import TeacherSerializer
 from classroom.serializers import ClassroomListSerializer
 from status.models import Status
+from classroom.models import Classroom
+from timeslot.models import TimeSlot
 
 class CourseCodeSerializer(CourseSerializer):
     course_code = serializers.CharField(source='code')
@@ -103,4 +105,4 @@ class UpdateRoomSerializer(serializers.Serializer):
         queryset=Routine.objects.all(),
         slug_field='slug'
     )
-    room = serializers.IntegerField(required=False, allow_null=True)
+    room = serializers.PrimaryKeyRelatedField(queryset=Classroom.objects.all(), allow_null=True, required=False)

@@ -27,5 +27,5 @@ class CourseViewSet(viewsets.ModelViewSet):
         )
         
         # Pass timeslot_id to the serializer context
-        serializer = CourseSerializer(courses, many=True, context={'timeslot': timeslot_id})
+        serializer = CourseSerializer(courses, many=True, context={'timeslot': timeslot_id, 'day_of_week': request.data.get('day_of_week', None)})
         return Response(serializer.data)

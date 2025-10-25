@@ -1,4 +1,5 @@
 from departments.models import Department
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.text import slugify
 
@@ -33,19 +34,44 @@ class Routine(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['batch', 'semester', 'year']
-        unique_together = ('batch', 'semester', 'year') # A batch can only have one routine per day per semester
+        ordering = ['batch', 'semester', 'year', 'department']
         verbose_name = "Routine"
         verbose_name_plural = "Routines"
 
     def save(self, *args, **kwargs):
+        # If this routine is being published
+        if self.status and self.status.slug == 'published-routine':
+            try:
+                # Get the status objects first to avoid joins in the filter
+                published_status = Status.objects.get(slug='published-routine')
+                archived_status = Status.objects.get(slug='archived-routine')
+
+                # Find other published routines with the same criteria and demote them
+                Routine.objects.filter(
+                    batch=self.batch,
+                    semester=self.semester,
+                    year=self.year,
+                    department=self.department,
+                    status=published_status
+                ).exclude(pk=self.pk).update(status=archived_status)
+
+            except Status.DoesNotExist:
+                # This is a critical failure if the required statuses are not in the DB.
+                # Consider logging this event or raising an ImproperlyConfigured error.
+                pass
+
         if not self.slug:
             self.slug = slugify(self.name)
         super().save(*args, **kwargs)
 
     def __str__(self):
         return f"{self.name} - {self.batch} - {self.semester} - {self.year}"
-
+    
+def get_available_status():
+    try:
+        return Status.objects.get(slug='available-routine_data').id
+    except Status.DoesNotExist:
+        return None
 
 class RoutineData(models.Model):
     id = models.AutoField(primary_key=True)
@@ -55,6 +81,7 @@ class RoutineData(models.Model):
     teacher = models.ForeignKey(Teacher, on_delete=models.CASCADE, related_name='routine_entries')
     room = models.ForeignKey(Classroom, on_delete=models.SET_NULL, null=True, blank=True, related_name='routine_entries')
     time_slot = models.ForeignKey(TimeSlot, on_delete=models.CASCADE, related_name='routine_entries')
+    status = models.ForeignKey(Status, on_delete=models.CASCADE, default=get_available_status, limit_choices_to={'type': 'routine_data'})
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

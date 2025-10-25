@@ -2,6 +2,11 @@ from django.db import models
 from django.utils.text import slugify
 from status.models import Status  # Import the Status model
 
+def get_default_status_pk():
+    try:
+        return Status.objects.get(slug='active-teacher').pk
+    except Status.DoesNotExist:
+        return None
 
 class Teacher(models.Model):
     teacher_id = models.AutoField(primary_key=True)
@@ -14,14 +19,14 @@ class Teacher(models.Model):
     title = models.CharField(max_length=255, blank=True, null=True)
     department = models.ForeignKey(
         'departments.Department',
-        on_delete=models.SET_NULL,
+        on_delete=models.CASCADE,
         null=True,
         blank=True,
         related_name='teachers'
     )
     
     hire_date = models.DateField(null=True, blank=True)
-    status = models.ForeignKey(Status, on_delete=models.SET_NULL, null=True, blank=True, limit_choices_to={'type': 'teacher'})
+    status = models.ForeignKey(Status, on_delete=models.CASCADE, default=get_default_status_pk, limit_choices_to={'type': 'teacher'})
 
     def save(self, *args, **kwargs):
         if not self.slug:

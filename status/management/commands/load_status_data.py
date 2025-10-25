@@ -28,6 +28,8 @@ class Command(BaseCommand):
             {'title': 'Draft', 'type': 'routine', 'description': ''},
             {'title': 'Published', 'type': 'routine', 'description': ''},
             {'title': 'Archived', 'type': 'routine', 'description': ''},
+            {'title': 'Available', 'type': 'routine_data', 'description': ''},
+            {'title': 'Hidden', 'type': 'routine_data', 'description': ''},
         ]
 
         for status_data in statuses:

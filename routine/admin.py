@@ -18,7 +18,7 @@ class RoutineAdmin(admin.ModelAdmin):
 
 @admin.register(RoutineData)
 class RoutineDataAdmin(admin.ModelAdmin):
-    list_display = ('routine', 'day_of_week', 'course_id', 'teacher', 'room_id', 'time_slot', 'created_at', 'updated_at')
+    list_display = ('routine', 'day_of_week', 'course_id', 'teacher', 'room_id', 'time_slot', 'status', 'created_at', 'updated_at')
     list_filter = ('day_of_week', 'routine__batch', 'routine__semester_id', 'time_slot')
     search_fields = ('routine__name', 'course__name', 'teacher__name', 'room__name')
     readonly_fields = ('id', 'created_at', 'updated_at')

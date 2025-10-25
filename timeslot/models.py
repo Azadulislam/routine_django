@@ -1,20 +1,21 @@
 from django.db import models
 from django.utils.text import slugify
 import uuid
+from status.models import Status
+
+def get_default_status_pk():
+    try:
+        return Status.objects.get(slug='available-time_slot').pk
+    except Status.DoesNotExist:
+        return None
 
 class TimeSlot(models.Model):
-    STATUS_CHOICES = [
-        ('Available', 'Available'),
-        ('Unavailable', 'Unavailable'),
-        ('Break', 'Break'),
-    ]
-
     id = models.AutoField(primary_key=True)
     start_time = models.TimeField()
     end_time = models.TimeField()
     slot_name = models.CharField(max_length=100, unique=True)
     slug = models.SlugField(max_length=100, unique=True, blank=True)
-    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Available')
+    status = models.ForeignKey(Status, on_delete=models.CASCADE, default=get_default_status_pk, limit_choices_to={'type': 'time_slot'})
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

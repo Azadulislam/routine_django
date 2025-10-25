@@ -1,3 +1,6 @@
+from typing import Any
+
+
 from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -39,6 +42,45 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         if serializer.is_valid():
+            course = serializer.validated_data.get('course')
+            if course and course.credit_hours > 1:
+                # This is a multi-period course, check for conflicts
+                all_slots = list(TimeSlot.objects.order_by('start_time'))
+                current_slot = serializer.validated_data['time_slot']
+                
+                try:
+                    current_slot_index = all_slots.index(current_slot)
+                except ValueError:
+                    return Response({'error': 'Current time slot not found in ordered list.'}, status=400)
+
+                additional_slots_needed = int(course.credit_hours) - 1
+                slots_to_check = 0
+                next_slot_index = current_slot_index + 1
+                
+                checked_slots = []
+
+                while slots_to_check < additional_slots_needed and next_slot_index < len(all_slots):
+                    next_slot = all_slots[next_slot_index]
+                    next_slot_index += 1
+
+                    if 'break-time_slot' in next_slot.status.slug:
+                        continue
+
+                    checked_slots.append(next_slot)
+                    slots_to_check += 1
+
+                if len(checked_slots) < additional_slots_needed:
+                    return Response({'error': 'Not enough time slots available in the day for this course.'}, status=400)
+
+                for slot_to_check in checked_slots:
+                    if RoutineData.objects.filter(
+                        day_of_week=serializer.validated_data['day_of_week'],
+                        time_slot=slot_to_check,
+                        routine=serializer.validated_data['routine']
+                    ).exists():
+                        return Response({'error': 'slots is not avialable for this course'}, status=400)
+
+
             try:
                 existing = RoutineData.objects.get(
                     day_of_week=serializer.validated_data['day_of_week'],

@@ -1,0 +1,15 @@
+[
+    {
+        "model": "batch.batch",
+        "pk": 1,
+        "fields": {
+            "batch_name": "50",
+            "slug": "cse-50",
+            "department": 1,
+            "start_year": 2020,
+            "end_year": 2024,
+            "advisor": null,
+            "status": null
+        }
+    }
+]

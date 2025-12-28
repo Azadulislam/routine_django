@@ -1,0 +1,26 @@
+[
+    {
+        "teacher_id": 1,
+        "first_name": "T1",
+        "last_name": null,
+        "code": "T1",
+        "slug": "t1-none-t1",
+        "email": "t1@test.com",
+        "phone": "123",
+        "department": "CSE",
+        "hire_date": "None",
+        "status": "Active"
+    },
+    {
+        "teacher_id": 2,
+        "first_name": "T2",
+        "last_name": null,
+        "code": "T2",
+        "slug": "t2-none-t2",
+        "email": "t2@test.com",
+        "phone": "124",
+        "department": "CSE",
+        "hire_date": "None",
+        "status": "Active"
+    }
+]

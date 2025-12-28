@@ -34,10 +34,10 @@ class RoutineDataSerializer(serializers.ModelSerializer):
     )
     course = CourseSerializer()
     room = ClassroomListSerializer()
-
+    status = StatusSerializer()
     class Meta:
         model = RoutineData
-        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine', 'room')
+        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine', 'room', 'status')
 
 class RoutineDataListSerializer(serializers.ModelSerializer):
     teacher = TeacherCodeSerializer()
@@ -45,12 +45,13 @@ class RoutineDataListSerializer(serializers.ModelSerializer):
         queryset=Routine.objects.all(),
         slug_field='slug'
     )
+    status = StatusSerializer()
     course = CourseCodeSerializer()
     room = ClassroomListSerializer()
-
+    print(status) 
     class Meta:
         model = RoutineData
-        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine', 'room')
+        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine', 'room', 'status')
         
 class RoutineRoomDataSerializer(serializers.ModelSerializer):
     class Meta:

@@ -4,14 +4,47 @@ from typing import Any
 from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from teacher_management.models import Teacher
+from days.models import Day
 from classroom.models import Classroom
-from departments.models import Department
+from .models import Routine
+from .serializers import RoutineSerializer
 from .models import Routine, RoutineData
-from .serializers import RoutineRoomDataSerializer, SaveRoutineDataSerializer, UpdateRoomSerializer
-from .serializers import RoutineSerializer, RoutineListSerializer, RoutineDataSerializer # Import RoutineListSerializer
+from .serializers import SaveRoutineDataSerializer, UpdateRoomSerializer
+from .serializers import RoutineSerializer, RoutineListSerializer, RoutineDataSerializer
 from status.models import Status
 from timeslot.models import TimeSlot
+from django.conf import settings
+import json
+import os
+def _serialize_timeslot_for_cache(timeslot):
+    """Serialize timeslot to match cache file format"""
+    return {
+        "id": str(timeslot.id),
+        "start_time": timeslot.start_time.strftime("%H:%M:%S") if timeslot.start_time else None,
+        "end_time": timeslot.end_time.strftime("%H:%M:%S") if timeslot.end_time else None,
+        "slot_name": timeslot.slot_name,
+        "slug": timeslot.slug,
+        "status": timeslot.status.title if timeslot.status else "Available",
+        "created_at": timeslot.created_at.isoformat() if timeslot.created_at else None
+    }
+def _serialize_day_for_cache(day):
+    """Serialize day to match cache file format"""
+    return {
+        "id": str(day.id),
+        "name": day.name,
+        "slug": day.slug,
+        "status": day.status.title if day.status else "Available",
+        "created_at": day.created_at.isoformat() if day.created_at else None
+    }
+from django.http import HttpResponse
+from django.template.loader import render_to_string
+from xhtml2pdf import pisa
+from io import BytesIO # Import BytesIO for in-memory file handling
+from timeslot.models import TimeSlot # Import TimeSlot
+from .serializers import RoutineListSerializer # Ensure this is imported
+from rest_framework import status # Import status for HTTP_404_NOT_FOUND
+from django.shortcuts import get_object_or_404 # For cleaner object retrieval
+from .utils import generate_routine_pdf # New import
 
 class RoutineViewSet(viewsets.ModelViewSet):
     queryset = Routine.objects.all()
@@ -22,6 +55,68 @@ class RoutineViewSet(viewsets.ModelViewSet):
             return RoutineListSerializer
         return RoutineSerializer
 
+    def create(self, request, *args, **kwargs):
+        """Override create to return data with slug, semester, and batch"""
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        headers = self.get_success_headers(serializer.data)
+        
+        # Return the created routine using RoutineListSerializer to include slug, semester, and batch
+        routine = Routine.objects.get(pk=serializer.instance.pk)
+        response_serializer = RoutineListSerializer(routine)
+        return Response(response_serializer.data, status=201, headers=headers)
+
+    def _get_use_cache(self, request):
+        """Get use_cache parameter from request, default to 0 (database)"""
+        use_cache = request.query_params.get('use_cache', '0')
+        try:
+            return int(use_cache)
+        except (ValueError, TypeError):
+            return 0
+    def _get_days_from_db(self):
+        """Get days from database in cache format"""
+        days = Day.objects.select_related('status').all()
+        return [_serialize_day_for_cache(day) for day in days]
+    def _get_timeslots_from_db(self):
+        """Get timeslots from database in cache format"""
+        timeslots = TimeSlot.objects.select_related('status').all()
+        return [_serialize_timeslot_for_cache(timeslot) for timeslot in timeslots]
+
+    @action(detail=False, methods=['get'])
+    def days(self, request):
+        """Get days data from cache or database"""
+        use_cache = self._get_use_cache(request)
+        
+        if use_cache == 1:
+            # Read from cache file
+            try:
+                cache_file = os.path.join(settings.DATA_CACHE_DIR, 'days.json')
+                with open(cache_file, 'r') as f:
+                    return Response(json.load(f))
+            except:
+                return Response([])
+        else:
+            # Read from database
+            return Response(self._get_days_from_db())
+            
+    @action(detail=False, methods=['get'])
+    def timeslots(self, request):
+        """Get timeslots data from cache or database"""
+        use_cache = self._get_use_cache(request)
+        
+        if use_cache == 1:
+            # Read from cache file
+            try:
+                cache_file = os.path.join(settings.DATA_CACHE_DIR, 'timeslots.json')
+                with open(cache_file, 'r') as f:
+                    return Response(json.load(f))
+            except:
+                return Response([])
+        else:
+            # Read from database
+            return Response(self._get_timeslots_from_db())
+
     @action(detail=False, methods=['get'])
     def check_name_uniqueness(self, request):
         name = request.query_params.get('name', None)
@@ -30,6 +125,10 @@ class RoutineViewSet(viewsets.ModelViewSet):
 
         is_unique = not Routine.objects.filter(name__iexact=name).exists()
         return Response({'is_unique': is_unique})
+
+    @action(detail=True, methods=['get'])
+    def generate_pdf(self, request, slug=None):
+        return generate_routine_pdf(slug)
 
 class RoutineDataViewSet(viewsets.ModelViewSet):
     queryset = RoutineData.objects.all()
@@ -96,14 +195,22 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
                     setattr(existing, attr, value)
                 existing.save()
                 # After saving, we can check for course credit hours and create hidden slots
-                self.create_hidden_slots(existing)
-                return Response(self.get_serializer(existing).data, status=200)
+                hidden_slots = self.create_hidden_slots(existing)
+                # Collect all rows: main instance + hidden slots
+                all_rows = [existing] + hidden_slots
+                # Return all rows with status (title and slug) using RoutineDataSerializer
+                response_serializer = RoutineDataSerializer(all_rows, many=True)
+                return Response(response_serializer.data, status=200)
             except RoutineData.DoesNotExist:
                 # Create new record
                 new_instance = serializer.save()
                 # After creating, we can check for course credit hours and create hidden slots
-                self.create_hidden_slots(new_instance)
-                return Response(self.get_serializer(new_instance).data, status=201)
+                hidden_slots = self.create_hidden_slots(new_instance)
+                # Collect all rows: main instance + hidden slots
+                all_rows = [new_instance] + hidden_slots
+                # Return all rows with status (title and slug) using RoutineDataSerializer
+                response_serializer = RoutineDataSerializer(all_rows, many=True)
+                return Response(response_serializer.data, status=201)
         return Response(serializer.errors, status=400)
 
     def _iterate_hidden_slots(self, routine_data_instance):
@@ -133,8 +240,10 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
             next_slot_index += 1
 
     def create_hidden_slots(self, routine_data_instance):
+        """Create hidden slots and return list of created instances"""
+        created_slots = []
         for next_slot, hidden_status in self._iterate_hidden_slots(routine_data_instance):
-            RoutineData.objects.create(
+            hidden_slot = RoutineData.objects.create(
                 routine=routine_data_instance.routine,
                 day_of_week=routine_data_instance.day_of_week,
                 course=routine_data_instance.course,
@@ -143,6 +252,8 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
                 time_slot=next_slot,
                 status=hidden_status
             )
+            created_slots.append(hidden_slot)
+        return created_slots
 
     def delete_hidden_slots(self, routine_data_instance):
         for next_slot, hidden_status in self._iterate_hidden_slots(routine_data_instance):
@@ -219,18 +330,24 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
         routine_slug = request.data.get('routine')
         
         try:
-            routine_data = RoutineData.objects.get(
+            matching_routine_data = RoutineData.objects.filter(
                 day_of_week=day_of_week,
                 time_slot=time_slot,
-                routine__slug=routine_slug
+                routine__slug=routine_slug,
+                status__slug='available-routine_data' # Still filter for available slots
             )
             
-            # If this is a main slot, delete its hidden slots
-            if routine_data.status.slug != 'hidden-routine_data':
-                self.delete_hidden_slots(routine_data)
+            if not matching_routine_data.exists():
+                return Response({'error': 'Routine data not found'}, status=404)
 
-            routine_data.delete()
-            return Response({'message': 'Routine data deleted successfully'}, status=204)
+            deleted_count = 0
+            for routine_data_instance in matching_routine_data:
+                self.delete_hidden_slots(routine_data_instance)
+
+                routine_data_instance.delete()
+                deleted_count += 1
+                
+            return Response({'message': f'{deleted_count} routine data entries deleted successfully'}, status=204)
         except RoutineData.DoesNotExist:
             return Response({'error': 'Routine data not found'}, status=404)
     
@@ -263,3 +380,4 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
         
         serializer = RoutineDataSerializer(queryset, many=True)
         return Response(serializer.data)
+    

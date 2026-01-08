@@ -4,12 +4,20 @@ from teacher_management.serializers import TeacherListSerializer
 from routine.models import RoutineData
 
 class CourseSerializer(serializers.ModelSerializer):
-    teachers = TeacherListSerializer(many=True, read_only=True)
+    teachers = serializers.SerializerMethodField()
     status = serializers.SerializerMethodField()
 
     class Meta:
         model = Course
         fields = ('id', 'name', 'code', 'slug', 'credit', 'credit_hours', 'created_at', 'updated_at', 'teachers', 'status')
+
+    def get_teachers(self, obj):
+        teacher_serializer = TeacherListSerializer(
+            obj.teachers.all(), 
+            many=True, 
+            context=self.context
+        )
+        return teacher_serializer.data
 
     def get_status(self, obj):
         timeslot_id = self.context.get('timeslot')
@@ -18,8 +26,8 @@ class CourseSerializer(serializers.ModelSerializer):
             return "Not Applicable"
         
         # Check if the course is already scheduled for this timeslot
-        if RoutineData.objects.filter(time_slot_id=timeslot_id, day_of_week_id=day_of_week, course=obj.id).exists():
-            return "Unavailable"
+        # if RoutineData.objects.filter(time_slot_id=timeslot_id, day_of_week_id=day_of_week, course=obj.id).exists():
+        #     return "Unavailable"
 
         course_teachers = obj.teachers.all()
 

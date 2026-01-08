@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Routine - {{ routine.name }}</title>
+    <style>
+        @page {
+            size: A4 landscape; /* Set page size to A4 and orientation to landscape */
+            margin: 1cm; /* Optional: adjust margins */
+        }
+        *{
+            {% comment %} lineheight: .8; {% endcomment %}
+            padding: 0;
+        }
+         p, h1, h2, h3, h4, h5, h6, ul, ol, li {
+            margin-top: 0;
+            margin-bottom: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            {% comment %} lineheight: .8; {% endcomment %}
+        }
+        .container { width: 100%; margin: 0 auto; }
+        .text-center { text-align: center; }
+        .routineTable { width: 100%; border-collapse: collapse; margin-top: 20px; margin-bottom: 20px; }
+        .routineTable th, .routineTable td { border: 1px solid #ccc; padding: 8px; text-align: center; vertical-align: middle; }
+        .routineTable th { background-color: #f0f0f0; }
+        .day-time-cell { position: relative; }
+        /* Adjust for PDF rendering - absolute positioning might not work as expected */
+        .day-time-cell .day-text { display: block; }
+        .day-time-cell .time-text { display: block; font-size: 0.8em; }
+
+        /* Mimic some basic Tailwind styles */
+        .font-bold { font-weight: bold; }
+        .text-2xl { font-size: 1.5em; }
+        .text-xl { font-size: 1.25em; }
+        .text-gray-800 { color: #1f2937; }
+        .text-gray-700 { color: #374151; }
+        .text-gray-600 { color: #4b5563; }
+        .text-gray-500 { color: #6b7280; }
+        .text-sm { font-size: 0.875em; }
+        .mb-0 { margin-bottom: 0; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .flex { display: flex; }
+        .flex-wrap { flex-wrap: wrap; }
+        .w-full { width: 100%; }
+        .md\:w-1\/2 { width: 50%; } /* Basic responsive for PDF */
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .bg-white { background-color: #fff; }
+        .bg-gray-100 { background-color: #f3f4f6; }
+        .bg-yellow-100 { background-color: #fef3c7; }
+        .bg-blue-100 { background-color: #dbeafe; }
+        .font-medium { font-weight: 500; }
+        .list-disc { list-style-type: disc; margin-left: 20px; }
+        .pl-5 { padding-left: 1.25rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="text-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800 mb-0">Ahsania Mission University of Science & Technology</h1>
+            <h3 class="text-xl font-semibold text-gray-700 mb-2">
+                {{ routine.department.department_name }}
+            </h3>
+            <p class="text-gray-600">Class Routine {{ routine.semester.title }}-{{ routine.routine_year }} ({{ routine.batch.batch_name }}, {{ routine.year.title }}, {{ routine.semester.title }} Semister)</p>
+            <p class="text-gray-500 text-sm">(Effective from {{ routine.effective_from }})</p>
+        </div>
+
+        <table class="routineTable">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th rowspan="2" class="day-time-cell">
+                        <span class="day-text">Day</span>
+                        <span class="time-text">Time</span>
+                    </th>
+                    {% for timeslot in routine.timeslots %}
+                    <th colspan="1">{{ timeslot.slot_name }}</th>
+                    {% endfor %}
+                </tr>
+                <tr class="bg-gray-100">
+                    {% for timeslot in routine.timeslots %}
+                    <th colspan="1">{{ timeslot.start_time|slice:":5" }}-{{ timeslot.end_time|slice:":5" }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for day_data in routine.days %}
+                {% if day_data.status.slug != 'weekend-day' %} {# Assuming status has a slug #}
+                <tr>
+                    <td class="py-2 px-4 border border-gray-300 font-medium">{{ day_data.day }}</td>
+                    {% for slot in day_data.slots %}
+                    {% if slot.type != 'hidden' %}
+                    <td colspan="{{ slot.colspan|default:1 }}" class="py-2 px-2 border border-gray-300 {% if slot.type == 'break' %}bg-yellow-100{% elif slot.type == 'lunch' %}bg-blue-100{% endif %}">
+                        {% if slot.type == 'Available' %}
+                            {{ slot.course.code }}<br>
+                            {{ slot.teacher.first_name }} {{ slot.teacher.last_name }}<br>
+                            {% if slot.room %}Room - {{ slot.room.room_number }}{% endif %}
+                            {% if slot.note %}<br>{{ slot.note }}{% endif %}
+                        {% elif slot.type == 'break' or slot.type == 'lunch' %}
+                            {{ slot.content }}
+                        {% elif slot.type == 'empty' %}
+                            <!-- Empty slot content -->
+                        {% endif %}
+                    </td>
+                    {% endif %}
+                    {% endfor %}
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="flex flex-wrap" style="margin-top: 24px;">
+            <div class="w-full md:w-1\/2 px-4">
+                <div class="bg-white shadow-md rounded-lg">
+                    <div class="bg-gray-200 px-4 py-3 rounded-t-lg">
+                        <h5 class="text-lg font-semibold text-gray-800">Faculty Members</h5>
+                    </div>
+                    <div class="p-4">
+                        <ul class="list-disc pl-5 text-gray-700">
+                            {% if not routine.all_teachers %}
+                            <li>No faculty members found in this routine.</li>
+                            {% endif %}
+                            {% for teacher in routine.all_teachers %}
+                            <li>{{ teacher.code }} - {{ teacher.first_name }} {{ teacher.last_name }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full md:w-1\/2 px-4">
+                <div class="bg-white shadow-md rounded-lg">
+                    <div class="bg-gray-200 px-4 py-3 rounded-t-lg">
+                        <h5 class="text-lg font-semibold text-gray-800">Course List</h5>
+                    </div>
+                    <div class="p-4">
+                        <ul class="list-disc pl-5 text-gray-700">
+                            {% if not routine.all_courses %}
+                            <li>No courses found in this routine.</li>
+                            {% endif %}
+                            {% for course in routine.all_courses %}
+                            <li>{{ course.code }} - {{ course.name }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

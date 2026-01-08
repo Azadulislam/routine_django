@@ -6,7 +6,7 @@ class CourseTeacherInline(admin.TabularInline):
     extra = 1
 
 class CourseAdmin(admin.ModelAdmin):
-    list_display = ('name', 'code', 'credit', 'credit_hours')
+    list_display = ('id','name', 'code', 'credit', 'credit_hours')
     search_fields = ('name', 'code')
     prepopulated_fields = {'slug': ('name',)}
     list_filter = ('credit',)

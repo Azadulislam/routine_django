@@ -4,4 +4,4 @@ from .models import Status
 class StatusSerializer(serializers.ModelSerializer):
     class Meta:
         model = Status
-        fields = ('title', 'slug', 'type', 'description')
+        fields = ('id', 'title', 'slug', 'type', 'description')

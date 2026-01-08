@@ -2,7 +2,6 @@ from django.db import models
 from django.utils.text import slugify
 from teacher_management.models import Teacher
 from departments.models import Department
-from batch.models import Batch
 from batch_year.models import BatchYear
 from semester.models import Semester
 
@@ -14,8 +13,7 @@ class Course(models.Model):
     credit = models.DecimalField(max_digits=3, decimal_places=1)
     credit_hours = models.DecimalField(max_digits=3, decimal_places=1, default=1.0)
     teachers = models.ManyToManyField(Teacher, through='CourseTeacher')
-    department = models.ForeignKey('departments.Department', on_delete=models.CASCADE)
-    batch = models.ForeignKey('batch.Batch', on_delete=models.CASCADE)
+    department = models.ForeignKey('departments.Department', on_delete=models.CASCADE, null=True, blank=True)
     year = models.ForeignKey('batch_year.BatchYear', on_delete=models.CASCADE)
     semester = models.ForeignKey('semester.Semester', on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -28,7 +26,7 @@ class Course(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.name)
+            self.slug = slugify(f"{self.code}-{self.name}")
         super().save(*args, **kwargs)
 
     def __str__(self):

@@ -48,7 +48,6 @@ class RoutineDataListSerializer(serializers.ModelSerializer):
     status = StatusSerializer()
     course = CourseCodeSerializer()
     room = ClassroomListSerializer()
-    print(status) 
     class Meta:
         model = RoutineData
         fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine', 'room', 'status')
@@ -67,7 +66,7 @@ class RoutineSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Routine
-        fields = ('name', 'department', 'batch', 'year', 'semester', 'status', 'routine_data')
+        fields = ('name', 'department', 'batch', 'year', 'semester', 'status', 'routine_year', 'routine_data')
 
 class RoutineListSerializer(serializers.ModelSerializer):
     department = DepartmentListSerializer()
@@ -77,9 +76,26 @@ class RoutineListSerializer(serializers.ModelSerializer):
     status = StatusSerializer()
     routine_data = RoutineDataListSerializer(many=True, read_only=True)
 
+    all_teachers = serializers.SerializerMethodField()
+    all_courses = serializers.SerializerMethodField()
+
     class Meta:
         model = Routine
-        fields = ('name', 'slug', 'department', 'batch', 'year', 'semester', 'status', 'routine_data', 'created_at', 'updated_at')
+        fields = ('name', 'slug', 'department', 'batch', 'year', 'semester', 'status', 'routine_year', 'routine_data', 'created_at', 'updated_at', 'all_teachers', 'all_courses', 'effective_from')
+
+    def get_all_teachers(self, obj):
+        teachers = set()
+        for rd in obj.routine_data.all():
+            if rd.teacher:
+                teachers.add(rd.teacher)
+        return TeacherSerializer(list(teachers), many=True).data
+
+    def get_all_courses(self, obj):
+        courses = set()
+        for rd in obj.routine_data.all():
+            if rd.course:
+                courses.add(rd.course)
+        return CourseSerializer(list(courses), many=True).data
 
 
 class SaveRoutineDataSerializer(serializers.ModelSerializer):

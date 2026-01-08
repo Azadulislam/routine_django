@@ -6,11 +6,12 @@ class Day(models.Model):
     id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=100, unique=True)
     slug = models.SlugField(max_length=100, unique=True, blank=True)
+    order = models.PositiveIntegerField(default=0)
     status = models.ForeignKey(Status, on_delete=models.SET_NULL, null=True, limit_choices_to={'type': 'day'})
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ['id']
+        ordering = ['order', 'id']
         verbose_name = "Day"
         verbose_name_plural = "Days"
 

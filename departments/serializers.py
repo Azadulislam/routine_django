@@ -17,4 +17,4 @@ class DepartmentListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Department
-        fields = ('department_name', 'slug', 'department_code', 'head_teacher', 'status', 'created_at')
+        fields = ('department_id', 'department_name', 'slug', 'department_code', 'head_teacher', 'status', 'created_at')

@@ -21,9 +21,9 @@ class Command(BaseCommand):
 
         # 2. Define the list of departments to be loaded
         departments_to_load = [
-            ('Computer science and Engineering', 'CSE'),
+            ('Computer Science and Engineering', 'CSE'),
             ('Civil Engineering', 'CE'),
-            ('Electronics and Electronics Engineering', 'EEE'),
+            ('Electrical and Electronics Engineering', 'EEE'),
             ('Department of Business Administration', 'DBA'),
         ]
 

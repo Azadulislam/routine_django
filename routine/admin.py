@@ -20,6 +20,6 @@ class RoutineAdmin(admin.ModelAdmin):
 class RoutineDataAdmin(admin.ModelAdmin):
     list_display = ('routine', 'day_of_week', 'course_id', 'teacher', 'room_id', 'time_slot', 'status', 'created_at', 'updated_at')
     list_filter = ('day_of_week', 'routine__batch', 'routine__semester_id', 'time_slot')
-    search_fields = ('routine__name', 'course__name', 'teacher__name', 'room__name')
+    search_fields = ('routine__name', 'course__name', 'teacher__first_name', 'teacher__last_name', 'room__room_number')
     readonly_fields = ('id', 'created_at', 'updated_at')
     raw_id_fields = ('routine', 'course', 'teacher', 'room', 'time_slot')

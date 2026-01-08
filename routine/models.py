@@ -2,6 +2,8 @@ from departments.models import Department
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.text import slugify
+from django.utils import timezone
+from datetime import date
 
 # Import foreign key models
 from days.models import Day
@@ -29,6 +31,8 @@ class Routine(models.Model):
     batch = models.ForeignKey(Batch, on_delete=models.CASCADE, related_name='routines')
     year = models.ForeignKey(BatchYear, on_delete=models.CASCADE, related_name='routines')
     semester = models.ForeignKey(Semester, on_delete=models.CASCADE, related_name='routines')
+    routine_year = models.IntegerField(null=True, blank=True)
+    effective_from = models.DateField(null=True, blank=True)
     status = models.ForeignKey(Status, on_delete=models.SET_NULL, null=True, blank=True, limit_choices_to={'type': 'routine'}, default=get_draft_status)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -39,6 +43,10 @@ class Routine(models.Model):
         verbose_name_plural = "Routines"
 
     def save(self, *args, **kwargs):
+        # Validate effective_from is a future date
+        if self.effective_from and self.effective_from <= date.today():
+            raise ValidationError({'effective_from': 'Effective date must be a future date.'})
+            
         # If this routine is being published
         if self.status and self.status.slug == 'published-routine':
             try:

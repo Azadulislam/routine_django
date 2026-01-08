@@ -15,7 +15,7 @@ def export_timeslots_to_json():
             'end_time': str(timeslot.end_time),
             'slot_name': timeslot.slot_name,
             'slug': timeslot.slug,
-            'status': timeslot.status,
+            'status': timeslot.status.title if timeslot.status else None,
             'created_at': str(timeslot.created_at),
         })
     with open(os.path.join(settings.DATA_CACHE_DIR, 'timeslots.json'), 'w') as f:

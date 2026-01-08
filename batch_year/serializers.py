@@ -9,5 +9,5 @@ class BatchYearSerializer(serializers.ModelSerializer):
 class YearListSerializer(serializers.ModelSerializer):
     class Meta:
         model = BatchYear
-        fields = ('title', 'slug', 'code', 'created_at')
+        fields = ('year_id', 'title', 'slug', 'code', 'created_at')
 

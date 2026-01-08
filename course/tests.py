@@ -23,7 +23,7 @@ class TeacherAvailabilityTest(TestCase):
         
         # Create Dependencies
         self.dept = Department.objects.create(department_name="CSE", department_code="CSE")
-        self.batch = Batch.objects.create(batch_name="50", department=self.dept, start_year=2020, end_year=2024)
+        self.batch = Batch.objects.create(batch_name="1st Batch", department=self.dept, start_year=2020, end_year=2024)
         self.year = BatchYear.objects.create(title="2024", code="2024")
         self.semester = Semester.objects.create(title="1st")
         

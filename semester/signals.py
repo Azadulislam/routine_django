@@ -12,6 +12,7 @@ def export_semesters_to_json():
             'semester_id': semester.semester_id,
             'title': semester.title,
             'slug': semester.slug,
+            'code': semester.code,
         })
     
     json_file_path = os.path.join(settings.DATA_CACHE_DIR, 'semesters.json')

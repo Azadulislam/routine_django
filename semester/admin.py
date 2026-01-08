@@ -3,5 +3,5 @@ from .models import Semester
 
 @admin.register(Semester)
 class SemesterAdmin(admin.ModelAdmin):
-    list_display = ('title', 'slug')
-    prepopulated_fields = {'slug': ('title',)}
+    list_display = ('semester_id', 'title', 'code', 'slug')
+    prepopulated_fields = {'slug': ('code', 'title')}

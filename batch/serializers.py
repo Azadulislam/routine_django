@@ -16,4 +16,4 @@ class BatchListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Batch
-        fields = ('batch_name', 'slug', 'department', 'start_year', 'end_year', 'advisor', 'status')
+        fields = ('batch_id', 'batch_name', 'slug', 'department', 'start_year', 'end_year', 'advisor', 'status')

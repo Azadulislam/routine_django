@@ -7,4 +7,4 @@ class DaySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Day
-        fields = ('id', 'name', 'slug', 'status', 'created_at')
+        fields = ('id', 'name', 'slug', 'order', 'status', 'created_at')

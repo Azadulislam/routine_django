@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "routine",
     "course",
     "corsheaders",
+    "settings"
 ]
 
 MIDDLEWARE = [

@@ -4,5 +4,5 @@ from .models import Semester
 class SemesterSerializer(serializers.ModelSerializer):
     class Meta:
         model = Semester
-        fields = ['title', 'slug']
+        fields = ['semester_id', 'title', 'slug', 'code']
         read_only_fields = ('slug',)

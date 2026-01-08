@@ -66,7 +66,7 @@ class RoutineSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Routine
-        fields = ('name', 'department', 'batch', 'year', 'semester', 'status', 'routine_year', 'routine_data')
+        fields = ('name', 'department', 'batch', 'year', 'semester', 'status', 'routine_year', 'routine_data', 'effective_from')
 
 class RoutineListSerializer(serializers.ModelSerializer):
     department = DepartmentListSerializer()

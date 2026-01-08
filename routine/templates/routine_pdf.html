@@ -10,21 +10,21 @@
         *{
             {% comment %} lineheight: .8; {% endcomment %}
             padding: 0;
+            font-size: 12px;
         }
          p, h1, h2, h3, h4, h5, h6, ul, ol, li {
             margin-top: 0;
             margin-bottom: 0;
             padding-top: 0;
             padding-bottom: 0;
-            {% comment %} lineheight: .8; {% endcomment %}
+            line-height: 1;
         }
         .container { width: 100%; margin: 0 auto; }
         .text-center { text-align: center; }
-        .routineTable { width: 100%; border-collapse: collapse; margin-top: 20px; margin-bottom: 20px; }
+        .routineTable { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 20px; }
         .routineTable th, .routineTable td { border: 1px solid #ccc; padding: 8px; text-align: center; vertical-align: middle; }
         .routineTable th { background-color: #f0f0f0; }
         .day-time-cell { position: relative; }
-        /* Adjust for PDF rendering - absolute positioning might not work as expected */
         .day-time-cell .day-text { display: block; }
         .day-time-cell .time-text { display: block; font-size: 0.8em; }
 
@@ -93,10 +93,10 @@
                     <td class="py-2 px-4 border border-gray-300 font-medium">{{ day_data.day }}</td>
                     {% for slot in day_data.slots %}
                     {% if slot.type != 'hidden' %}
-                    <td colspan="{{ slot.colspan|default:1 }}" class="py-2 px-2 border border-gray-300 {% if slot.type == 'break' %}bg-yellow-100{% elif slot.type == 'lunch' %}bg-blue-100{% endif %}">
+                    <td colspan="{{ slot.colspan|default:1 }}" class="border border-gray-300 {% if slot.type == 'break' %}bg-yellow-100{% elif slot.type == 'lunch' %}bg-blue-100{% endif %}" style="margin: 2px; font-size: 11px; padding: 4px;">
                         {% if slot.type == 'Available' %}
                             {{ slot.course.code }}<br>
-                            {{ slot.teacher.first_name }} {{ slot.teacher.last_name }}<br>
+                            {{ slot.teacher.code }}<br>
                             {% if slot.room %}Room - {{ slot.room.room_number }}{% endif %}
                             {% if slot.note %}<br>{{ slot.note }}{% endif %}
                         {% elif slot.type == 'break' or slot.type == 'lunch' %}
@@ -113,41 +113,51 @@
             </tbody>
         </table>
 
-        <div class="flex flex-wrap" style="margin-top: 24px;">
-            <div class="w-full md:w-1\/2 px-4">
-                <div class="bg-white shadow-md rounded-lg">
-                    <div class="bg-gray-200 px-4 py-3 rounded-t-lg">
-                        <h5 class="text-lg font-semibold text-gray-800">Faculty Members</h5>
-                    </div>
-                    <div class="p-4">
-                        <ul class="list-disc pl-5 text-gray-700">
-                            {% if not routine.all_teachers %}
-                            <li>No faculty members found in this routine.</li>
-                            {% endif %}
-                            {% for teacher in routine.all_teachers %}
-                            <li>{{ teacher.code }} - {{ teacher.first_name }} {{ teacher.last_name }}</li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="w-full md:w-1\/2 px-4">
-                <div class="bg-white shadow-md rounded-lg">
-                    <div class="bg-gray-200 px-4 py-3 rounded-t-lg">
-                        <h5 class="text-lg font-semibold text-gray-800">Course List</h5>
-                    </div>
-                    <div class="p-4">
-                        <ul class="list-disc pl-5 text-gray-700">
-                            {% if not routine.all_courses %}
-                            <li>No courses found in this routine.</li>
-                            {% endif %}
-                            {% for course in routine.all_courses %}
-                            <li>{{ course.code }} - {{ course.name }}</li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <div style="margin-top: 24px; display: flex">
+            <table>
+                <tr>
+                    <td>
+                        <div class="px-4" style="flex:1; width: 50%; display: inline;">
+                            <div class="bg-white shadow-md rounded-lg">
+                                <div class="bg-gray-200 px-4 py-3 rounded-t-lg">
+                                    <h5 class="text-lg font-semibold text-gray-800" style="font-size: 14px; margin-bottom: 8px">Faculty Members</h5>
+                                </div>
+                                <div class="p-4">
+                                    <ul class="list-disc pl-5 text-gray-700">
+                                        {% if not routine.all_teachers %}
+                                        <li>No faculty members found in this routine.</li>
+                                        {% endif %}
+                                        {% for teacher in routine.all_teachers %}
+                                        <li>{{ teacher.code }} - {{ teacher.first_name }} {{ teacher.last_name }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="px-4" style="flex:1; width: 50%; display: inline;">
+                            <div class="bg-white shadow-md rounded-lg">
+                                <div class="bg-gray-200 px-4 py-3 rounded-t-lg">
+                                    <h5 class="text-lg font-semibold text-gray-800" style="font-size: 14px; margin-bottom: 8px">Course List</h5>
+                                </div>
+                                <div class="p-4">
+                                    <ul class="list-disc pl-5 text-gray-700">
+                                        {% if not routine.all_courses %}
+                                        <li>No courses found in this routine.</li>
+                                        {% endif %}
+                                        {% for course in routine.all_courses %}
+                                        <li>{{ course.code }} - {{ course.name }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            
+
         </div>
     </div>
 </body>

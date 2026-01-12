@@ -5,7 +5,7 @@
         "slug": "department-of-cse",
         "department_code": "CSE",
         "status": "Active",
-        "created_at": "2026-01-06 09:44:17.788658+00:00"
+        "created_at": "2026-01-06 09:44:17.788000+00:00"
     },
     {
         "department_id": 2,
@@ -13,7 +13,7 @@
         "slug": "civil-engineering",
         "department_code": "CE",
         "status": "Active",
-        "created_at": "2026-01-06 09:44:22.771490+00:00"
+        "created_at": "2026-01-06 09:44:22.771000+00:00"
     },
     {
         "department_id": 3,
@@ -21,7 +21,7 @@
         "slug": "electrical-and-electronics-engineering",
         "department_code": "EEE",
         "status": "Active",
-        "created_at": "2026-01-06 09:44:22.779748+00:00"
+        "created_at": "2026-01-06 09:44:22.779000+00:00"
     },
     {
         "department_id": 4,
@@ -29,6 +29,6 @@
         "slug": "department-of-business-administration",
         "department_code": "DBA",
         "status": "Active",
-        "created_at": "2026-01-06 09:44:22.787226+00:00"
+        "created_at": "2026-01-06 09:44:22.787000+00:00"
     }
 ]

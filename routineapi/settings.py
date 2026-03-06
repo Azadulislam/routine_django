@@ -22,9 +22,9 @@ DATA_CACHE_DIR = Path(__file__).resolve().parent.parent / 'data_cache/'
 SECRET_KEY = "django-insecure-9-#v)2q=kjv$s4o9(7$sxsd%-s$ki1lx$7hli9bmjz@3rzm8ey"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'localhost:8080']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'localhost:8080', 'https://routine.azadulislam.top', 'https://routinebk.azadulislam.top']
 
 
 # Application definition
@@ -71,6 +71,8 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
     "http://localhost:8080",
     "https://routine.test",
+    "https://routine.azadulislam.top",
+    "https://routinebk.azadulislam.top",
 ]
 
 ROOT_URLCONF = "routineapi.urls"

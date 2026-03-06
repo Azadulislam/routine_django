@@ -24,14 +24,6 @@
         "status": "Available"
     },
     {
-        "classroom_id": 5,
-        "room_number": "203",
-        "slug": "2-203",
-        "building": "2",
-        "capacity": 40,
-        "status": "Available"
-    },
-    {
         "classroom_id": 3,
         "room_number": "301",
         "slug": "room_3-301",

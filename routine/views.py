@@ -38,7 +38,6 @@ def _serialize_day_for_cache(day):
     }
 from django.http import HttpResponse
 from django.template.loader import render_to_string
-from xhtml2pdf import pisa
 from io import BytesIO # Import BytesIO for in-memory file handling
 from timeslot.models import TimeSlot # Import TimeSlot
 from .serializers import RoutineListSerializer # Ensure this is imported

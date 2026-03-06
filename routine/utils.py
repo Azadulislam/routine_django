@@ -3,7 +3,12 @@
 from django import db
 from django.http import HttpResponse
 from django.template.loader import render_to_string
-from xhtml2pdf import pisa
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.units import cm
+from reportlab.lib import colors
+from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from io import BytesIO
 from django.shortcuts import get_object_or_404
 from rest_framework import status
@@ -17,14 +22,14 @@ from days.models import Day # Import Day model
 def generate_routine_pdf(routine_slug):
     try:
         routine = get_object_or_404(Routine, slug=routine_slug)
-    except Exception: # Catching generic Exception for get_object_or_404 not found
+    except Exception:
         return Response({'error': 'Routine not found'}, status=status.HTTP_404_NOT_FOUND)
 
     # Fetch related data for the routine
     serializer = RoutineListSerializer(routine)
     routine_data_for_template_raw = serializer.data
 
-    # Fetch days and timeslots from DB, similar to frontend's fetchStaticData
+    # Fetch days and timeslots from DB
     all_days_db = Day.objects.select_related('status').all()
     all_timeslots_db = TimeSlot.objects.select_related('status').all().order_by('start_time')
 
@@ -41,21 +46,19 @@ def generate_routine_pdf(routine_slug):
         'days': []
     }
 
-    # Prepare timeslots for the template
-    template_routine_data['timeslots'] = [{
+    # Prepare timeslots
+    timeslots = [{
         'slot_name': ts.slot_name,
-        'start_time': ts.start_time.strftime('%H:%M:%S'),
-        'end_time': ts.end_time.strftime('%H:%M:%S'),
+        'start_time': ts.start_time.strftime('%H:%M'),
+        'end_time': ts.end_time.strftime('%H:%M'),
         'id': ts.id,
         'status': {'title': ts.status.title, 'slug': ts.status.slug} if ts.status else {'title': "Available", 'slug': "available"},
-        'slug': ts.slug,
     } for ts in all_timeslots_db]
 
-    # Replicate the day and slot construction logic
+    # Day and slot construction logic (re-used from original)
     for day_obj in all_days_db:
         day_slots = []
         for timeslot_obj in all_timeslots_db:
-            # Find the routine entry for this day and timeslot
             entry = next((
                 rd for rd in routine_data_for_template_raw['routine_data']
                 if rd['time_slot'] == timeslot_obj.id and rd['day_of_week'] == day_obj.id
@@ -74,43 +77,21 @@ def generate_routine_pdf(routine_slug):
                 content = timeslot_obj.slot_name
 
             day_slots.append({
-                'slotIndex': timeslot_obj.slot_name,
                 'type': slot_type,
                 'content': content,
-                'course': {
-                    'code': course['course_code'],
-                    'name': course['name'],
-                    'credit_hours': course['credit_hours']
-                } if course else None,
-                'teacher': {
-                    'first_name': teacher['first_name'],
-                    'last_name': teacher['last_name'],
-                    'code': teacher['teacher_code']
-                } if teacher else None,
-                'room': {
-                    'room_number': room['room_number']
-                } if room else None,
+                'course': {'code': course['course_code']} if course else None,
+                'teacher': {'code': teacher['teacher_code']} if teacher else None,
+                'room': {'room_number': room['room_number']} if room else None,
                 'colspan': int(float(course['credit_hours'])) if course and course['credit_hours'] else 1,
-                'id': timeslot_obj.id,
-                'start_time': timeslot_obj.start_time.strftime('%H:%M:%S'),
-                'end_time': timeslot_obj.end_time.strftime('%H:%M:%S'),
             })
         
-        # Apply simplified slotColspan logic: mark subsequent slots as hidden
         final_day_slots = []
         i = 0
         while i < len(day_slots):
             current_slot = day_slots[i]
             colspan = current_slot['colspan'] if current_slot['type'] == 'Available' else 1
-            # if current_slot['type'] == 'break' or current_slot['type'] == 'hidden':
-            #     final_day_slots.append(current_slot)
-            #     i += 1
-            #     continue
-            # if(day_obj.id == 4):
-                # print('current_slot',current_slot)
             final_day_slots.append(current_slot)
             if colspan > 1:
-                end = 0
                 for j in range(1, colspan):
                     if i + j < len(day_slots):
                         if day_slots[i+j]['type'] != 'break':
@@ -119,48 +100,142 @@ def generate_routine_pdf(routine_slug):
                         else:
                             current_slot['colspan'] = j
                             final_day_slots.append(day_slots[i+j])
-                            if(j+1 < colspan):
-                                final_day_slots.append({**current_slot, 'type': 'Available', 'colspan': colspan - j, 'slotIndex': day_slots[i+j+1]['slotIndex'], 'id': day_slots[i+j+1]['id'], 'start_time': day_slots[i+j+1]['start_time'], 'end_time': day_slots[i+j+1]['end_time']})
-                                for k in range(j + 1, colspan):
-                                    if k < len(day_slots):
-                                        day_slots[i+j+k]['type'] = 'hidden'
-                                        if(day_obj.id == 4):
-                                            print('when colspan', day_slots[i+j+k])
-                                        # final_day_slots.append(day_slots[i+j+k])
-                            else:
-                                day_slots[i+j+1] = {**current_slot, 'type': 'Available', 'colspan': colspan - j, 'slotIndex': day_slots[i+j+1]['slotIndex'], 'id': day_slots[i+j+1]['id'], 'start_time': day_slots[i+j+1]['start_time'], 'end_time': day_slots[i+j+1]['end_time']}
-                            end = 1
                             break
-                    if(end == 1):
-                        break
-                        # print(final_day_slots)  
             i += colspan
-            if(current_slot['id'] == 8 and day_obj.id == 4):
-                print('final_day_slots intermediate', i)
-            #     return Response({'debug 1': final_day_slots}, status=status.HTTP_200_OK) #//TODO: test there is a break time slot
-            # print(current_slot)
-        # if(day_obj.id == 4):
-        #     return Response({'final_day_slots 4': final_day_slots}, status=status.HTTP_200_OK)
+        
         template_routine_data['days'].append({
             'day': day_obj.name,
-            'status': {'slug': day_obj.status.slug, 'title': day_obj.status.title} if day_obj.status else {'slug': 'available-day', 'title': 'Available'},
-            'id': day_obj.id,
+            'status': day_obj.status.slug if day_obj.status else 'available-day',
             'slots': final_day_slots,
         })
+
+    # ReportLab Generation
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=landscape(A4), rightMargin=1*cm, leftMargin=1*cm, topMargin=1*cm, bottomMargin=1*cm)
+    elements = []
+    styles = getSampleStyleSheet()
+    
+    # Custom Styles
+    title_style = ParagraphStyle('TitleStyle', parent=styles['Heading1'], alignment=TA_CENTER, fontSize=16, spaceAfter=2)
+    subtitle_style = ParagraphStyle('SubtitleStyle', parent=styles['Heading3'], alignment=TA_CENTER, fontSize=12, spaceAfter=2)
+    info_style = ParagraphStyle('InfoStyle', parent=styles['Normal'], alignment=TA_CENTER, fontSize=10, spaceAfter=10)
+    table_cell_style = ParagraphStyle('TableCellStyle', fontSize=8, alignment=TA_CENTER, leading=9)
+
+    # Header
+    elements.append(Paragraph("Ahsania Mission University of Science & Technology", title_style))
+    elements.append(Paragraph(template_routine_data['department']['department_name'], subtitle_style))
+    elements.append(Paragraph(f"Class Routine {template_routine_data['semester']['title']}-{template_routine_data['routine_year']} ({template_routine_data['batch']['batch_name']}, {template_routine_data['year']['title']}, {template_routine_data['semester']['title']} Semester)", info_style))
+    elements.append(Paragraph(f"(Effective from {template_routine_data['effective_from']})", info_style))
+    elements.append(Spacer(1, 0.5*cm))
+
+    # Routine Table Data
+    table_data = []
+    
+    # Header Row 1: Day/Time + Slot Names
+    header1 = [Paragraph("Day / Time", table_cell_style)]
+    for ts in timeslots:
+        header1.append(Paragraph(ts['slot_name'], table_cell_style))
+    table_data.append(header1)
+
+    # Header Row 2: Empty + Start-End Times
+    header2 = [""]
+    for ts in timeslots:
+        header2.append(Paragraph(f"{ts['start_time']}-{ts['end_time']}", table_cell_style))
+    table_data.append(header2)
+
+    # Day Rows
+    for day_data in template_routine_data['days']:
+        if day_data['status'] == 'weekend-day':
+            continue
+            
+        row = [Paragraph(day_data['day'], table_cell_style)]
+        for slot in day_data['slots']:
+            if slot['type'] == 'hidden':
+                row.append("")
+                continue
+            
+            content = ""
+            if slot['type'] == 'Available':
+                content = f"{slot['course']['code']}<br/>{slot['teacher']['code']}"
+                if slot['room']:
+                    content += f"<br/>Room: {slot['room']['room_number']}"
+            elif slot['type'] == 'break':
+                content = slot['content']
+            
+            row.append(Paragraph(content, table_cell_style))
+        table_data.append(row)
+
+    # Table Styling
+    num_cols = len(timeslots) + 1
+    routine_table = Table(table_data, colWidths=[1.5*cm] + [(doc.width - 1.5*cm)/len(timeslots)] * len(timeslots))
+    
+    routine_table_style = [
+        ('GRID', (0, 0), (-1, -1), 0.5, colors.grey),
+        ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+        ('BACKGROUND', (0, 0), (-1, 1), colors.whitesmoke),
+        ('SPAN', (0, 0), (0, 1)), # Span Day/Time header
+    ]
+
+    # Apply Colspans and Backgrounds
+    row_idx = 2
+    for day_data in template_routine_data['days']:
+        if day_data['status'] == 'weekend-day':
+            continue
         
-    # return Response({'routine': template_routine_data}, status=status.HTTP_200_OK)
-    # Render HTML template
-    html_string = render_to_string('routine_pdf.html', {'routine': template_routine_data})
+        col_idx = 1
+        for slot in day_data['slots']:
+            if slot['type'] == 'hidden':
+                continue
+            
+            if slot['colspan'] > 1:
+                routine_table_style.append(('SPAN', (col_idx, row_idx), (col_idx + slot['colspan'] - 1, row_idx)))
+            
+            if slot['type'] == 'break':
+                routine_table_style.append(('BACKGROUND', (col_idx, row_idx), (col_idx + slot['colspan'] - 1, row_idx), colors.lightyellow))
+            
+            col_idx += slot['colspan']
+        row_idx += 1
 
-    # Generate PDF using xhtml2pdf
-    result_file = BytesIO()
-    pisa_status = pisa.CreatePDF(
-        html_string,                # the HTML to convert
-        dest=result_file)           # file handle to receive result
+    routine_table.setStyle(TableStyle(routine_table_style))
+    elements.append(routine_table)
+    elements.append(Spacer(1, 1*cm))
 
-    if pisa_status.err:
-        return Response({'error': 'Failed to generate PDF'}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+    # Faculty and Course List (Footer Tables)
+    footer_data = []
+    
+    # Left side: Faculty Members
+    faculty_list = []
+    if not template_routine_data['all_teachers']:
+        faculty_list.append("No faculty members found.")
+    else:
+        for t in template_routine_data['all_teachers']:
+            faculty_list.append(f"{t['code']} - {t['first_name']} {t['last_name']}")
+    
+    faculty_para = [Paragraph("<b>Faculty Members</b>", subtitle_style)] + [Paragraph(f"• {f}", table_cell_style) for f in faculty_list]
+    
+    # Right side: Course List
+    course_list = []
+    if not template_routine_data['all_courses']:
+        course_list.append("No courses found.")
+    else:
+        for c in template_routine_data['all_courses']:
+            course_list.append(f"{c['code']} - {c['name']}")
+            
+    course_para = [Paragraph("<b>Course List</b>", subtitle_style)] + [Paragraph(f"• {c}", table_cell_style) for c in course_list]
+    
+    footer_table = Table([[faculty_para, course_para]], colWidths=[doc.width/2.0]*2)
+    footer_table.setStyle(TableStyle([
+        ('VALIGN', (0, 0), (-1, -1), 'TOP'),
+        ('LEFTPADDING', (0, 0), (-1, -1), 10),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 10),
+    ]))
+    elements.append(footer_table)
 
-    response = HttpResponse(result_file.getvalue(), content_type='application/pdf')
+    doc.build(elements)
+    
+    pdf = buffer.getvalue()
+    buffer.close()
+    
+    response = HttpResponse(pdf, content_type='application/pdf')
     response['Content-Disposition'] = f'attachment; filename="routine_{routine_slug}.pdf"'
     return response

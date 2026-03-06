@@ -4,7 +4,7 @@ from django.utils.text import slugify
 class Semester(models.Model):
     semester_id = models.AutoField(primary_key=True)
     title = models.CharField(max_length=100)
-    code = models.CharField(max_length=10, unique=True)
+    code = models.CharField(max_length=20, unique=True)
     slug = models.SlugField(max_length=100, unique=True, blank=True)
 
     def save(self, *args, **kwargs):

@@ -6,9 +6,42 @@
         "slug": "bba-3101-principles-of-management",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:24.075000Z",
-        "updated_at": "2026-01-06T09:44:24.075000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:28.995870Z",
+        "updated_at": "2026-03-06T14:09:28.996425Z",
+        "teachers": [
+            {
+                "first_name": "Emily",
+                "last_name": "Davis",
+                "code": "ED004",
+                "slug": "emily-davis-ed004",
+                "department": {
+                    "department_id": 3,
+                    "department_name": "Electrical and Electronics Engineering",
+                    "slug": "electrical-and-electronics-engineering",
+                    "department_code": "EEE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.212284Z"
+                },
+                "email": "emily.davis@example.com",
+                "phone": "444-987-6543",
+                "hire_date": "2018-06-10",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -18,9 +51,42 @@
         "slug": "bba-3102-financial-accounting",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:24.113000Z",
-        "updated_at": "2026-01-06T09:44:24.113000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:29.186478Z",
+        "updated_at": "2026-03-06T14:09:29.186478Z",
+        "teachers": [
+            {
+                "first_name": "Emily",
+                "last_name": "Davis",
+                "code": "ED004",
+                "slug": "emily-davis-ed004",
+                "department": {
+                    "department_id": 3,
+                    "department_name": "Electrical and Electronics Engineering",
+                    "slug": "electrical-and-electronics-engineering",
+                    "department_code": "EEE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.212284Z"
+                },
+                "email": "emily.davis@example.com",
+                "phone": "444-987-6543",
+                "hire_date": "2018-06-10",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -30,9 +96,42 @@
         "slug": "bba-3103-business-communication",
         "credit": "2.0",
         "credit_hours": "2.0",
-        "created_at": "2026-01-06T09:44:24.158000Z",
-        "updated_at": "2026-01-06T09:44:24.158000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:29.355280Z",
+        "updated_at": "2026-03-06T14:09:29.355280Z",
+        "teachers": [
+            {
+                "first_name": "Sophia",
+                "last_name": "Garcia",
+                "code": "SG012",
+                "slug": "sophia-garcia-sg012",
+                "department": {
+                    "department_id": 3,
+                    "department_name": "Electrical and Electronics Engineering",
+                    "slug": "electrical-and-electronics-engineering",
+                    "department_code": "EEE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.212284Z"
+                },
+                "email": "sophia.garcia@example.com",
+                "phone": "789-456-1234",
+                "hire_date": "2020-10-20",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -42,9 +141,42 @@
         "slug": "bba-3201-marketing-management",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:24.196000Z",
-        "updated_at": "2026-01-06T09:44:24.196000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:29.534577Z",
+        "updated_at": "2026-03-06T14:09:29.534577Z",
+        "teachers": [
+            {
+                "first_name": "Michael",
+                "last_name": "Brown",
+                "code": "MB003",
+                "slug": "michael-brown-mb003",
+                "department": {
+                    "department_id": 1,
+                    "department_name": "Computer Science and Engineering",
+                    "slug": "department-of-cse",
+                    "department_code": "CSE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:41.383491Z"
+                },
+                "email": "michael.brown@example.com",
+                "phone": "555-123-4567",
+                "hire_date": "2019-07-01",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -54,9 +186,42 @@
         "slug": "bba-3202-business-statistics",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:24.237000Z",
-        "updated_at": "2026-01-06T09:44:24.237000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:29.970707Z",
+        "updated_at": "2026-03-06T14:09:29.970707Z",
+        "teachers": [
+            {
+                "first_name": "Sarah",
+                "last_name": "Johnson",
+                "code": "SJ006",
+                "slug": "sarah-johnson-sj006",
+                "department": {
+                    "department_id": 2,
+                    "department_name": "Civil Engineering",
+                    "slug": "civil-engineering",
+                    "department_code": "CE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.198562Z"
+                },
+                "email": "sarah.johnson@example.com",
+                "phone": "789-123-4567",
+                "hire_date": "2020-03-20",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -66,9 +231,42 @@
         "slug": "bba-3301-human-resource-management",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:24.280000Z",
-        "updated_at": "2026-01-06T09:44:24.280000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:30.193317Z",
+        "updated_at": "2026-03-06T14:09:30.193317Z",
+        "teachers": [
+            {
+                "first_name": "James",
+                "last_name": "Taylor",
+                "code": "JT009",
+                "slug": "james-taylor-jt009",
+                "department": {
+                    "department_id": 4,
+                    "department_name": "Department of Business Administration",
+                    "slug": "department-of-business-administration",
+                    "department_code": "DBA",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.226777Z"
+                },
+                "email": "james.taylor@example.com",
+                "phone": "987-456-3210",
+                "hire_date": "2019-09-05",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -78,9 +276,42 @@
         "slug": "civ-3101-structural-analysis",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:24.320000Z",
-        "updated_at": "2026-01-06T09:44:24.320000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:30.413899Z",
+        "updated_at": "2026-03-06T14:09:30.413899Z",
+        "teachers": [
+            {
+                "first_name": "John",
+                "last_name": "Doe",
+                "code": "JD001",
+                "slug": "john-doe-jd001",
+                "department": {
+                    "department_id": 1,
+                    "department_name": "Computer Science and Engineering",
+                    "slug": "department-of-cse",
+                    "department_code": "CSE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:41.383491Z"
+                },
+                "email": "john.doe@example.com",
+                "phone": "123-456-7890",
+                "hire_date": "2020-08-15",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -90,9 +321,42 @@
         "slug": "civ-3102-structural-analysis-lab",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:24.396000Z",
-        "updated_at": "2026-01-06T09:44:24.396000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:30.631435Z",
+        "updated_at": "2026-03-06T14:09:30.631997Z",
+        "teachers": [
+            {
+                "first_name": "Olivia",
+                "last_name": "Anderson",
+                "code": "OA010",
+                "slug": "olivia-anderson-oa010",
+                "department": {
+                    "department_id": 2,
+                    "department_name": "Civil Engineering",
+                    "slug": "civil-engineering",
+                    "department_code": "CE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.198562Z"
+                },
+                "email": "olivia.anderson@example.com",
+                "phone": "123-789-4567",
+                "hire_date": "2018-02-15",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -102,9 +366,42 @@
         "slug": "civ-3103-geotechnical-engineering",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:24.459000Z",
-        "updated_at": "2026-01-06T09:44:24.459000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:30.931593Z",
+        "updated_at": "2026-03-06T14:09:30.931593Z",
+        "teachers": [
+            {
+                "first_name": "Daniel",
+                "last_name": "Rodriguez",
+                "code": "DR013",
+                "slug": "daniel-rodriguez-dr013",
+                "department": {
+                    "department_id": 4,
+                    "department_name": "Department of Business Administration",
+                    "slug": "department-of-business-administration",
+                    "department_code": "DBA",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.226777Z"
+                },
+                "email": "daniel.rodriguez@example.com",
+                "phone": "654-123-7890",
+                "hire_date": "2017-12-01",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -114,9 +411,42 @@
         "slug": "civ-3104-geotechnical-engineering-lab",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:24.532000Z",
-        "updated_at": "2026-01-06T09:44:24.532000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:31.213696Z",
+        "updated_at": "2026-03-06T14:09:31.213696Z",
+        "teachers": [
+            {
+                "first_name": "Emma",
+                "last_name": "Martinez",
+                "code": "EM014",
+                "slug": "emma-martinez-em014",
+                "department": {
+                    "department_id": 2,
+                    "department_name": "Civil Engineering",
+                    "slug": "civil-engineering",
+                    "department_code": "CE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.198562Z"
+                },
+                "email": "emma.martinez@example.com",
+                "phone": "456-321-9876",
+                "hire_date": "2021-04-10",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -126,9 +456,42 @@
         "slug": "civ-3201-fluid-mechanics",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:24.601000Z",
-        "updated_at": "2026-01-06T09:44:24.601000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:31.574196Z",
+        "updated_at": "2026-03-06T14:09:31.574196Z",
+        "teachers": [
+            {
+                "first_name": "Sophia",
+                "last_name": "Garcia",
+                "code": "SG012",
+                "slug": "sophia-garcia-sg012",
+                "department": {
+                    "department_id": 3,
+                    "department_name": "Electrical and Electronics Engineering",
+                    "slug": "electrical-and-electronics-engineering",
+                    "department_code": "EEE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.212284Z"
+                },
+                "email": "sophia.garcia@example.com",
+                "phone": "789-456-1234",
+                "hire_date": "2020-10-20",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -138,9 +501,42 @@
         "slug": "civ-3202-fluid-mechanics-lab",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:24.664000Z",
-        "updated_at": "2026-01-06T09:44:24.664000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:31.841400Z",
+        "updated_at": "2026-03-06T14:09:31.841400Z",
+        "teachers": [
+            {
+                "first_name": "William",
+                "last_name": "Wilson",
+                "code": "WW005",
+                "slug": "william-wilson-ww005",
+                "department": {
+                    "department_id": 4,
+                    "department_name": "Department of Business Administration",
+                    "slug": "department-of-business-administration",
+                    "department_code": "DBA",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.226777Z"
+                },
+                "email": "william.wilson@example.com",
+                "phone": "321-654-9876",
+                "hire_date": "2022-01-15",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -150,9 +546,42 @@
         "slug": "cse-3100-web-based-application-labproject",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:23.702000Z",
-        "updated_at": "2026-01-06T09:44:23.702000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:27.277099Z",
+        "updated_at": "2026-03-06T14:09:27.277099Z",
+        "teachers": [
+            {
+                "first_name": "Daniel",
+                "last_name": "Rodriguez",
+                "code": "DR013",
+                "slug": "daniel-rodriguez-dr013",
+                "department": {
+                    "department_id": 4,
+                    "department_name": "Department of Business Administration",
+                    "slug": "department-of-business-administration",
+                    "department_code": "DBA",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.226777Z"
+                },
+                "email": "daniel.rodriguez@example.com",
+                "phone": "654-123-7890",
+                "hire_date": "2017-12-01",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -162,9 +591,42 @@
         "slug": "cse-3101-database-systems",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:23.736000Z",
-        "updated_at": "2026-01-06T13:51:26.652000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:27.306288Z",
+        "updated_at": "2026-03-06T14:09:27.306288Z",
+        "teachers": [
+            {
+                "first_name": "William",
+                "last_name": "Wilson",
+                "code": "WW005",
+                "slug": "william-wilson-ww005",
+                "department": {
+                    "department_id": 4,
+                    "department_name": "Department of Business Administration",
+                    "slug": "department-of-business-administration",
+                    "department_code": "DBA",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.226777Z"
+                },
+                "email": "william.wilson@example.com",
+                "phone": "321-654-9876",
+                "hire_date": "2022-01-15",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -174,9 +636,42 @@
         "slug": "cse-3102-database-systems-sessional",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:23.751000Z",
-        "updated_at": "2026-01-06T09:44:23.751000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:27.346080Z",
+        "updated_at": "2026-03-06T14:09:27.346080Z",
+        "teachers": [
+            {
+                "first_name": "Robert",
+                "last_name": "Thomas",
+                "code": "RT011",
+                "slug": "robert-thomas-rt011",
+                "department": {
+                    "department_id": 1,
+                    "department_name": "Computer Science and Engineering",
+                    "slug": "department-of-cse",
+                    "department_code": "CSE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:41.383491Z"
+                },
+                "email": "robert.thomas@example.com",
+                "phone": "321-987-6543",
+                "hire_date": "2022-05-01",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -186,9 +681,42 @@
         "slug": "cse-3103-data-communication",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:23.762000Z",
-        "updated_at": "2026-01-06T09:44:23.762000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:27.388815Z",
+        "updated_at": "2026-03-06T14:09:27.388815Z",
+        "teachers": [
+            {
+                "first_name": "James",
+                "last_name": "Taylor",
+                "code": "JT009",
+                "slug": "james-taylor-jt009",
+                "department": {
+                    "department_id": 4,
+                    "department_name": "Department of Business Administration",
+                    "slug": "department-of-business-administration",
+                    "department_code": "DBA",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.226777Z"
+                },
+                "email": "james.taylor@example.com",
+                "phone": "987-456-3210",
+                "hire_date": "2019-09-05",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -198,9 +726,42 @@
         "slug": "cse-3104-data-communication-sessional",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:23.778000Z",
-        "updated_at": "2026-01-06T09:44:23.778000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:27.448330Z",
+        "updated_at": "2026-03-06T14:09:27.448330Z",
+        "teachers": [
+            {
+                "first_name": "Sophia",
+                "last_name": "Garcia",
+                "code": "SG012",
+                "slug": "sophia-garcia-sg012",
+                "department": {
+                    "department_id": 3,
+                    "department_name": "Electrical and Electronics Engineering",
+                    "slug": "electrical-and-electronics-engineering",
+                    "department_code": "EEE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.212284Z"
+                },
+                "email": "sophia.garcia@example.com",
+                "phone": "789-456-1234",
+                "hire_date": "2020-10-20",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -210,9 +771,42 @@
         "slug": "cse-3105-microprocessors-and-assembly-language",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:23.791000Z",
-        "updated_at": "2026-01-06T09:44:23.792000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:27.496274Z",
+        "updated_at": "2026-03-06T14:09:27.496274Z",
+        "teachers": [
+            {
+                "first_name": "Sophia",
+                "last_name": "Garcia",
+                "code": "SG012",
+                "slug": "sophia-garcia-sg012",
+                "department": {
+                    "department_id": 3,
+                    "department_name": "Electrical and Electronics Engineering",
+                    "slug": "electrical-and-electronics-engineering",
+                    "department_code": "EEE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.212284Z"
+                },
+                "email": "sophia.garcia@example.com",
+                "phone": "789-456-1234",
+                "hire_date": "2020-10-20",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -222,9 +816,42 @@
         "slug": "cse-3106-microprocessors-and-assembly-language-sessional",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:23.806000Z",
-        "updated_at": "2026-01-06T09:44:23.806000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:27.558378Z",
+        "updated_at": "2026-03-06T14:09:27.558930Z",
+        "teachers": [
+            {
+                "first_name": "Olivia",
+                "last_name": "Anderson",
+                "code": "OA010",
+                "slug": "olivia-anderson-oa010",
+                "department": {
+                    "department_id": 2,
+                    "department_name": "Civil Engineering",
+                    "slug": "civil-engineering",
+                    "department_code": "CE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.198562Z"
+                },
+                "email": "olivia.anderson@example.com",
+                "phone": "123-789-4567",
+                "hire_date": "2018-02-15",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -234,9 +861,42 @@
         "slug": "cse-3108-technical-writing-and-presentation-sessional",
         "credit": "2.0",
         "credit_hours": "2.0",
-        "created_at": "2026-01-06T09:44:23.823000Z",
-        "updated_at": "2026-01-06T09:44:23.823000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:27.632317Z",
+        "updated_at": "2026-03-06T14:09:27.632825Z",
+        "teachers": [
+            {
+                "first_name": "Emma",
+                "last_name": "Martinez",
+                "code": "EM014",
+                "slug": "emma-martinez-em014",
+                "department": {
+                    "department_id": 2,
+                    "department_name": "Civil Engineering",
+                    "slug": "civil-engineering",
+                    "department_code": "CE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.198562Z"
+                },
+                "email": "emma.martinez@example.com",
+                "phone": "456-321-9876",
+                "hire_date": "2021-04-10",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -246,9 +906,42 @@
         "slug": "cse-3201-operating-systems",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:23.839000Z",
-        "updated_at": "2026-01-06T09:44:23.839000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:27.726323Z",
+        "updated_at": "2026-03-06T14:09:27.726323Z",
+        "teachers": [
+            {
+                "first_name": "Laura",
+                "last_name": "Martinez",
+                "code": "LM008",
+                "slug": "laura-martinez-lm008",
+                "department": {
+                    "department_id": 3,
+                    "department_name": "Electrical and Electronics Engineering",
+                    "slug": "electrical-and-electronics-engineering",
+                    "department_code": "EEE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.212284Z"
+                },
+                "email": "laura.martinez@example.com",
+                "phone": "456-789-1234",
+                "hire_date": "2021-11-10",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -258,9 +951,42 @@
         "slug": "cse-3202-operating-systems-sessional",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:23.859000Z",
-        "updated_at": "2026-01-06T09:44:23.859000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:27.818952Z",
+        "updated_at": "2026-03-06T14:09:27.818952Z",
+        "teachers": [
+            {
+                "first_name": "Emily",
+                "last_name": "Davis",
+                "code": "ED004",
+                "slug": "emily-davis-ed004",
+                "department": {
+                    "department_id": 3,
+                    "department_name": "Electrical and Electronics Engineering",
+                    "slug": "electrical-and-electronics-engineering",
+                    "department_code": "EEE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.212284Z"
+                },
+                "email": "emily.davis@example.com",
+                "phone": "444-987-6543",
+                "hire_date": "2018-06-10",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -270,9 +996,42 @@
         "slug": "cse-3301-software-engineering",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:23.878000Z",
-        "updated_at": "2026-01-06T09:44:23.878000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:27.925481Z",
+        "updated_at": "2026-03-06T14:09:27.925481Z",
+        "teachers": [
+            {
+                "first_name": "Jane",
+                "last_name": "Smith",
+                "code": "JS002",
+                "slug": "jane-smith-js002",
+                "department": {
+                    "department_id": 2,
+                    "department_name": "Civil Engineering",
+                    "slug": "civil-engineering",
+                    "department_code": "CE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.198562Z"
+                },
+                "email": "jane.smith@example.com",
+                "phone": "987-654-3210",
+                "hire_date": "2021-09-01",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -282,9 +1041,42 @@
         "slug": "eee-3101-electrical-circuits",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:23.896000Z",
-        "updated_at": "2026-01-06T09:44:23.896000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:28.024057Z",
+        "updated_at": "2026-03-06T14:09:28.024057Z",
+        "teachers": [
+            {
+                "first_name": "Robert",
+                "last_name": "Thomas",
+                "code": "RT011",
+                "slug": "robert-thomas-rt011",
+                "department": {
+                    "department_id": 1,
+                    "department_name": "Computer Science and Engineering",
+                    "slug": "department-of-cse",
+                    "department_code": "CSE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:41.383491Z"
+                },
+                "email": "robert.thomas@example.com",
+                "phone": "321-987-6543",
+                "hire_date": "2022-05-01",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -294,9 +1086,42 @@
         "slug": "eee-3102-electrical-circuits-lab",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:23.918000Z",
-        "updated_at": "2026-01-06T09:44:23.918000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:28.173353Z",
+        "updated_at": "2026-03-06T14:09:28.173353Z",
+        "teachers": [
+            {
+                "first_name": "David",
+                "last_name": "Lee",
+                "code": "DL007",
+                "slug": "david-lee-dl007",
+                "department": {
+                    "department_id": 1,
+                    "department_name": "Computer Science and Engineering",
+                    "slug": "department-of-cse",
+                    "department_code": "CSE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:41.383491Z"
+                },
+                "email": "david.lee@example.com",
+                "phone": "654-321-9876",
+                "hire_date": "2017-08-25",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -306,9 +1131,42 @@
         "slug": "eee-3103-electronics-i",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:23.938000Z",
-        "updated_at": "2026-01-06T09:44:23.938000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:28.291763Z",
+        "updated_at": "2026-03-06T14:09:28.291763Z",
+        "teachers": [
+            {
+                "first_name": "Olivia",
+                "last_name": "Anderson",
+                "code": "OA010",
+                "slug": "olivia-anderson-oa010",
+                "department": {
+                    "department_id": 2,
+                    "department_name": "Civil Engineering",
+                    "slug": "civil-engineering",
+                    "department_code": "CE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.198562Z"
+                },
+                "email": "olivia.anderson@example.com",
+                "phone": "123-789-4567",
+                "hire_date": "2018-02-15",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -318,9 +1176,42 @@
         "slug": "eee-3104-electronics-i-lab",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:23.960000Z",
-        "updated_at": "2026-01-06T09:44:23.960000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:28.419556Z",
+        "updated_at": "2026-03-06T14:09:28.419556Z",
+        "teachers": [
+            {
+                "first_name": "Robert",
+                "last_name": "Thomas",
+                "code": "RT011",
+                "slug": "robert-thomas-rt011",
+                "department": {
+                    "department_id": 1,
+                    "department_name": "Computer Science and Engineering",
+                    "slug": "department-of-cse",
+                    "department_code": "CSE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:41.383491Z"
+                },
+                "email": "robert.thomas@example.com",
+                "phone": "321-987-6543",
+                "hire_date": "2022-05-01",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -330,9 +1221,42 @@
         "slug": "eee-3201-power-systems",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:23.983000Z",
-        "updated_at": "2026-01-06T09:44:23.983000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:28.558945Z",
+        "updated_at": "2026-03-06T14:09:28.558945Z",
+        "teachers": [
+            {
+                "first_name": "Laura",
+                "last_name": "Martinez",
+                "code": "LM008",
+                "slug": "laura-martinez-lm008",
+                "department": {
+                    "department_id": 3,
+                    "department_name": "Electrical and Electronics Engineering",
+                    "slug": "electrical-and-electronics-engineering",
+                    "department_code": "EEE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.212284Z"
+                },
+                "email": "laura.martinez@example.com",
+                "phone": "456-789-1234",
+                "hire_date": "2021-11-10",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -342,9 +1266,42 @@
         "slug": "eee-3202-power-systems-lab",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:24.006000Z",
-        "updated_at": "2026-01-06T09:44:24.006000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:28.694213Z",
+        "updated_at": "2026-03-06T14:09:28.694213Z",
+        "teachers": [
+            {
+                "first_name": "Emma",
+                "last_name": "Martinez",
+                "code": "EM014",
+                "slug": "emma-martinez-em014",
+                "department": {
+                    "department_id": 2,
+                    "department_name": "Civil Engineering",
+                    "slug": "civil-engineering",
+                    "department_code": "CE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:50.198562Z"
+                },
+                "email": "emma.martinez@example.com",
+                "phone": "456-321-9876",
+                "hire_date": "2021-04-10",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -354,9 +1311,42 @@
         "slug": "eee-3301-digital-signal-processing",
         "credit": "3.0",
         "credit_hours": "3.0",
-        "created_at": "2026-01-06T09:44:24.033000Z",
-        "updated_at": "2026-01-06T09:44:24.033000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:28.826074Z",
+        "updated_at": "2026-03-06T14:09:28.826074Z",
+        "teachers": [
+            {
+                "first_name": "Michael",
+                "last_name": "Brown",
+                "code": "MB003",
+                "slug": "michael-brown-mb003",
+                "department": {
+                    "department_id": 1,
+                    "department_name": "Computer Science and Engineering",
+                    "slug": "department-of-cse",
+                    "department_code": "CSE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:41.383491Z"
+                },
+                "email": "michael.brown@example.com",
+                "phone": "555-123-4567",
+                "hire_date": "2019-07-01",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     },
     {
@@ -366,8 +1356,8 @@
         "slug": "hum-3101-industrial-law-and-safety-management",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:24.781000Z",
-        "updated_at": "2026-01-06T21:16:48.443000Z",
+        "created_at": "2026-03-06T14:09:32.361437Z",
+        "updated_at": "2026-03-06T14:09:32.361437Z",
         "teachers": [],
         "status": "Not Applicable"
     },
@@ -378,9 +1368,42 @@
         "slug": "math-3101-mathematics-v",
         "credit": "1.0",
         "credit_hours": "1.0",
-        "created_at": "2026-01-06T09:44:24.725000Z",
-        "updated_at": "2026-01-06T09:44:24.725000Z",
-        "teachers": [],
+        "created_at": "2026-03-06T14:09:32.082674Z",
+        "updated_at": "2026-03-06T14:09:32.082674Z",
+        "teachers": [
+            {
+                "first_name": "Thomas",
+                "last_name": "Hernandez",
+                "code": "TH015",
+                "slug": "thomas-hernandez-th015",
+                "department": {
+                    "department_id": 1,
+                    "department_name": "Computer Science and Engineering",
+                    "slug": "department-of-cse",
+                    "department_code": "CSE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 7,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": ""
+                    },
+                    "created_at": "2026-03-06T14:05:41.383491Z"
+                },
+                "email": "thomas.hernandez@example.com",
+                "phone": "123-654-7890",
+                "hire_date": "2019-01-15",
+                "status": {
+                    "id": 4,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": ""
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable"
     }
 ]

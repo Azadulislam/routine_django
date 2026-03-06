@@ -65,8 +65,8 @@ MIDDLEWARE = [
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5174",
-    "http://localhost:5175",
     "http://localhost:5173",
+    "http://localhost:4173",
     "http://localhost:4000",
     "http://127.0.0.1:3000",
     "http://localhost:8080",
@@ -106,12 +106,12 @@ WSGI_APPLICATION = "routineapi.wsgi.application"
 # }
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
+        'ENGINE': 'django.db.backends.mysql', # for postgresql change to 'django.db.backends.postgresql'
         'NAME': 'routine_db',
-        'USER': 'postgres',
+        'USER': 'root', # for postgresql change to 'postgres'
         'PASSWORD': '',
         'HOST': 'localhost',
-        'PORT': '5432',
+        'PORT': '3306', # for postgresql change to '5432'
     }
 }
 

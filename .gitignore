@@ -137,3 +137,4 @@ static/
 .env.local
 .env.production
 secrets.json
+*.pyc

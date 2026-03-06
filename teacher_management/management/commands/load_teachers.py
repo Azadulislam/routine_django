@@ -5,6 +5,7 @@ from teacher_management.models import Teacher
 from departments.models import Department
 from status.models import Status
 from course.models import Course, CourseTeacher
+import os
 
 class Command(BaseCommand):
     help = 'Loads initial teacher data from a JSON file into the database'
@@ -13,7 +14,7 @@ class Command(BaseCommand):
         self.stdout.write('Starting to load teacher data...')
         
         try:
-            with open('G:/routine/routineapi/teacher_management/management/commands/teachers.json') as f:
+            with open(os.path.join(os.path.dirname(__file__), 'teachers.json')) as f: # import teacher data from teachers.json use dir variable not static path
                 teachers_data = json.load(f)
         except FileNotFoundError:
             self.stdout.write(self.style.ERROR('teachers.json not found. Please create the file.'))

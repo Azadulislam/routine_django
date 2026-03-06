@@ -1,3 +1,5 @@
+from django.db import transaction
+from django.core.exceptions import ValidationError
 from typing import Any
 
 
@@ -180,36 +182,57 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
 
 
             try:
-                existing = RoutineData.objects.get(
-                    day_of_week=serializer.validated_data['day_of_week'],
-                    time_slot=serializer.validated_data['time_slot'],
-                    routine=serializer.validated_data['routine']
-                )
-                # Before updating, if the course is changing, delete the old hidden slots
-                if existing.course != serializer.validated_data.get('course'):
-                    self.delete_hidden_slots(existing)
+                with transaction.atomic():
+                    existing_qs = RoutineData.objects.filter(
+                        day_of_week=serializer.validated_data['day_of_week'],
+                        time_slot=serializer.validated_data['time_slot'],
+                        routine=serializer.validated_data['routine']
+                    )
+                    
+                    if existing_qs.exists():
+                        existing = existing_qs.first()
+                        # Before updating, if the course is changing, delete the old hidden slots
+                        if existing.course != serializer.validated_data.get('course'):
+                            self.delete_hidden_slots(existing)
 
-                # Update existing record
-                for attr, value in serializer.validated_data.items():
-                    setattr(existing, attr, value)
-                existing.save()
-                # After saving, we can check for course credit hours and create hidden slots
-                hidden_slots = self.create_hidden_slots(existing)
-                # Collect all rows: main instance + hidden slots
-                all_rows = [existing] + hidden_slots
-                # Return all rows with status (title and slug) using RoutineDataSerializer
-                response_serializer = RoutineDataSerializer(all_rows, many=True)
-                return Response(response_serializer.data, status=200)
-            except RoutineData.DoesNotExist:
-                # Create new record
-                new_instance = serializer.save()
-                # After creating, we can check for course credit hours and create hidden slots
-                hidden_slots = self.create_hidden_slots(new_instance)
-                # Collect all rows: main instance + hidden slots
-                all_rows = [new_instance] + hidden_slots
-                # Return all rows with status (title and slug) using RoutineDataSerializer
-                response_serializer = RoutineDataSerializer(all_rows, many=True)
-                return Response(response_serializer.data, status=201)
+                        # Update existing record
+                        for attr, value in serializer.validated_data.items():
+                            setattr(existing, attr, value)
+                        
+                        try:
+                            existing.save()
+                        except ValidationError as e:
+                            error_msg = e.message_dict if hasattr(e, 'message_dict') else e.messages
+                            if isinstance(error_msg, dict) and '__all__' in error_msg:
+                                error_msg = error_msg['__all__']
+                            return Response({'error': error_msg}, status=400)
+
+                        # After saving, we can check for course credit hours and create hidden slots
+                        hidden_slots = self.create_hidden_slots(existing)
+                        # Collect all rows: main instance + hidden slots
+                        all_rows = [existing] + hidden_slots
+                        # Return all rows with status (title and slug) using RoutineDataSerializer
+                        response_serializer = RoutineDataSerializer(all_rows, many=True)
+                        return Response(response_serializer.data, status=200)
+                    else:
+                        # Create new record
+                        try:
+                            new_instance = serializer.save()
+                        except ValidationError as e:
+                            error_msg = e.message_dict if hasattr(e, 'message_dict') else e.messages
+                            if isinstance(error_msg, dict) and '__all__' in error_msg:
+                                error_msg = error_msg['__all__']
+                            return Response({'error': error_msg}, status=400)
+                        
+                        # After creating, we can check for course credit hours and create hidden slots
+                        hidden_slots = self.create_hidden_slots(new_instance)
+                        # Collect all rows: main instance + hidden slots
+                        all_rows = [new_instance] + hidden_slots
+                        # Return all rows with status (title and slug) using RoutineDataSerializer
+                        response_serializer = RoutineDataSerializer(all_rows, many=True)
+                        return Response(response_serializer.data, status=201)
+            except Exception as e:
+                return Response({'error': str(e)}, status=400)
         return Response(serializer.errors, status=400)
 
     def _iterate_hidden_slots(self, routine_data_instance):
@@ -302,23 +325,26 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
                 time_slot=validated_data['time_slot'],
                 routine=validated_data['routine']
             )
-            # Check if room is already occupied for this routine, day, and time slot (matches DB constraint)
-            if room and RoutineData.objects.filter(
-                routine=validated_data['routine'],
-                day_of_week=validated_data['day_of_week'],
-                time_slot=validated_data['time_slot'],
-                room=room
-            ).exclude(id=routine_data.id).exists():
-                return Response({'error': 'Room is already occupied for this day and time slot'}, status=400)
             
-            routine_data.room = room
-            routine_data.save()
+            # The model's save method now handles cross-routine room validation
+            try:
+                with transaction.atomic():
+                    routine_data.room = room
+                    routine_data.save()
 
-            # If this is a main slot, update its hidden slots' room
-            if routine_data.status.slug != 'hidden-routine_data':
-                self.update_hidden_slots_room(routine_data, room)
+                    # If this is a main slot, update its hidden slots' room
+                    if routine_data.status.slug != 'hidden-routine_data':
+                        self.update_hidden_slots_room(routine_data, room)
 
-            return Response({'message': 'Room updated successfully'}, status=200)
+                return Response({'message': 'Room updated successfully'}, status=200)
+            except ValidationError as e:
+                # Format the validation error for the API response
+                error_msg = e.message_dict if hasattr(e, 'message_dict') else str(e)
+                if isinstance(error_msg, dict) and '__all__' in error_msg:
+                    error_msg = error_msg['__all__']
+                return Response({'error': error_msg}, status=400)
+            except Exception as e:
+                return Response({'error': str(e)}, status=400)
         except RoutineData.DoesNotExist:
             return Response({'error': 'Routine data not found'}, status=404)
     

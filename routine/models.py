@@ -100,5 +100,29 @@ class RoutineData(models.Model):
         verbose_name = "Routine Data"
         verbose_name_plural = "Routine Data"
 
+    def clean(self):
+        super().clean()
+        if self.room:
+            # Check for room conflicts in ANY non-archived routine
+            conflicting_slots = RoutineData.objects.filter(
+                day_of_week=self.day_of_week,
+                time_slot=self.time_slot,
+                room=self.room
+            ).exclude(routine__status__slug='archived-routine')
+            
+            if self.pk:
+                conflicting_slots = conflicting_slots.exclude(pk=self.pk)
+            
+            if conflicting_slots.exists():
+                conflict = conflicting_slots.first()
+                raise ValidationError(
+                    f"Room {self.room} is already occupied in routine '{conflict.routine.name}' "
+                    f"for this day and time slot."
+                )
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return f"{self.routine.name} - {self.time_slot} - {self.course}"

@@ -8,6 +8,7 @@ class BatchSerializer(serializers.ModelSerializer):
     class Meta:
         model = Batch
         fields = '__all__'
+        read_only_fields = ('slug',)
 
 class BatchListSerializer(serializers.ModelSerializer):
     department = DepartmentSerializer()

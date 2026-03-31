@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from rest_framework.validators import UniqueValidator
 from .models import Teacher
 # from departments.serializers import DepartmentListSerializer # Removed top-level import
 from status.serializers import StatusSerializer
@@ -9,6 +10,34 @@ class TeacherSerializer(serializers.ModelSerializer):
     class Meta:
         model = Teacher
         fields = '__all__'
+        read_only_fields = ('slug',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Remove unique validators for code and email to handle them in validate methods
+        if self.instance is not None:  # Only on update
+            for field_name in ['code', 'email']:
+                if field_name in self.fields:
+                    self.fields[field_name].validators = [
+                        v for v in self.fields[field_name].validators 
+                        if not isinstance(v, UniqueValidator)
+                    ]
+
+    def validate_code(self, value):
+        qs = Teacher.objects.filter(code=value)
+        if self.instance:
+            qs = qs.exclude(pk=self.instance.pk)
+        if qs.exists():
+            raise serializers.ValidationError("Teacher with this code already exists.")
+        return value
+
+    def validate_email(self, value):
+        qs = Teacher.objects.filter(email=value)
+        if self.instance:
+            qs = qs.exclude(pk=self.instance.pk)
+        if qs.exists():
+            raise serializers.ValidationError("Teacher with this email already exists.")
+        return value
 
 class TeacherListSerializer(serializers.ModelSerializer):
     department = serializers.SerializerMethodField()

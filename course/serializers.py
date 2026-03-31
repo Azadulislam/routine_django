@@ -10,6 +10,7 @@ class CourseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Course
         fields = ('id', 'name', 'code', 'slug', 'credit', 'credit_hours', 'created_at', 'updated_at', 'teachers', 'status')
+        read_only_fields = ('slug',)
 
     def get_teachers(self, obj):
         teacher_serializer = TeacherListSerializer(

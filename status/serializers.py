@@ -5,3 +5,4 @@ class StatusSerializer(serializers.ModelSerializer):
     class Meta:
         model = Status
         fields = ('id', 'title', 'slug', 'type', 'description')
+        read_only_fields = ('slug',)

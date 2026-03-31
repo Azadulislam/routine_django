@@ -1,11 +1,14 @@
 from rest_framework import viewsets
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from .models import Classroom
 from .serializers import ClassroomSerializer, ClassroomListSerializer
+from permissions import DynamicModelPermission
 
 class ClassroomViewSet(viewsets.ModelViewSet):
     queryset = Classroom.objects.all()
+    permission_classes = [IsAuthenticated, DynamicModelPermission]
 
     def get_serializer_class(self):
         if self.action == 'list':
@@ -16,11 +19,11 @@ class ClassroomViewSet(viewsets.ModelViewSet):
     def get_classrooms_for_routine(self, request):
         timeslot_id = request.data.get('timeslot', None)
         day_of_week = request.data.get('day_of_week', None)
-        
+
         classrooms = Classroom.objects.all()
         serializer = ClassroomListSerializer(
-            classrooms, 
-            many=True, 
+            classrooms,
+            many=True,
             context={'timeslot': timeslot_id, 'day_of_week': day_of_week}
         )
         return Response(serializer.data)

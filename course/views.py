@@ -1,12 +1,15 @@
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from .models import Course
 from .serializers import CourseSerializer
+from permissions import DynamicModelPermission
 
 class CourseViewSet(viewsets.ModelViewSet):
     queryset = Course.objects.all()
     serializer_class = CourseSerializer
+    permission_classes = [IsAuthenticated, DynamicModelPermission]
 
     @action(detail=False, methods=['post'])
     def get_courses_for_routine(self, request):
@@ -19,12 +22,12 @@ class CourseViewSet(viewsets.ModelViewSet):
             return Response({'error': 'Year and semester parameters are required.'}, status=status.HTTP_400_BAD_REQUEST)
 
         from django.db.models import Q
-        
+
         courses = Course.objects.filter(
             Q(department__slug__iexact=department) | Q(department__isnull=True),
-            year__slug__iexact=year, 
+            year__slug__iexact=year,
             semester__slug__iexact=semester
         )
-        
+
         serializer = CourseSerializer(courses, many=True, context={'timeslot': timeslot_id, 'day_of_week': request.data.get('day_of_week', None)})
         return Response(serializer.data)

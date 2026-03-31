@@ -9,6 +9,7 @@ class ClassroomSerializer(serializers.ModelSerializer):
     class Meta:
         model = Classroom
         fields = ('classroom_id', 'room_number', 'slug', 'building', 'capacity', 'status', 'status_availability')
+        read_only_fields = ('slug',)
 
     def get_status_availability(self, obj):
         timeslot_id = self.context.get('timeslot')
@@ -32,6 +33,7 @@ class ClassroomListSerializer(serializers.ModelSerializer):
     class Meta:
         model = Classroom
         fields = ('classroom_id', 'room_number', 'slug', 'building', 'capacity', 'status', 'status_availability')
+        read_only_fields = ('slug',)
 
     def get_status_availability(self, obj):
         timeslot_id = self.context.get('timeslot')

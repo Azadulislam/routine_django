@@ -22,7 +22,7 @@ DATA_CACHE_DIR = Path(__file__).resolve().parent.parent / 'data_cache/'
 SECRET_KEY = "django-insecure-9-#v)2q=kjv$s4o9(7$sxsd%-s$ki1lx$7hli9bmjz@3rzm8ey"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'localhost:8080', 'https://routine.azadulislam.top', 'https://routinebk.azadulislam.top']
 
@@ -43,13 +43,16 @@ INSTALLED_APPS = [
     "classroom",
     "batch",
     "rest_framework",
+    "rest_framework.authtoken",
     "timeslot",
     "batch_year",
     "days",
     "routine",
     "course",
     "corsheaders",
-    "settings"
+    "settings",
+    "organization",
+    "accounts"
 ]
 
 MIDDLEWARE = [
@@ -91,6 +94,13 @@ TEMPLATES = [
         },
     },
 ]
+
+# myproject/settings.py
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+    ],
+}
 
 WSGI_APPLICATION = "routineapi.wsgi.application"
 

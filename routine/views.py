@@ -5,6 +5,7 @@ from typing import Any
 
 from rest_framework import viewsets
 from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from days.models import Day
 from classroom.models import Classroom
@@ -16,6 +17,7 @@ from .serializers import RoutineSerializer, RoutineListSerializer, RoutineDataSe
 from status.models import Status
 from timeslot.models import TimeSlot
 from django.conf import settings
+from permissions import DynamicModelPermission
 import json
 import os
 def _serialize_timeslot_for_cache(timeslot):
@@ -50,6 +52,7 @@ from .utils import generate_routine_pdf # New import
 class RoutineViewSet(viewsets.ModelViewSet):
     queryset = Routine.objects.all()
     lookup_field = 'slug'
+    permission_classes = [IsAuthenticated, DynamicModelPermission]
 
     def get_serializer_class(self):
         if self.action == 'list' or self.action == 'retrieve':
@@ -133,6 +136,7 @@ class RoutineViewSet(viewsets.ModelViewSet):
 
 class RoutineDataViewSet(viewsets.ModelViewSet):
     queryset = RoutineData.objects.all()
+    permission_classes = [IsAuthenticated, DynamicModelPermission]
 
     def get_serializer_class(self):
         if self.action == 'list' or self.action == 'retrieve':

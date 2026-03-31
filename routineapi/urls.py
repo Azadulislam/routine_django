@@ -20,14 +20,15 @@ from django.urls import path, include
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/auth/", include("accounts.urls")),
     path("api/", include("status.urls")),
     path("api/", include("semester.urls")),
     path("api/", include("batch_year.urls")),
     path("api/", include("departments.urls")),
     path("api/", include("teacher_management.urls")),
     path("api/", include("batch.urls")), # Added batch urls
-    path("api/", include("classroom.urls")), # Added classroom urls
     path("api/", include("routine.urls")),
+    path("api/", include("classroom.urls")), # Added classroom urls    path("api/", include("organization.urls")),  # Organization/External API integration    path("api/", include("routine.urls")),
     path("api/", include("days.urls")), # Added days urls
     path("api/", include("timeslot.urls")), # Added timeslot urls
     path("api/", include("course.urls")),

@@ -1,4 +1,5 @@
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from classroom.models import Classroom
 from status.models import Status
@@ -17,6 +18,7 @@ from settings.models import AppSettings
 from status.serializers import StatusSerializer
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def get_status_data(request):
     use_cache = AppSettings.get_setting('use_cache', default=False)
     if use_cache:
@@ -44,6 +46,7 @@ def get_status_data(request):
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def get_classrooms(request):
     use_cache = AppSettings.get_setting('use_cache', default=False)
     if use_cache:
@@ -262,6 +265,7 @@ def _get_timeslots_from_db():
     return [_serialize_timeslot_for_cache(timeslot) for timeslot in timeslots]
     
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def form_data(request):
     """Get all data needed for routine form"""
     use_cache = _get_use_cache(request)

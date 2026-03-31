@@ -8,3 +8,4 @@ class DaySerializer(serializers.ModelSerializer):
     class Meta:
         model = Day
         fields = ('id', 'name', 'slug', 'order', 'status', 'created_at')
+        read_only_fields = ('slug',)

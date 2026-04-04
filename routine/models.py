@@ -4,6 +4,7 @@ from django.db import models
 from django.utils.text import slugify
 from django.utils import timezone
 from datetime import date
+from organization.models import BaseTenantModel
 
 # Import foreign key models
 from days.models import Day
@@ -23,7 +24,7 @@ def get_draft_status():
     except Status.DoesNotExist:
         return None
 
-class Routine(models.Model):
+class Routine(BaseTenantModel):
     id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=255, unique=True)
     slug = models.SlugField(max_length=255, unique=True)
@@ -81,7 +82,7 @@ def get_available_status():
     except Status.DoesNotExist:
         return None
 
-class RoutineData(models.Model):
+class RoutineData(BaseTenantModel):
     id = models.AutoField(primary_key=True)
     routine = models.ForeignKey(Routine, on_delete=models.CASCADE, related_name='routine_data')
     day_of_week = models.ForeignKey(Day, on_delete=models.CASCADE, related_name='routines')

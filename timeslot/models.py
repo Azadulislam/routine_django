@@ -2,6 +2,7 @@ from django.db import models
 from django.utils.text import slugify
 import uuid
 from status.models import Status
+from organization.models import BaseTenantModel
 
 def get_default_status_pk():
     try:
@@ -9,7 +10,7 @@ def get_default_status_pk():
     except Status.DoesNotExist:
         return None
 
-class TimeSlot(models.Model):
+class TimeSlot(BaseTenantModel):
     id = models.AutoField(primary_key=True)
     start_time = models.TimeField()
     end_time = models.TimeField()

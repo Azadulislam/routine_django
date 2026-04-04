@@ -4,8 +4,9 @@ from teacher_management.models import Teacher
 from departments.models import Department
 from batch_year.models import BatchYear
 from semester.models import Semester
+from organization.models import BaseTenantModel
 
-class Course(models.Model):
+class Course(BaseTenantModel):
     id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=255, unique=True)
     code = models.CharField(max_length=20, unique=True)

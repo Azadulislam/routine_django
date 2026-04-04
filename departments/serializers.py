@@ -5,12 +5,31 @@ from status.serializers import StatusSerializer
 from status.models import Status
 
 class DepartmentSerializer(serializers.ModelSerializer):
-    status = serializers.SlugRelatedField(slug_field='title', queryset=Status.objects.filter(type='department'))
-
     class Meta:
         model = Department
         fields = '__all__'
         read_only_fields = ('slug',)
+
+    def to_internal_value(self, data):
+        # Handle status slug to ID mapping
+        if 'status' in data and isinstance(data['status'], str):
+            try:
+                # Try by slug first
+                status_obj = Status.objects.get(slug=data['status'])
+                data['status'] = status_obj.pk
+            except Status.DoesNotExist:
+                # Then by title (backward compatibility)
+                try:
+                    status_obj = Status.objects.get(title=data['status'], type='department')
+                    data['status'] = status_obj.pk
+                except Status.DoesNotExist:
+                    # If it's a slug that doesn't exist, try getting the default for department
+                    try:
+                        default_status = Status.objects.get(slug='active-department')
+                        data['status'] = default_status.pk
+                    except Status.DoesNotExist:
+                        data.pop('status', None)
+        return super().to_internal_value(data)
 
 class DepartmentListSerializer(serializers.ModelSerializer):
     head_teacher = TeacherSerializer()

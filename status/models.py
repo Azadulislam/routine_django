@@ -1,9 +1,10 @@
 from django.db import models
 from django.utils.text import slugify
+from organization.models import BaseTenantModel
 
 # Create your models here.
 
-class Status(models.Model):
+class Status(BaseTenantModel):
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True, blank=True)
     type = models.CharField(max_length=50)

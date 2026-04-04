@@ -49,7 +49,9 @@ from rest_framework import status # Import status for HTTP_404_NOT_FOUND
 from django.shortcuts import get_object_or_404 # For cleaner object retrieval
 from .utils import generate_routine_pdf # New import
 
-class RoutineViewSet(viewsets.ModelViewSet):
+from organization.mixins import TenantViewSetMixin
+
+class RoutineViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     queryset = Routine.objects.all()
     lookup_field = 'slug'
     permission_classes = [IsAuthenticated, DynamicModelPermission]
@@ -63,7 +65,12 @@ class RoutineViewSet(viewsets.ModelViewSet):
         """Override create to return data with slug, semester, and batch"""
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        self.perform_create(serializer)
+        # Use mixin's perform_create or pass organization explicitly
+        organization = getattr(request, 'organization', None)
+        if organization:
+            serializer.save(organization=organization)
+        else:
+            serializer.save()
         headers = self.get_success_headers(serializer.data)
         
         # Return the created routine using RoutineListSerializer to include slug, semester, and batch
@@ -268,6 +275,7 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
     def create_hidden_slots(self, routine_data_instance):
         """Create hidden slots and return list of created instances"""
         created_slots = []
+        organization = getattr(routine_data_instance, 'organization', None)
         for next_slot, hidden_status in self._iterate_hidden_slots(routine_data_instance):
             hidden_slot = RoutineData.objects.create(
                 routine=routine_data_instance.routine,
@@ -276,7 +284,8 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
                 teacher=routine_data_instance.teacher,
                 room=routine_data_instance.room,
                 time_slot=next_slot,
-                status=hidden_status
+                status=hidden_status,
+                organization=organization
             )
             created_slots.append(hidden_slot)
         return created_slots

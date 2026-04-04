@@ -26,11 +26,12 @@ urlpatterns = [
     path("api/", include("batch_year.urls")),
     path("api/", include("departments.urls")),
     path("api/", include("teacher_management.urls")),
-    path("api/", include("batch.urls")), # Added batch urls
+    path("api/", include("batch.urls")),
     path("api/", include("routine.urls")),
-    path("api/", include("classroom.urls")), # Added classroom urls    path("api/", include("organization.urls")),  # Organization/External API integration    path("api/", include("routine.urls")),
-    path("api/", include("days.urls")), # Added days urls
-    path("api/", include("timeslot.urls")), # Added timeslot urls
+    path("api/", include("classroom.urls")),
+    path("api/", include("organization.urls")),
+    path("api/", include("days.urls")),
+    path("api/", include("timeslot.urls")),
     path("api/", include("course.urls")),
     path("api/data_cache/", include("data_cache.urls")),
 ]

@@ -1,8 +1,9 @@
 from django.db import models
 from django.utils.text import slugify
 from status.models import Status
+from organization.models import BaseTenantModel
 
-class Day(models.Model):
+class Day(BaseTenantModel):
     id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=100, unique=True)
     slug = models.SlugField(max_length=100, unique=True, blank=True)

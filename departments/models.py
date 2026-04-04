@@ -1,8 +1,9 @@
 from django.db import models
 from django.utils.text import slugify
 from status.models import Status # Import the Status model
+from organization.models import BaseTenantModel
 
-class Department(models.Model):
+class Department(BaseTenantModel):
     department_id = models.AutoField(primary_key=True)
     department_name = models.CharField(max_length=255)
     slug = models.SlugField(unique=True, blank=True, max_length=255)

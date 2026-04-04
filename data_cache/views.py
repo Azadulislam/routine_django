@@ -128,7 +128,8 @@ def _serialize_year_for_cache(year):
         "title": year.title,
         "slug": year.slug,
         "code": year.code,
-        "created_at": year.created_at.isoformat() if year.created_at else None
+        "created_at": year.created_at.isoformat() if year.created_at else None,
+        "year_name": year.title
     }
 
 def _get_years_from_db():
@@ -142,7 +143,9 @@ def _serialize_semester_for_cache(semester):
         "semester_id": semester.semester_id,
         "title": semester.title,
         "slug": semester.slug,
-        "code": semester.code
+        "code": semester.code,
+        "semester_name": semester.title,
+        "semester_code": semester.code
     }
 
 def _get_semesters_from_db():
@@ -156,6 +159,7 @@ def _serialize_teacher_for_cache(teacher):
         "teacher_id": teacher.teacher_id,
         "first_name": teacher.first_name,
         "last_name": teacher.last_name,
+        "name": f"{teacher.first_name} {teacher.last_name or ''}".strip(),
         "code": teacher.code,
         "slug": teacher.slug,
         "email": teacher.email,
@@ -224,7 +228,10 @@ def _serialize_course_for_cache(course):
         "credit_hours": str(course.credit_hours) if course.credit_hours else None,
         "created_at": course.created_at.isoformat() if course.created_at else None,
         "updated_at": course.updated_at.isoformat() if course.updated_at else None,
-        "teachers": teachers_data
+        "teachers": teachers_data,
+        "course_name": course.name,
+        "course_code": course.code,
+        "credits": float(course.credit) if course.credit else 0.0
     }
 
 def _get_courses_from_db():
@@ -239,7 +246,8 @@ def _serialize_day_for_cache(day):
         "name": day.name,
         "slug": day.slug,
         "status": day.status.title if day.status else "Available",
-        "created_at": day.created_at.isoformat() if day.created_at else None
+        "created_at": day.created_at.isoformat() if day.created_at else None,
+        "day_name": day.name
     }
 
 def _get_days_from_db():

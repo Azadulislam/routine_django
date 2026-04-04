@@ -24,7 +24,7 @@ SECRET_KEY = "django-insecure-9-#v)2q=kjv$s4o9(7$sxsd%-s$ki1lx$7hli9bmjz@3rzm8ey
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'localhost:8080', 'https://routine.azadulislam.top', 'https://routinebk.azadulislam.top']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'localhost:8080', 'routine.azadulislam.top', 'routinebk.azadulislam.top', 'localhost:3001']
 
 
 # Application definition
@@ -62,6 +62,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "organization.middleware.OrganizationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -72,10 +73,17 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:4173",
     "http://localhost:4000",
     "http://127.0.0.1:3000",
+    "http://localhost:3001",
     "http://localhost:8080",
     "https://routine.test",
     "https://routine.azadulislam.top",
     "https://routinebk.azadulislam.top",
+]
+
+from corsheaders.defaults import default_headers
+
+CORS_ALLOW_HEADERS = list(default_headers) + [
+    "x-organization-id",
 ]
 
 ROOT_URLCONF = "routineapi.urls"

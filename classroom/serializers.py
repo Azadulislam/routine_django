@@ -3,6 +3,8 @@ from .models import Classroom
 from status.serializers import StatusSerializer
 from routine.models import RoutineData
 
+from status.models import Status
+
 class ClassroomSerializer(serializers.ModelSerializer):
     status_availability = serializers.SerializerMethodField()
 
@@ -10,6 +12,21 @@ class ClassroomSerializer(serializers.ModelSerializer):
         model = Classroom
         fields = ('classroom_id', 'room_number', 'slug', 'building', 'capacity', 'status', 'status_availability')
         read_only_fields = ('slug',)
+
+    def to_internal_value(self, data):
+        # Handle status slug to ID mapping
+        if 'status' in data and isinstance(data['status'], str):
+            try:
+                status_obj = Status.objects.get(slug=data['status'])
+                data['status'] = status_obj.pk
+            except Status.DoesNotExist:
+                # If it's a slug that doesn't exist, try getting the default for classroom
+                try:
+                    default_status = Status.objects.get(slug='available-classroom')
+                    data['status'] = default_status.pk
+                except Status.DoesNotExist:
+                    data.pop('status', None)
+        return super().to_internal_value(data)
 
     def get_status_availability(self, obj):
         timeslot_id = self.context.get('timeslot')

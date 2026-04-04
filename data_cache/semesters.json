@@ -6,9 +6,9 @@
         "code": "2nd semester"
     },
     {
-        "semester_id": 2,
+        "semester_id": 4,
         "title": "Spring",
-        "slug": "1st-semester-spring",
-        "code": "1st semester"
+        "slug": "1st-semister-spring",
+        "code": "1st semister"
     }
 ]

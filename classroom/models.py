@@ -1,8 +1,9 @@
 from django.db import models
 from django.utils.text import slugify
 from status.models import Status
+from organization.models import BaseTenantModel
 
-class Classroom(models.Model):
+class Classroom(BaseTenantModel):
     classroom_id = models.AutoField(primary_key=True)
     room_number = models.CharField(max_length=100, unique=True)
     slug = models.SlugField(max_length=255, unique=True, blank=True)

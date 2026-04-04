@@ -3,7 +3,7 @@
         "batch_id": 1,
         "batch_name": "1st Batch",
         "slug": "department-of-cse-1st-batch",
-        "department": "Department of CSE",
+        "department": "Computer Science and Engineering",
         "department_id": 1,
         "start_year": 2023,
         "end_year": 2027,
@@ -15,7 +15,7 @@
         "batch_id": 2,
         "batch_name": "2nd Batch",
         "slug": "department-of-cse-2nd-batch",
-        "department": "Department of CSE",
+        "department": "Computer Science and Engineering",
         "department_id": 1,
         "start_year": 2024,
         "end_year": 2028,
@@ -27,12 +27,24 @@
         "batch_id": 3,
         "batch_name": "3rd Batch",
         "slug": "department-of-cse-3rd-batch",
-        "department": "Department of CSE",
+        "department": "Computer Science and Engineering",
         "department_id": 1,
         "start_year": 2025,
         "end_year": 2029,
         "advisor": null,
         "advisor_id": null,
+        "status": "Active"
+    },
+    {
+        "batch_id": 4,
+        "batch_name": "5th Batch",
+        "slug": "computer-science-and-engineering-5th-batch",
+        "department": "Computer Science and Engineering",
+        "department_id": 1,
+        "start_year": 2026,
+        "end_year": 2030,
+        "advisor": "Jane Smith",
+        "advisor_id": 2,
         "status": "Active"
     }
 ]

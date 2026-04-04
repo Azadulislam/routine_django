@@ -22,9 +22,13 @@ class CourseCodeSerializer(CourseSerializer):
 
 class TeacherCodeSerializer(TeacherSerializer):
     teacher_code = serializers.CharField(source='code')
+    name = serializers.SerializerMethodField()
 
     class Meta(TeacherSerializer.Meta):
-        fields = ('teacher_id', 'first_name', 'last_name', 'teacher_code', 'slug', 'status')
+        fields = ('teacher_id', 'first_name', 'last_name', 'name', 'teacher_code', 'slug', 'status')
+
+    def get_name(self, obj):
+        return f"{obj.first_name} {obj.last_name or ''}".strip()
 
 class RoutineDataSerializer(serializers.ModelSerializer):
     teacher = TeacherSerializer()

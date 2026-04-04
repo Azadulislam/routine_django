@@ -96,6 +96,44 @@ class Organization(models.Model):
         self.save(update_fields=["last_synced", "updated_at"])
 
 
+class TenantManager(models.Manager):
+    """
+    Manager to filter querysets by organization.
+    Supports global data if is_global=True or organization=None.
+    """
+
+    def for_organization(self, organization):
+        """Filter data for a specific organization + global data."""
+        if organization is None:
+            return self.get_queryset().filter(is_global=True)
+        return self.get_queryset().filter(
+            models.Q(organization=organization) | models.Q(is_global=True)
+        )
+
+
+class BaseTenantModel(models.Model):
+    """
+    Abstract base model for all multi-tenant models.
+    """
+    organization = models.ForeignKey(
+        Organization,
+        on_delete=models.CASCADE,
+        related_name="%(class)s_data",
+        null=True,  # Nullable for backward compatibility & global data
+        blank=True,
+        db_index=True
+    )
+    is_global = models.BooleanField(
+        default=False,
+        help_text="If true, this data is shared across all organizations."
+    )
+
+    objects = TenantManager()
+
+    class Meta:
+        abstract = True
+
+
 class SyncLog(models.Model):
     """
     Audit trail for all sync operations.

@@ -1,7 +1,8 @@
 from django.db import models
 from django.utils.text import slugify
+from organization.models import BaseTenantModel
 
-class Semester(models.Model):
+class Semester(BaseTenantModel):
     semester_id = models.AutoField(primary_key=True)
     title = models.CharField(max_length=100)
     code = models.CharField(max_length=20, unique=True)

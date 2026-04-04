@@ -3,8 +3,9 @@ from django.utils.text import slugify
 from departments.models import Department
 from teacher_management.models import Teacher
 from status.models import Status
+from organization.models import BaseTenantModel
 
-class Batch(models.Model):
+class Batch(BaseTenantModel):
     batch_id = models.AutoField(primary_key=True)
     batch_name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=255, unique=True, blank=True)

@@ -12,15 +12,26 @@ class OrganizationMiddleware(MiddlewareMixin):
 
     def process_request(self, request):
         request.organization = None
-        
-        # 1. Check header
-        org_id = request.headers.get('X-Organization-ID')
-        if org_id:
+        request.organization_header_provided = False
+        request.organization_header_valid = True
+
+        # 1. Check header (support both legacy and alias header names)
+        raw_org_value = (
+            request.headers.get('X-Organization-ID')
+            or request.headers.get('X-Organization')
+        )
+        if raw_org_value:
+            request.organization_header_provided = True
+            org_value = str(raw_org_value).strip()
             try:
-                request.organization = Organization.objects.get(organization_id=org_id)
+                if org_value.isdigit():
+                    request.organization = Organization.objects.get(organization_id=int(org_value))
+                else:
+                    request.organization = Organization.objects.get(code=org_value)
                 return
-            except (Organization.DoesNotExist, ValueError):
-                pass
+            except (Organization.DoesNotExist, ValueError, TypeError):
+                request.organization_header_valid = False
+                return
 
         # 2. Check user profile
         if request.user.is_authenticated:

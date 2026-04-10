@@ -1,7 +1,7 @@
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated, IsAdminUser
+from rest_framework.permissions import IsAuthenticated, IsAdminUser, BasePermission
 from django.shortcuts import get_object_or_404
 from django.utils.timezone import now
 import logging
@@ -19,9 +19,21 @@ from organization.services.sync_service import (
     OrganizationSyncService,
     SyncError,
 )
-from permissions import DynamicModelPermission
+from permissions import (
+    DynamicModelPermission,
+    user_has_organization_membership,
+    resolve_effective_permission_strings,
+    group_permissions_by_model,
+)
 
 logger = logging.getLogger(__name__)
+
+
+class IsSuperUser(BasePermission):
+    """Allow access only to superusers."""
+
+    def has_permission(self, request, view):
+        return bool(request.user and request.user.is_authenticated and request.user.is_superuser)
 
 
 class OrganizationViewSet(viewsets.ModelViewSet):
@@ -38,7 +50,7 @@ class OrganizationViewSet(viewsets.ModelViewSet):
 
     queryset = Organization.objects.all()
     serializer_class = OrganizationSerializer
-    permission_classes = [IsAuthenticated, DynamicModelPermission]
+    permission_classes = [IsAuthenticated, IsSuperUser]
     filterset_fields = ["status", "is_active", "external_source"]
     search_fields = ["name", "code", "email", "external_id"]
     ordering_fields = ["created_at", "updated_at", "name"]
@@ -46,17 +58,12 @@ class OrganizationViewSet(viewsets.ModelViewSet):
 
     def get_permissions(self):
         """
-        Override permissions:
-        - List/Retrieve: Any authenticated user
-        - Create/Update/Delete: Admin only
+        Restrict all organization endpoints to superusers only.
         """
-        if self.action in ["create", "update", "partial_update", "destroy"]:
-            permission_classes = [IsAuthenticated, IsAdminUser]
-        else:
-            permission_classes = [IsAuthenticated]
+        permission_classes = [IsAuthenticated, IsSuperUser]
         return [permission() for permission in permission_classes]
 
-    @action(detail=False, methods=["post"], permission_classes=[IsAdminUser])
+    @action(detail=False, methods=["post"], permission_classes=[IsAuthenticated, IsSuperUser])
     def sync(self, request):
         """
         Manually trigger organization sync from external API.
@@ -164,7 +171,7 @@ class OrganizationViewSet(viewsets.ModelViewSet):
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
 
-    @action(detail=False, methods=["get"], permission_classes=[IsAdminUser])
+    @action(detail=False, methods=["get"], permission_classes=[IsAuthenticated, IsSuperUser])
     def sync_history(self, request):
         """
         Get sync operation history.
@@ -191,7 +198,7 @@ class OrganizationViewSet(viewsets.ModelViewSet):
             "results": serializer.data
         })
 
-    @action(detail=False, methods=["get"], permission_classes=[IsAdminUser])
+    @action(detail=False, methods=["get"], permission_classes=[IsAuthenticated, IsSuperUser])
     def sync_stats(self, request):
         """
         Get sync statistics and summary.
@@ -352,84 +359,55 @@ def my_permissions_view(request):
     }
 
     Superusers receive {"*": ["*"]} — full access signal.
-    Logic mirrors DynamicModelPermission Layer 2.
+    With an organization: same whitelist as auth/permissions/ (only models with
+    OrganizationModelAccess is_enabled=True for that org).
     """
     user = request.user
+
+    if (
+        getattr(request, 'organization_header_provided', False)
+        and not getattr(request, 'organization_header_valid', True)
+    ):
+        return Response({"detail": "Invalid X-Organization header"}, status=status.HTTP_400_BAD_REQUEST)
 
     if user.is_superuser:
         return Response({"*": ["*"]})
 
     organization = getattr(request, 'organization', None)
-    action_map = {'view': 'view', 'add': 'add', 'change': 'change', 'delete': 'delete'}
-
-    # Collect permissions from org-scoped Membership groups
-    from organization.models import Membership, OrganizationModelAccess
-
-    result = {}
+    org_header = getattr(request, 'organization_header_provided', False)
 
     if organization is not None:
-        org_group_ids = list(
-            Membership.objects.filter(
-                user=user, organization=organization
-            ).values_list('group_id', flat=True)
-        )
-
-        if org_group_ids:
-            perms = (
-                Permission.objects
-                .filter(group__id__in=org_group_ids)
-                .select_related('content_type')
-                .values_list('content_type__model', 'codename')
+        if not user_has_organization_membership(
+            user,
+            organization,
+            organization_header_provided=org_header,
+        ):
+            return Response(
+                {"detail": "You are not assigned to this organization"},
+                status=status.HTTP_403_FORBIDDEN,
             )
-        else:
-            # Fallback: use standard Django user permissions
-            perms = (
-                Permission.objects
-                .filter(user=user)
-                .select_related('content_type')
-                .values_list('content_type__model', 'codename')
-            )
-            # Also include global group permissions
-            for group in user.groups.all():
-                for perm in group.permissions.select_related('content_type').all():
-                    model = perm.content_type.model
-                    codename = perm.codename
-                    action = codename.split('_')[0] if '_' in codename else codename
-                    if action in action_map:
-                        result.setdefault(model, [])
-                        if action not in result[model]:
-                            result[model].append(action)
-            return Response(result)
-
-        # Build result dict, filtering out disabled models (Layer 1)
-        disabled_models = set(
-            OrganizationModelAccess.objects.filter(
-                organization=organization, is_enabled=False
-            ).values_list('model_name', flat=True)
+        perm_strings = resolve_effective_permission_strings(
+            user,
+            organization=organization,
+            strict_enabled_only=True,
+            organization_header_provided=org_header,
         )
+        return Response(group_permissions_by_model(perm_strings))
 
-        for model_name, codename in perms:
-            if model_name in disabled_models:
-                continue
-            action = codename.split('_')[0] if '_' in codename else codename
-            if action in action_map:
-                result.setdefault(model_name, [])
-                if action not in result[model_name]:
-                    result[model_name].append(action)
-
-    else:
-        # No org context: return standard Django permissions
-        all_perms = (
-            Permission.objects
-            .filter(user=user)
-            .select_related('content_type')
-            .values_list('content_type__model', 'codename')
-        )
-        for model_name, codename in all_perms:
-            action = codename.split('_')[0] if '_' in codename else codename
-            if action in action_map:
-                result.setdefault(model_name, [])
-                if action not in result[model_name]:
-                    result[model_name].append(action)
+    # No org context: direct user permissions only (unchanged behavior)
+    action_map = {'view': 'view', 'add': 'add', 'change': 'change', 'delete': 'delete'}
+    result = {}
+    all_perms = (
+        Permission.objects
+        .filter(user=user)
+        .select_related('content_type')
+        .values_list('content_type__model', 'codename')
+    )
+    for model_name, codename in all_perms:
+        action = codename.split('_')[0] if '_' in codename else codename
+        if action in action_map:
+            result.setdefault(model_name, [])
+            if action not in result[model_name]:
+                result[model_name].append(action)
 
     return Response(result)

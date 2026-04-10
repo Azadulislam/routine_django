@@ -2,9 +2,11 @@ from rest_framework import serializers
 from .models import TimeSlot
 
 class TimeSlotSerializer(serializers.ModelSerializer):
+    organization_name = serializers.CharField(source='organization.name', read_only=True)
+
     class Meta:
         model = TimeSlot
-        fields = ('id', 'start_time', 'end_time', 'slot_name', 'slug', 'status', 'created_at')
+        fields = ('id', 'start_time', 'end_time', 'slot_name', 'slug', 'status', 'created_at', 'is_global', 'organization', 'organization_name')
         read_only_fields = ('slug',)
 
     def to_internal_value(self, data):

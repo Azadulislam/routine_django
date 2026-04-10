@@ -1,4 +1,5 @@
 from rest_framework import viewsets
+from rest_framework.exceptions import PermissionDenied
 from django.db.models import Q
 
 class TenantViewSetMixin:
@@ -31,10 +32,25 @@ class TenantViewSetMixin:
         return queryset.filter(is_global=True)
 
     def perform_create(self, serializer):
+        if (
+            hasattr(serializer.Meta.model, 'is_global')
+            and 'is_global' in serializer.validated_data
+            and not getattr(self.request.user, 'is_superuser', False)
+        ):
+            raise PermissionDenied("Only superusers can manage global data.")
         organization = getattr(self.request, 'organization', None)
         if organization and hasattr(serializer.Meta.model, 'organization'):
             serializer.save(organization=organization, is_global=False)
         else:
             serializer.save()
+
+    def perform_update(self, serializer):
+        if (
+            hasattr(serializer.Meta.model, 'is_global')
+            and 'is_global' in serializer.validated_data
+            and not getattr(self.request.user, 'is_superuser', False)
+        ):
+            raise PermissionDenied("Only superusers can manage global data.")
+        serializer.save()
 
 

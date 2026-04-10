@@ -36,11 +36,16 @@ class Command(BaseCommand):
             slug = slugify(f"{status_data['title']}-{status_data['type']}")
             obj, created = Status.objects.get_or_create(
                 slug=slug,
-                defaults=status_data
+                defaults={**status_data, 'is_global': True}
             )
             if created:
                 self.stdout.write(self.style.SUCCESS(f"Successfully created status: {obj.title} ({obj.type})"))
             else:
-                self.stdout.write(self.style.WARNING(f"Status already exists: {obj.title} ({obj.type})"))
+                if not obj.is_global:
+                    obj.is_global = True
+                    obj.save(update_fields=['is_global'])
+                    self.stdout.write(self.style.SUCCESS(f"Marked global: {obj.title} ({obj.type})"))
+                else:
+                    self.stdout.write(self.style.WARNING(f"Status already exists: {obj.title} ({obj.type})"))
 
         self.stdout.write(self.style.SUCCESS('Finished loading default statuses.'))

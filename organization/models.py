@@ -124,7 +124,7 @@ class BaseTenantModel(models.Model):
         db_index=True
     )
     is_global = models.BooleanField(
-        default=False,
+        default=True,
         help_text="If true, this data is shared across all organizations."
     )
 
@@ -368,3 +368,112 @@ class SyncConfiguration(models.Model):
             self.last_test_successful = False
             self.save(update_fields=["last_tested_at", "last_test_successful"])
             return False, str(e)
+
+
+# ─── Dynamic Permission Layer ────────────────────────────────────────────────
+
+class OrganizationModelAccess(models.Model):
+    """
+    Layer 1: Controls which models are accessible for a given organization.
+    If no record exists for a model → access is ALLOWED by default (open).
+    Set is_enabled=False to explicitly block a model for an org.
+    """
+    organization = models.ForeignKey(
+        Organization,
+        on_delete=models.CASCADE,
+        related_name='model_access_rules'
+    )
+    content_type = models.ForeignKey(
+        'contenttypes.ContentType',
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        help_text="Select the model to control access for"
+    )
+    is_enabled = models.BooleanField(default=True)
+
+    @property
+    def app_label(self):
+        return self.content_type.app_label
+
+    @property
+    def model_name(self):
+        return self.content_type.model
+
+    class Meta:
+        db_table = 'org_model_access'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['organization', 'content_type'],
+                condition=models.Q(content_type__isnull=False),
+                name='unique_org_content_type'
+            )
+        ]
+        verbose_name = 'Organization Model Access'
+
+    def __str__(self):
+        state = 'enabled' if self.is_enabled else 'disabled'
+        return f"{self.organization.code} | {self.app_label}.{self.model_name} [{state}]"
+
+
+class OrganizationGroup(models.Model):
+    """
+    Wrapper around Django's Group to scope it to an organization.
+    is_global=True means the group applies across all organizations.
+    """
+    organization = models.ForeignKey(
+        Organization,
+        on_delete=models.CASCADE,
+        related_name='org_groups'
+    )
+    group = models.OneToOneField(
+        'auth.Group',
+        on_delete=models.CASCADE,
+        related_name='org_group'
+    )
+    is_global = models.BooleanField(default=False)
+
+    class Meta:
+        db_table = 'org_group'
+        verbose_name = 'Organization Group'
+
+    def __str__(self):
+        return f"{self.group.name} @ {self.organization.code}"
+
+
+class Membership(models.Model):
+    """
+    Layer 2: Scoped role assignment — links a User to a Django Group
+    within a specific Organization context.
+    A user can belong to different groups in different organizations.
+    """
+    user = models.ForeignKey(
+        'auth.User',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='memberships'
+    )
+    organization = models.ForeignKey(
+        Organization,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='memberships'
+    )
+    group = models.ForeignKey(
+        'auth.Group',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='memberships'
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'org_membership'
+        unique_together = ('user', 'organization', 'group')
+        verbose_name = 'Membership'
+
+    def __str__(self):
+        return f"{self.user.username} @ {self.organization.code} → {self.group.name}"

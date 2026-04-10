@@ -2,7 +2,7 @@
     {
         "batch_id": 1,
         "batch_name": "1st Batch",
-        "slug": "department-of-cse-1st-batch",
+        "slug": "computer-science-and-engineering-1st-batch",
         "department": "Computer Science and Engineering",
         "department_id": 1,
         "start_year": 2023,
@@ -14,7 +14,7 @@
     {
         "batch_id": 2,
         "batch_name": "2nd Batch",
-        "slug": "department-of-cse-2nd-batch",
+        "slug": "computer-science-and-engineering-2nd-batch",
         "department": "Computer Science and Engineering",
         "department_id": 1,
         "start_year": 2024,
@@ -26,7 +26,7 @@
     {
         "batch_id": 3,
         "batch_name": "3rd Batch",
-        "slug": "department-of-cse-3rd-batch",
+        "slug": "computer-science-and-engineering-3rd-batch",
         "department": "Computer Science and Engineering",
         "department_id": 1,
         "start_year": 2025,
@@ -38,13 +38,13 @@
     {
         "batch_id": 4,
         "batch_name": "5th Batch",
-        "slug": "computer-science-and-engineering-5th-batch",
+        "slug": "5th-batch",
         "department": "Computer Science and Engineering",
         "department_id": 1,
         "start_year": 2026,
-        "end_year": 2030,
-        "advisor": "Jane Smith",
-        "advisor_id": 2,
+        "end_year": 2028,
+        "advisor": "Sophia Garcia",
+        "advisor_id": 12,
         "status": "Active"
     }
 ]

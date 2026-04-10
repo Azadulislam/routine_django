@@ -1,5 +1,12 @@
 from django.contrib import admin
+from django.contrib.contenttypes.models import ContentType
 from organization.models import Organization, SyncLog, SyncConfiguration
+
+
+class ContentTypeAdmin(admin.ModelAdmin):
+    search_fields = ['app_label', 'model']
+
+admin.site.register(ContentType, ContentTypeAdmin)
 
 
 @admin.register(Organization)
@@ -235,3 +242,36 @@ class SyncConfigurationAdmin(admin.ModelAdmin):
                 )
 
     test_connection_action.short_description = "Test API Connection"
+
+
+from organization.models import OrganizationModelAccess, OrganizationGroup, Membership
+
+
+@admin.register(OrganizationModelAccess)
+class OrganizationModelAccessAdmin(admin.ModelAdmin):
+    list_display = ['organization', 'get_app_label', 'get_model_name', 'is_enabled']
+    list_filter = ['is_enabled', 'content_type__app_label']
+    search_fields = ['organization__name', 'content_type__model', 'content_type__app_label']
+    autocomplete_fields = ['content_type']
+
+    @admin.display(description='App')
+    def get_app_label(self, obj):
+        return obj.app_label
+
+    @admin.display(description='Model')
+    def get_model_name(self, obj):
+        return obj.model_name
+
+
+@admin.register(Membership)
+class MembershipAdmin(admin.ModelAdmin):
+    list_display = ['user', 'organization', 'group', 'created_at']
+    list_filter = ['organization', 'group']
+    search_fields = ['user__username', 'organization__name', 'group__name']
+
+
+@admin.register(OrganizationGroup)
+class OrganizationGroupAdmin(admin.ModelAdmin):
+    list_display = ['group', 'organization', 'is_global']
+    list_filter = ['organization', 'is_global']
+    search_fields = ['group__name', 'organization__name']

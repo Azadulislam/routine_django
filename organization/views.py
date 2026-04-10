@@ -329,3 +329,107 @@ class SyncLogViewSet(viewsets.ReadOnlyModelViewSet):
     search_fields = ["external_source", "triggered_by"]
     ordering_fields = ["started_at", "completed_at", "status"]
     ordering = ["-started_at"]
+
+
+# ─── Dynamic Permission Endpoint ─────────────────────────────────────────────
+
+from rest_framework.decorators import api_view, permission_classes as drf_permission_classes
+from django.contrib.auth.models import Permission
+
+
+@api_view(['GET'])
+@drf_permission_classes([IsAuthenticated])
+def my_permissions_view(request):
+    """
+    GET /api/my-permissions/
+
+    Returns the current user's effective permissions scoped to the active
+    organization, in a frontend-friendly format:
+
+    {
+        "teacher": ["view", "add"],
+        "timeslot": ["view"]
+    }
+
+    Superusers receive {"*": ["*"]} — full access signal.
+    Logic mirrors DynamicModelPermission Layer 2.
+    """
+    user = request.user
+
+    if user.is_superuser:
+        return Response({"*": ["*"]})
+
+    organization = getattr(request, 'organization', None)
+    action_map = {'view': 'view', 'add': 'add', 'change': 'change', 'delete': 'delete'}
+
+    # Collect permissions from org-scoped Membership groups
+    from organization.models import Membership, OrganizationModelAccess
+
+    result = {}
+
+    if organization is not None:
+        org_group_ids = list(
+            Membership.objects.filter(
+                user=user, organization=organization
+            ).values_list('group_id', flat=True)
+        )
+
+        if org_group_ids:
+            perms = (
+                Permission.objects
+                .filter(group__id__in=org_group_ids)
+                .select_related('content_type')
+                .values_list('content_type__model', 'codename')
+            )
+        else:
+            # Fallback: use standard Django user permissions
+            perms = (
+                Permission.objects
+                .filter(user=user)
+                .select_related('content_type')
+                .values_list('content_type__model', 'codename')
+            )
+            # Also include global group permissions
+            for group in user.groups.all():
+                for perm in group.permissions.select_related('content_type').all():
+                    model = perm.content_type.model
+                    codename = perm.codename
+                    action = codename.split('_')[0] if '_' in codename else codename
+                    if action in action_map:
+                        result.setdefault(model, [])
+                        if action not in result[model]:
+                            result[model].append(action)
+            return Response(result)
+
+        # Build result dict, filtering out disabled models (Layer 1)
+        disabled_models = set(
+            OrganizationModelAccess.objects.filter(
+                organization=organization, is_enabled=False
+            ).values_list('model_name', flat=True)
+        )
+
+        for model_name, codename in perms:
+            if model_name in disabled_models:
+                continue
+            action = codename.split('_')[0] if '_' in codename else codename
+            if action in action_map:
+                result.setdefault(model_name, [])
+                if action not in result[model_name]:
+                    result[model_name].append(action)
+
+    else:
+        # No org context: return standard Django permissions
+        all_perms = (
+            Permission.objects
+            .filter(user=user)
+            .select_related('content_type')
+            .values_list('content_type__model', 'codename')
+        )
+        for model_name, codename in all_perms:
+            action = codename.split('_')[0] if '_' in codename else codename
+            if action in action_map:
+                result.setdefault(model_name, [])
+                if action not in result[model_name]:
+                    result[model_name].append(action)
+
+    return Response(result)

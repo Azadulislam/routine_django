@@ -4,6 +4,7 @@ from organization.views import (
     OrganizationViewSet,
     SyncConfigurationViewSet,
     SyncLogViewSet,
+    my_permissions_view,
 )
 
 # Create routers
@@ -16,4 +17,5 @@ app_name = "organization"
 
 urlpatterns = [
     path("", include(router.urls)),
+    path("my-permissions/", my_permissions_view, name="my-permissions"),
 ]

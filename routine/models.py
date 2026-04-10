@@ -26,8 +26,8 @@ def get_draft_status():
 
 class Routine(BaseTenantModel):
     id = models.AutoField(primary_key=True)
-    name = models.CharField(max_length=255, unique=True)
-    slug = models.SlugField(max_length=255, unique=True)
+    name = models.CharField(max_length=255)
+    slug = models.SlugField(max_length=255)
     department = models.ForeignKey(Department, on_delete=models.CASCADE, related_name='routines')
     batch = models.ForeignKey(Batch, on_delete=models.CASCADE, related_name='routines')
     year = models.ForeignKey(BatchYear, on_delete=models.CASCADE, related_name='routines')
@@ -42,6 +42,10 @@ class Routine(BaseTenantModel):
         ordering = ['batch', 'semester', 'year', 'department']
         verbose_name = "Routine"
         verbose_name_plural = "Routines"
+        constraints = [
+            models.UniqueConstraint(fields=['organization', 'name'], name='unique_routine_name_per_org'),
+            models.UniqueConstraint(fields=['organization', 'slug'], name='unique_routine_slug_per_org'),
+        ]
 
     def save(self, *args, **kwargs):
         # Validate effective_from is a future date
@@ -97,15 +101,15 @@ class RoutineData(BaseTenantModel):
     class Meta:
         db_table = 'routine_data'
         ordering = ['routine', 'time_slot']
-        unique_together = ('routine', 'day_of_week', 'time_slot', 'room') # A room can only be used once per day and time slot within a routine
+        unique_together = ('routine', 'day_of_week', 'time_slot', 'room')
         verbose_name = "Routine Data"
         verbose_name_plural = "Routine Data"
 
     def clean(self):
         super().clean()
         if self.room:
-            # Check for room conflicts in ANY non-archived routine
             conflicting_slots = RoutineData.objects.filter(
+                organization=self.organization,
                 day_of_week=self.day_of_week,
                 time_slot=self.time_slot,
                 room=self.room

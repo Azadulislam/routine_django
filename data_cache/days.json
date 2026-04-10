@@ -4,48 +4,48 @@
         "name": "Saturday",
         "slug": "saturday",
         "status": "Weekend",
-        "created_at": "2026-03-06 14:05:44.639325+00:00"
+        "created_at": "2026-04-08 03:23:56.185604+00:00"
     },
     {
         "id": "2",
         "name": "Sunday",
         "slug": "sunday",
         "status": "Weekend",
-        "created_at": "2026-03-06 14:05:44.662495+00:00"
+        "created_at": "2026-04-08 03:23:56.204352+00:00"
     },
     {
         "id": "3",
         "name": "Monday",
         "slug": "monday",
         "status": "Available",
-        "created_at": "2026-03-06 14:05:44.687411+00:00"
+        "created_at": "2026-04-08 03:23:56.212923+00:00"
     },
     {
         "id": "4",
         "name": "Tuesday",
         "slug": "tuesday",
         "status": "Available",
-        "created_at": "2026-03-06 14:05:44.711871+00:00"
+        "created_at": "2026-04-08 03:23:56.221958+00:00"
     },
     {
         "id": "5",
         "name": "Wednesday",
         "slug": "wednesday",
         "status": "Available",
-        "created_at": "2026-03-06 14:05:44.727212+00:00"
+        "created_at": "2026-04-08 03:23:56.232258+00:00"
     },
     {
         "id": "6",
         "name": "Thursday",
         "slug": "thursday",
         "status": "Available",
-        "created_at": "2026-03-06 14:05:44.743834+00:00"
+        "created_at": "2026-04-08 03:23:56.243811+00:00"
     },
     {
         "id": "7",
         "name": "Friday",
         "slug": "friday",
         "status": "Available",
-        "created_at": "2026-03-06 14:05:44.772421+00:00"
+        "created_at": "2026-04-08 03:23:56.257343+00:00"
     }
 ]

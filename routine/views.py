@@ -61,14 +61,16 @@ class RoutineViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
             return RoutineListSerializer
         return RoutineSerializer
 
+    def perform_update(self, serializer):
+        serializer.save(is_global=False)
+
     def create(self, request, *args, **kwargs):
         """Override create to return data with slug, semester, and batch"""
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        # Use mixin's perform_create or pass organization explicitly
         organization = getattr(request, 'organization', None)
         if organization:
-            serializer.save(organization=organization)
+            serializer.save(organization=organization, is_global=False)
         else:
             serializer.save()
         headers = self.get_success_headers(serializer.data)
@@ -141,7 +143,7 @@ class RoutineViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     def generate_pdf(self, request, slug=None):
         return generate_routine_pdf(slug)
 
-class RoutineDataViewSet(viewsets.ModelViewSet):
+class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     queryset = RoutineData.objects.all()
     permission_classes = [IsAuthenticated, DynamicModelPermission]
 
@@ -228,7 +230,8 @@ class RoutineDataViewSet(viewsets.ModelViewSet):
                     else:
                         # Create new record
                         try:
-                            new_instance = serializer.save()
+                            organization = getattr(self.request, 'organization', None)
+                            new_instance = serializer.save(organization=organization, is_global=False) if organization else serializer.save()
                         except ValidationError as e:
                             error_msg = e.message_dict if hasattr(e, 'message_dict') else e.messages
                             if isinstance(error_msg, dict) and '__all__' in error_msg:

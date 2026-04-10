@@ -178,17 +178,5 @@
         "department": "Computer Science and Engineering",
         "hire_date": "2019-01-15",
         "status": "Active"
-    },
-    {
-        "teacher_id": 16,
-        "first_name": "Azad",
-        "last_name": "Developer",
-        "code": "TADCSE",
-        "slug": "azad-developer-tadcse",
-        "email": "azadkh92558@gmail.com",
-        "phone": "01234567890",
-        "department": null,
-        "hire_date": "None",
-        "status": "Active"
     }
 ]

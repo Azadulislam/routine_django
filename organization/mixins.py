@@ -7,26 +7,34 @@ class TenantViewSetMixin:
     """
     def get_queryset(self):
         queryset = super().get_queryset()
-        
-        # If the user is a global admin, they can see everything
-        if getattr(self.request.user, 'is_staff', False):
+        organization = getattr(self.request, 'organization', None)
+
+        if not hasattr(queryset.model, 'organization'):
+            return queryset.filter(is_global=True)
+
+        # Staff with no org header = see everything; staff with org header = scoped to that org
+        if getattr(self.request.user, 'is_staff', False) and not organization:
             return queryset
 
-        organization = getattr(self.request, 'organization', None)
-        
-        # Filter by organization OR global data
-        if hasattr(queryset.model, 'organization'):
-            if organization:
-                return queryset.filter(Q(organization=organization) | Q(is_global=True))
-            else:
-                return queryset.filter(is_global=True)
-        
-        return queryset
+        scope = self.request.query_params.get('scope')
+        if scope == 'own':
+            return queryset.filter(organization=organization, is_global=False)
+        if scope == 'global':
+            return queryset.filter(is_global=True)
+        if scope == 'all' and not getattr(self.request.user, 'is_staff', False):
+            # Non-staff cannot use scope=all, fall back to org+global
+            scope = None
+
+        if organization:
+            return queryset.filter(Q(organization=organization) | Q(is_global=True))
+
+        return queryset.filter(is_global=True)
 
     def perform_create(self, serializer):
-        # Automatically assign organization on creation if not provided
         organization = getattr(self.request, 'organization', None)
         if organization and hasattr(serializer.Meta.model, 'organization'):
-            serializer.save(organization=organization)
+            serializer.save(organization=organization, is_global=False)
         else:
             serializer.save()
+
+

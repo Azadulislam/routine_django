@@ -1,60 +1,21 @@
 {
-    "batch": [
-        {
-            "id": 1,
-            "title": "Active",
-            "type": "batch",
-            "slug": "active-batch",
-            "description": "Batch is currently active"
-        },
-        {
-            "id": 9,
-            "title": "Passed",
-            "type": "batch",
-            "slug": "passed-batch",
-            "description": ""
-        }
-    ],
-    "day": [
-        {
-            "id": 2,
-            "title": "Weekend",
-            "type": "day",
-            "slug": "weekend-day",
-            "description": ""
-        },
-        {
-            "id": 3,
-            "title": "Available",
-            "type": "day",
-            "slug": "available-day",
-            "description": ""
-        },
-        {
-            "id": 12,
-            "title": "Unavailable",
-            "type": "day",
-            "slug": "unavailable-day",
-            "description": ""
-        }
-    ],
     "teacher": [
         {
-            "id": 4,
+            "id": 1,
             "title": "Active",
             "type": "teacher",
             "slug": "active-teacher",
             "description": ""
         },
         {
-            "id": 5,
+            "id": 2,
             "title": "Inactive",
             "type": "teacher",
             "slug": "inactive-teacher",
             "description": ""
         },
         {
-            "id": 6,
+            "id": 3,
             "title": "On Leave",
             "type": "teacher",
             "slug": "on-leave-teacher",
@@ -63,33 +24,72 @@
     ],
     "department": [
         {
-            "id": 7,
+            "id": 4,
             "title": "Active",
             "type": "department",
             "slug": "active-department",
             "description": ""
         },
         {
-            "id": 8,
+            "id": 5,
             "title": "Inactive",
             "type": "department",
             "slug": "inactive-department",
             "description": ""
         }
     ],
+    "batch": [
+        {
+            "id": 6,
+            "title": "Active",
+            "type": "batch",
+            "slug": "active-batch",
+            "description": ""
+        },
+        {
+            "id": 7,
+            "title": "Passed",
+            "type": "batch",
+            "slug": "passed-batch",
+            "description": ""
+        }
+    ],
     "class_room": [
         {
-            "id": 10,
+            "id": 8,
             "title": "Available",
             "type": "class_room",
             "slug": "available-class_room",
             "description": ""
         },
         {
-            "id": 11,
+            "id": 9,
             "title": "Occupied",
             "type": "class_room",
             "slug": "occupied-class_room",
+            "description": ""
+        }
+    ],
+    "day": [
+        {
+            "id": 10,
+            "title": "Available",
+            "type": "day",
+            "slug": "available-day",
+            "description": ""
+        },
+        {
+            "id": 11,
+            "title": "Unavailable",
+            "type": "day",
+            "slug": "unavailable-day",
+            "description": ""
+        },
+        {
+            "id": 12,
+            "title": "Weekend",
+            "type": "day",
+            "slug": "weekend-day",
             "description": ""
         }
     ],

@@ -3,8 +3,9 @@ from rest_framework.permissions import IsAuthenticated
 from .models import Teacher
 from .serializers import TeacherSerializer, TeacherListSerializer
 from permissions import DynamicModelPermission
+from organization.mixins import TenantViewSetMixin
 
-class TeacherViewSet(viewsets.ModelViewSet):
+class TeacherViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     queryset = Teacher.objects.all()
     permission_classes = [IsAuthenticated, DynamicModelPermission]
 

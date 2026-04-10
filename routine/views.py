@@ -9,11 +9,11 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from days.models import Day
 from classroom.models import Classroom
-from .models import Routine
-from .serializers import RoutineSerializer
 from .models import Routine, RoutineData
-from .serializers import SaveRoutineDataSerializer, UpdateRoomSerializer
-from .serializers import RoutineSerializer, RoutineListSerializer, RoutineDataSerializer
+from .serializers import (
+    RoutineSerializer, RoutineListSerializer, RoutineDataListSerializer,
+    SaveRoutineDataSerializer, RoutineRoomDataSerializer, UpdateRoomSerializer
+)
 from status.models import Status
 from timeslot.models import TimeSlot
 from django.conf import settings
@@ -44,7 +44,6 @@ from django.http import HttpResponse
 from django.template.loader import render_to_string
 from io import BytesIO # Import BytesIO for in-memory file handling
 from timeslot.models import TimeSlot # Import TimeSlot
-from .serializers import RoutineListSerializer # Ensure this is imported
 from rest_framework import status # Import status for HTTP_404_NOT_FOUND
 from django.shortcuts import get_object_or_404 # For cleaner object retrieval
 from .utils import generate_routine_pdf # New import
@@ -149,7 +148,7 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
 
     def get_serializer_class(self):
         if self.action == 'list' or self.action == 'retrieve':
-            return RoutineDataSerializer
+            return RoutineDataListSerializer
         return SaveRoutineDataSerializer
     
     def create(self, request, *args, **kwargs):
@@ -224,8 +223,8 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
                         hidden_slots = self.create_hidden_slots(existing)
                         # Collect all rows: main instance + hidden slots
                         all_rows = [existing] + hidden_slots
-                        # Return all rows with status (title and slug) using RoutineDataSerializer
-                        response_serializer = RoutineDataSerializer(all_rows, many=True)
+                        # Return all rows with status (title and slug) using RoutineDataListSerializer
+                        response_serializer = RoutineDataListSerializer(all_rows, many=True)
                         return Response(response_serializer.data, status=200)
                     else:
                         # Create new record
@@ -242,8 +241,8 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
                         hidden_slots = self.create_hidden_slots(new_instance)
                         # Collect all rows: main instance + hidden slots
                         all_rows = [new_instance] + hidden_slots
-                        # Return all rows with status (title and slug) using RoutineDataSerializer
-                        response_serializer = RoutineDataSerializer(all_rows, many=True)
+                        # Return all rows with status (title and slug) using RoutineDataListSerializer
+                        response_serializer = RoutineDataListSerializer(all_rows, many=True)
                         return Response(response_serializer.data, status=201)
             except Exception as e:
                 return Response({'error': str(e)}, status=400)

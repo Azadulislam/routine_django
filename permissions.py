@@ -207,6 +207,31 @@ class DynamicModelPermission(BasePermission):
         'DELETE': 'delete',
     }
 
+    def _get_action(self, request, view):
+        """Determine the action being performed."""
+        # Check for custom actions (decorated with @action)
+        if hasattr(view, 'action') and view.action:
+            action_map = {
+                'list': 'view',
+                'retrieve': 'view',
+                'create': 'add',
+                'update': 'change',
+                'partial_update': 'change',
+                'destroy': 'delete',
+                'get_courses_for_routine': 'view'
+            }
+            # If it's a standard viewset action, map it.
+            # Otherwise, use the action name directly (e.g., 'get_courses_for_routine')
+            # but default to 'view' if it's a GET request, or 'add' if it's a POST.
+            mapped_action = action_map.get(view.action)
+            if mapped_action:
+                return mapped_action
+            
+            # For custom actions like get_courses_for_routine, 
+            # we check the request method to decide the required base permission.
+            return self.METHOD_ACTION_MAP.get(request.method, 'view')
+        return self.METHOD_ACTION_MAP.get(request.method, 'view')
+
     def _get_model_info(self, view):
         """Extract (app_label, model_name) from the ViewSet queryset."""
         try:
@@ -234,16 +259,14 @@ class DynamicModelPermission(BasePermission):
         except (OrganizationModelAccess.DoesNotExist, ContentType.DoesNotExist):
             return True  # No rule → allow by default
 
-    def _layer2_group_permission(self, request, app_label, model_name):
+    def _layer2_group_permission(self, request, view, app_label, model_name):
         """
         Check Layer 2: does the user have the required Django permission?
         Checks both direct user permissions and org-scoped Membership groups.
         Falls back to standard user.has_perm if no Membership exists.
         """
-        action = self.METHOD_ACTION_MAP.get(request.method)
-        if not action:
-            return True
-
+        action = self._get_action(request, view)
+        print(action)
         return has_effective_model_action_permission(request, app_label, model_name, action)
 
     def has_permission(self, request, view):
@@ -287,4 +310,4 @@ class DynamicModelPermission(BasePermission):
             return False
 
         # Layer 2: role/group permission
-        return self._layer2_group_permission(request, app_label, model_name)
+        return self._layer2_group_permission(request, view, app_label, model_name)

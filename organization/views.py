@@ -41,11 +41,13 @@ class OrganizationViewSet(viewsets.ModelViewSet):
     API ViewSet for managing organizations.
     
     Endpoints:
-    - GET /api/organizations/ - List organizations
-    - POST /api/organizations/ - Create organization
-    - GET /api/organizations/{id}/ - Retrieve organization
-    - PUT/PATCH /api/organizations/{id}/ - Update organization
-    - DELETE /api/organizations/{id}/ - Delete organization
+    - GET /api/organizations/ - List organizations (Superuser only)
+    - POST /api/organizations/ - Create organization (Superuser only)
+    - GET /api/organizations/{id}/ - Retrieve organization (Superuser only)
+    - PUT/PATCH /api/organizations/{id}/ - Update organization (Superuser only)
+    - DELETE /api/organizations/{id}/ - Delete organization (Superuser only)
+    - GET /api/organizations/assigned/ - List organizations assigned to current user
+    - GET /api/organizations/{id}/assigned_detail/ - Retrieve specific assigned organization
     """
 
     queryset = Organization.objects.all()
@@ -56,12 +58,39 @@ class OrganizationViewSet(viewsets.ModelViewSet):
     ordering_fields = ["created_at", "updated_at", "name"]
     ordering = ["-created_at"]
 
-    def get_permissions(self):
+    @action(detail=False, methods=["get"], permission_classes=[IsAuthenticated])
+    def assigned(self, request):
         """
-        Restrict all organization endpoints to superusers only.
+        Get organizations assigned to the current user via Membership.
         """
-        permission_classes = [IsAuthenticated, IsSuperUser]
-        return [permission() for permission in permission_classes]
+        user = request.user
+        if user.is_superuser:
+            organizations = Organization.objects.all()
+        else:
+            organizations = Organization.objects.filter(memberships__user=user).distinct()
+            
+        serializer = self.get_serializer(organizations, many=True)
+        return Response(serializer.data)
+
+    @action(detail=True, methods=["get"], url_path="assigned", permission_classes=[IsAuthenticated])
+    def assigned_detail(self, request, pk=None):
+        """
+        Get details of a specific organization if assigned to the current user.
+        URL: /api/organizations/{id}/assigned/
+        """
+        user = request.user
+        organization = get_object_or_404(Organization, pk=pk)
+        
+        if not user.is_superuser:
+            # Check if user has membership in this organization
+            if not Organization.objects.filter(pk=pk, memberships__user=user).exists():
+                return Response(
+                    {"error": "You do not have access to this organization."},
+                    status=status.HTTP_403_FORBIDDEN
+                )
+                
+        serializer = self.get_serializer(organization)
+        return Response(serializer.data)
 
     @action(detail=False, methods=["post"], permission_classes=[IsAuthenticated, IsSuperUser])
     def sync(self, request):

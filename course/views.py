@@ -26,8 +26,8 @@ class CourseViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
         organization = getattr(self.request, 'organization', None)
         courses = Course.objects.filter(
             Q(department__slug__iexact=department) | Q(department__isnull=True),
-            year__slug__iexact=year,
-            semester__slug__iexact=semester
+            Q(year__slug__iexact=year) | Q(year__isnull=True),
+            Q(semester__slug__iexact=semester) | Q(semester__isnull=True)
         )
         if organization:
             courses = courses.filter(Q(organization=organization) | Q(is_global=True))

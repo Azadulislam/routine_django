@@ -15,8 +15,8 @@ class Course(BaseTenantModel):
     credit_hours = models.DecimalField(max_digits=3, decimal_places=1, default=1.0)
     teachers = models.ManyToManyField(Teacher, through='CourseTeacher')
     department = models.ForeignKey('departments.Department', on_delete=models.CASCADE, null=True, blank=True)
-    year = models.ForeignKey('batch_year.BatchYear', on_delete=models.CASCADE)
-    semester = models.ForeignKey('semester.Semester', on_delete=models.CASCADE)
+    year = models.ForeignKey('batch_year.BatchYear', on_delete=models.CASCADE, null=True, blank=True)
+    semester = models.ForeignKey('semester.Semester', on_delete=models.CASCADE, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

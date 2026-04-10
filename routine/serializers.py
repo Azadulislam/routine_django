@@ -13,6 +13,9 @@ from classroom.serializers import ClassroomListSerializer
 from status.models import Status
 from classroom.models import Classroom
 from timeslot.models import TimeSlot
+from timeslot.serializers import TimeSlotSerializer
+from days.serializers import DaySerializer
+from organization.serializers import OrganizationSerializer
 
 class CourseCodeSerializer(CourseSerializer):
     course_code = serializers.CharField(source='code')
@@ -30,31 +33,39 @@ class TeacherCodeSerializer(TeacherSerializer):
     def get_name(self, obj):
         return f"{obj.first_name} {obj.last_name or ''}".strip()
 
-class RoutineDataSerializer(serializers.ModelSerializer):
-    teacher = TeacherSerializer()
-    routine = serializers.SlugRelatedField(
-        queryset=Routine.objects.all(),
-        slug_field='slug'
-    )
-    course = CourseSerializer()
-    room = ClassroomListSerializer()
-    status = StatusSerializer()
+class SimpleRoutineSerializer(serializers.ModelSerializer):
+    batch = BatchSerializer()
+    semester = SemesterSerializer()
     class Meta:
-        model = RoutineData
-        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine', 'room', 'status')
+        model = Routine
+        fields = ('id', 'name', 'slug', 'batch', 'semester')
+
 
 class RoutineDataListSerializer(serializers.ModelSerializer):
     teacher = TeacherCodeSerializer()
-    routine = serializers.SlugRelatedField(
-        queryset=Routine.objects.all(),
-        slug_field='slug'
-    )
+    routine = SimpleRoutineSerializer()
     status = StatusSerializer()
     course = CourseCodeSerializer()
     room = ClassroomListSerializer()
+    day = DaySerializer(source='day_of_week')
+    timeslot = TimeSlotSerializer(source='time_slot')
+    
+    batch = serializers.SerializerMethodField()
+    semester = serializers.SerializerMethodField()
+
     class Meta:
         model = RoutineData
-        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine', 'room', 'status')
+        fields = ('id', 'day', 'timeslot', 'course', 'teacher', 'routine', 'room', 'status', 'batch', 'semester')
+
+    def get_batch(self, obj):
+        if obj.routine and obj.routine.batch:
+            return BatchSerializer(obj.routine.batch).data
+        return None
+
+    def get_semester(self, obj):
+        if obj.routine and obj.routine.semester:
+            return SemesterSerializer(obj.routine.semester).data
+        return None
         
 class RoutineRoomDataSerializer(serializers.ModelSerializer):
     class Meta:
@@ -62,15 +73,16 @@ class RoutineRoomDataSerializer(serializers.ModelSerializer):
         fields = ('room', )
 
 class RoutineSerializer(serializers.ModelSerializer):
-    routine_data = RoutineDataSerializer(many=True, read_only=True)
+    routine_data = RoutineDataListSerializer(many=True, read_only=True)
     status = serializers.SlugRelatedField(
         queryset=Status.objects.all(),
         slug_field='slug'
     )
+    organization = OrganizationSerializer(read_only=True)
 
     class Meta:
         model = Routine
-        fields = ('name', 'department', 'batch', 'year', 'semester', 'status', 'routine_year', 'routine_data', 'effective_from')
+        fields = ('name', 'department', 'batch', 'year', 'semester', 'status', 'routine_year', 'routine_data', 'effective_from', 'organization')
 
 class RoutineListSerializer(serializers.ModelSerializer):
     department = DepartmentListSerializer()
@@ -79,13 +91,14 @@ class RoutineListSerializer(serializers.ModelSerializer):
     semester = SemesterSerializer()
     status = StatusSerializer()
     routine_data = RoutineDataListSerializer(many=True, read_only=True)
+    organization = OrganizationSerializer(read_only=True)
 
     all_teachers = serializers.SerializerMethodField()
     all_courses = serializers.SerializerMethodField()
 
     class Meta:
         model = Routine
-        fields = ('name', 'slug', 'department', 'batch', 'year', 'semester', 'status', 'routine_year', 'routine_data', 'created_at', 'updated_at', 'all_teachers', 'all_courses', 'effective_from')
+        fields = ('name', 'slug', 'department', 'batch', 'year', 'semester', 'status', 'routine_year', 'routine_data', 'created_at', 'updated_at', 'all_teachers', 'all_courses', 'effective_from', 'organization')
 
     def get_all_teachers(self, obj):
         teachers = set()
@@ -114,6 +127,11 @@ class SaveRoutineDataSerializer(serializers.ModelSerializer):
     course = serializers.PrimaryKeyRelatedField(
         queryset=Course.objects.all()
     )
+    # room = serializers.PrimaryKeyRelatedField(
+    #     queryset=Classroom.objects.all(),
+    #     required=False,
+    #     allow_null=True
+    # )
 
     class Meta:
         model = RoutineData

@@ -33,5 +33,6 @@ urlpatterns = [
     path("api/", include("days.urls")),
     path("api/", include("timeslot.urls")),
     path("api/", include("course.urls")),
+    path("api/", include("settings.urls")),
     path("api/data_cache/", include("data_cache.urls")),
 ]

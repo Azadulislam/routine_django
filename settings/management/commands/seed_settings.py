@@ -7,6 +7,9 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         settings_to_seed = [
             {'key': 'use_cache', 'value': False, 'description': 'Enable or disable caching.'},
+            {'key': 'use_gemini_ai', 'value': False, 'description': 'Use Gemini AI instead of OpenAI for routine parsing.'},
+            {'key': 'use_open_ai', 'value': False, 'description': 'Use Open AI instead of OpenAI for routine parsing.'},
+            {'key': 'enable_image_processing', 'value': True, 'description': 'Enable creating routines from images/PDFs.'},
         ]
 
         for setting_data in settings_to_seed:

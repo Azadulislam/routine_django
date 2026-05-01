@@ -97,7 +97,8 @@ class RoutineData(BaseTenantModel):
     status = models.ForeignKey(Status, on_delete=models.CASCADE, default=get_available_status, limit_choices_to={'type': 'routine_data'})
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-
+    slot_count = models.IntegerField(default=1, verbose_name="Number of Slots")
+    
     class Meta:
         db_table = 'routine_data'
         ordering = ['routine', 'time_slot']

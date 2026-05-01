@@ -9,8 +9,8 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS('Loading default semesters...'))
 
         semesters_to_load = [
-            {'title': 'Fall', 'code': '2nd semester'},
-            {'title': 'Spring', 'code': '1st semester'}
+            {'title': 'Fall', 'code': '1st semester'},
+            {'title': 'Spring', 'code': '2nd semester'}
         ]
         count = 0
 

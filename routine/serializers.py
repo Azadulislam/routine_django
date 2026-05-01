@@ -43,7 +43,7 @@ class SimpleRoutineSerializer(serializers.ModelSerializer):
 
 class RoutineDataListSerializer(serializers.ModelSerializer):
     teacher = TeacherCodeSerializer()
-    routine = SimpleRoutineSerializer()
+    # routine = SimpleRoutineSerializer()
     status = StatusSerializer()
     course = CourseCodeSerializer()
     room = ClassroomListSerializer()
@@ -55,7 +55,7 @@ class RoutineDataListSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = RoutineData
-        fields = ('id', 'day', 'timeslot', 'course', 'teacher', 'routine', 'room', 'status', 'batch', 'semester')
+        fields = ('id', 'day', 'timeslot', 'course', 'teacher', 'room', 'status', 'batch', 'semester')
 
     def get_batch(self, obj):
         if obj.routine and obj.routine.batch:
@@ -135,7 +135,7 @@ class SaveRoutineDataSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = RoutineData
-        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine')
+        fields = ('day_of_week', 'time_slot', 'course', 'teacher', 'routine', 'slot_count')
 
 class UpdateRoomSerializer(serializers.Serializer):
     day_of_week = serializers.IntegerField()

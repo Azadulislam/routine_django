@@ -304,4 +304,11 @@ def form_data(request):
             # "days": _get_days_from_db(),
             # "timeslots": _get_timeslots_from_db(),
         }
+        
+    enable_image_processing = AppSettings.get_setting('enable_image_processing', default=True)
+    if isinstance(enable_image_processing, str):
+        data["enable_image_processing"] = enable_image_processing.lower() == 'true'
+    else:
+        data["enable_image_processing"] = bool(enable_image_processing)
+
     return Response(data)

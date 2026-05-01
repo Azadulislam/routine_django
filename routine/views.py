@@ -1,7 +1,9 @@
 from django.db import transaction
 from django.core.exceptions import ValidationError
 from typing import Any
+import logging
 
+logger = logging.getLogger(__name__)
 
 from rest_framework import viewsets
 from rest_framework.decorators import action
@@ -47,6 +49,11 @@ from timeslot.models import TimeSlot # Import TimeSlot
 from rest_framework import status # Import status for HTTP_404_NOT_FOUND
 from django.shortcuts import get_object_or_404 # For cleaner object retrieval
 from .utils import generate_routine_pdf # New import
+from .services.ocr_service import OCRService
+from .services.parser_service import ParserService
+from .services.slot_count_service import SlotCountService
+from django.core.files.storage import default_storage
+from django.core.files.base import ContentFile
 
 from organization.mixins import TenantViewSetMixin
 
@@ -142,6 +149,386 @@ class RoutineViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     def generate_pdf(self, request, slug=None):
         return generate_routine_pdf(slug)
 
+    @action(detail=False, methods=['post'], url_path='upload')
+    def upload(self, request):
+        """
+        Endpoint to upload image/pdf and extract routine data with slot count information.
+        Supports both images (JPG, PNG) and PDFs.
+        Note: PDF processing requires poppler-utils to be installed on the system.
+        """
+        from settings.models import AppSettings
+        
+        enable_image_processing = AppSettings.get_setting('enable_image_processing', default=True)
+        is_enabled = str(enable_image_processing).lower() == 'true' if isinstance(enable_image_processing, str) else bool(enable_image_processing)
+        
+        if not is_enabled:
+            return Response({'error': 'Image processing feature is disabled.'}, status=status.HTTP_403_FORBIDDEN)
+            
+        uploaded_file = request.FILES.get('file')
+        if not uploaded_file:
+            return Response({'error': 'No file uploaded.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Validate file type
+        allowed_extensions = ['.jpg', '.jpeg', '.png', '.pdf']
+        file_ext = os.path.splitext(uploaded_file.name)[1].lower()
+        if file_ext not in allowed_extensions:
+            return Response({'error': f'Unsupported file format. Allowed: {", ".join(allowed_extensions)}'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Validate file size (e.g., 5MB limit)
+        if uploaded_file.size > 5 * 1024 * 1024:
+            return Response({'error': 'File size exceeds 5MB limit.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        # Save temporarily
+        path = default_storage.save(f'tmp/{uploaded_file.name}', ContentFile(uploaded_file.read()))
+        full_path = os.path.join(settings.MEDIA_ROOT, path)
+
+        try:
+            # Extract slot count data from image/PDF with OCR
+            slot_data = SlotCountService.extract_cells_with_slot_count(full_path)
+            with open("test_data/slot_data_views.json", "w") as f:
+                json.dump(slot_data, f, indent=4)
+            
+            # Check for poppler-related errors for PDFs
+            if slot_data.get('error') and 'poppler' in slot_data.get('error', '').lower():
+                if os.path.exists(full_path):
+                    os.remove(full_path)
+                logger.error(f"Poppler not installed - required for PDF processing")
+                return Response({
+                    'error': 'PDF processing requires poppler-utils to be installed. Please use JPG/PNG images instead, or install poppler.',
+                    'installation_guide': {
+                        'Windows': 'Download from https://github.com/oschwartz10612/poppler-windows/releases/ or use: choco install poppler',
+                        'Mac': 'brew install poppler',
+                        'Linux': 'sudo apt-get install poppler-utils'
+                    }
+                }, status=status.HTTP_400_BAD_REQUEST)
+            
+            # Log slot extraction results
+            if slot_data.get('error'):
+                logger.warning(f"Slot extraction warning: {slot_data.get('error')}")
+            else:
+                logger.info(f"Successfully extracted {len(slot_data.get('cells', []))} cells")
+                logger.info(f"Base width: {slot_data.get('base_width')}")
+                if slot_data.get('structured_data'):
+                    logger.info(f"Extracted {len(slot_data.get('structured_data'))} structured entries with day/slot info")
+
+            # OCR Service: Extract text
+            extracted_text = OCRService.extract_text(full_path)
+            
+            # Parser Service: Convert text to structured JSON
+            # raw_data = ParserService.parse_routine_text(extracted_text)
+            #------------------temp---------------
+            raw_data = {
+                    "name":           "1st Batch_32.pdf",
+                    "routine_year":   "2026",
+                    "effective_from": "01-04-2026",
+                    "batch":          "1st Batch",
+                    "department":     "Department of Computer Science and Engineering",
+                    "semester":       "2nd Semester",
+                    "year":           "3rd Year",
+                    "teachers": [
+                        {
+                        "first_name": "Md Nazmul",
+                        "last_name":  "Hossain",
+                        "code":       "NH"
+                        },
+                        {
+                        "first_name": "Sakib",
+                        "last_name":  "Imtiaz",
+                        "code":       "SI"
+                        },
+                        {
+                        "first_name": "Md. Touhidul",
+                        "last_name":  "Islam",
+                        "code":       "MTI"
+                        },
+                        {
+                        "first_name": "Saniul Islam",
+                        "last_name":  "Anik",
+                        "code":       "SIA"
+                        },
+                        {
+                        "first_name": "Md. Arafat Ibne",
+                        "last_name":  "Mizan",
+                        "code":       "AIM"
+                        }
+                    ],
+                    "courses": [
+                        {
+                        "code":   "CSE 3200",
+                        "name":   "Software Development Project II",
+                        "credit": "0.75"
+                        },
+                        {
+                        "code":   "CSE 3201",
+                        "name":   "Operating Systems",
+                        "credit": "3.00"
+                        },
+                        {
+                        "code":   "CSE 3202",
+                        "name":   "Operating Systems Sessional",
+                        "credit": "0.75"
+                        },
+                        {
+                        "code":   "CSE 3203",
+                        "name":   "Computer Architecture and Design",
+                        "credit": "3.00"
+                        },
+                        {
+                        "code":   "CSE 3205",
+                        "name":   "Computer Networks",
+                        "credit": "3.00"
+                        },
+                        {
+                        "code":   "CSE 3206",
+                        "name":   "Computer Networks Sessional",
+                        "credit": "1.50"
+                        },
+                        {
+                        "code":   "CSE 3207",
+                        "name":   "Peripherals and Interfacings",
+                        "credit": "3.00"
+                        },
+                        {
+                        "code":   "CSE 3208",
+                        "name":   "Peripherals and Interfacings Sessional",
+                        "credit": "0.75"
+                        },
+                        {
+                        "code":   "CSE 3209",
+                        "name":   "Artificial Intelligence",
+                        "credit": "3.00"
+                        },
+                        {
+                        "code":   "CSE 3210",
+                        "name":   "Artificial Intelligence Sessional",
+                        "credit": "0.75"
+                        }
+                    ],
+                    "time_slots": [
+                        {
+                        "start": "9:00",
+                        "end":   "9:50",
+                        "type":  "class",
+                        "title": ""
+                        },
+                        {
+                        "start": "9:50",
+                        "end":   "10:40",
+                        "type":  "class",
+                        "title": ""
+                        },
+                        {
+                        "start": "10:40",
+                        "end":   "11:30",
+                        "type":  "class",
+                        "title": ""
+                        },
+                        {
+                        "start": "11:30",
+                        "end":   "11:40",
+                        "type":  "break",
+                        "title": "Tea Break"
+                        },
+                        {
+                        "start": "11:40",
+                        "end":   "12:30",
+                        "type":  "class",
+                        "title": ""
+                        },
+                        {
+                        "start": "12:30",
+                        "end":   "1:20",
+                        "type":  "class",
+                        "title": ""
+                        },
+                        {
+                        "start": "1:20",
+                        "end":   "1:50",
+                        "type":  "break",
+                        "title": "Lunch Break"
+                        },
+                        {
+                        "start": "1:50",
+                        "end":   "2:40",
+                        "type":  "class",
+                        "title": ""
+                        },
+                        {
+                        "start": "2:40",
+                        "end":   "3:30",
+                        "type":  "class",
+                        "title": ""
+                        },
+                        {
+                        "start": "3:30",
+                        "end":   "4:20",
+                        "type":  "class",
+                        "title": ""
+                        },
+                        {
+                        "start": "4:20",
+                        "end":   "5:10",
+                        "type":  "class",
+                        "title": ""
+                        },
+                        {
+                        "start": "5:10",
+                        "end":   "6:00",
+                        "type":  "class",
+                        "title": ""
+                        }
+                    ],
+                    "routine_data": {
+                        "Monday": [
+                        {
+                            "slot":    0,
+                            "course":  "CSE 3201",
+                            "teacher": "SI",
+                            "room":    "104"
+                        },
+                        {
+                            "slot":    1,
+                            "course":  "CSE 3203",
+                            "teacher": "NH",
+                            "room":    "104"
+                        },
+                        {
+                            "slot":    4,
+                            "course":  "CSE 3209",
+                            "teacher": "MTI",
+                            "room":    "104"
+                        }
+                        ],
+                        "Tuesday": [
+                        {
+                            "slot":    0,
+                            "course":  "CSE 3202",
+                            "teacher": "SI",
+                            "room":    "305 (Every Alternative Week)"
+                        },
+                        {
+                            "slot":    1,
+                            "course":  "CSE 3209",
+                            "teacher": "MTI",
+                            "room":    "202"
+                        },
+                        {
+                            "slot":    2,
+                            "course":  "CSE 3205",
+                            "teacher": "SIA",
+                            "room":    "202"
+                        }
+                        ],
+                        "Wednesday": [
+                        {
+                            "slot":    0,
+                            "course":  "CSE 3205",
+                            "teacher": "SIA",
+                            "room":    "204"
+                        },
+                        {
+                            "slot":    1,
+                            "course":  "CSE 3201",
+                            "teacher": "SI",
+                            "room":    "204"
+                        },
+                        {
+                            "slot":    2,
+                            "course":  "CSE 3203",
+                            "teacher": "NH",
+                            "room":    "204"
+                        },
+                        {
+                            "slot":    9,
+                            "course":  "CSE 3208",
+                            "teacher": "NH",
+                            "room":    "302 (Every Alternative Week)"
+                        },
+                        {
+                            "slot":    10,
+                            "course":  "CSE 3208",
+                            "teacher": "NH",
+                            "room":    "302 (Every Alternative Week)"
+                        }
+                        ],
+                        "Thursday": [
+                        {
+                            "slot":    0,
+                            "course":  "CSE 3207",
+                            "teacher": "AIM",
+                            "room":    "205"
+                        },
+                        {
+                            "slot":    1,
+                            "course":  "CSE 3201",
+                            "teacher": "SI",
+                            "room":    "205"
+                        },
+                        {
+                            "slot":    2,
+                            "course":  "CSE 3205",
+                            "teacher": "SIA",
+                            "room":    "205"
+                        },
+                        {
+                            "slot":    9,
+                            "course":  "CSE 3210",
+                            "teacher": "MTI",
+                            "room":    "305 (Every Alternative Week)"
+                        },
+                        {
+                            "slot":    10,
+                            "course":  "CSE 3210",
+                            "teacher": "MTI",
+                            "room":    "305 (Every Alternative Week)"
+                        }
+                        ],
+                        "Friday": [
+                        {
+                            "slot":    0,
+                            "course":  "CSE 3206",
+                            "teacher": "SIA",
+                            "room":    "305"
+                        },
+                        {
+                            "slot":    1,
+                            "course":  "CSE 3207",
+                            "teacher": "AIM",
+                            "room":    "302"
+                        }
+                        ]
+                    }
+                    }
+
+#-----------------------------end temp----------------------
+            # structured_data = ParserService.match_entities(raw_data)
+            # logger.info(f"Structured data after entity matching: {structured_data}")
+            # Merge slot count information with parsed data
+            structured_data = SlotCountService.merge_slot_data_with_parsed_data(raw_data, slot_data)
+            with open("test_data/structured_data_views.json", "w") as f:
+                json.dump(structured_data, f, indent=4)
+            # Clean up temporary file
+            if os.path.exists(full_path):
+                os.remove(full_path)
+
+            return Response({
+                "status": "success",
+                "data": structured_data,
+                "slot_analysis": {
+                    "base_width": slot_data.get('base_width'),
+                    "cells_extracted": len(slot_data.get('cells', [])),
+                    "structured_entries": len(slot_data.get('structured_data', [])),
+                    "extraction_error": slot_data.get('error'),
+                    "file_format": file_ext
+                }
+            })
+        except Exception as e:
+            # Clean up on error
+            if os.path.exists(full_path):
+                os.remove(full_path)
+            logger.error(f"Error in upload endpoint: {str(e)}")
+            return Response({'error': str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
 class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     queryset = RoutineData.objects.all()
     permission_classes = [IsAuthenticated, DynamicModelPermission]
@@ -155,7 +542,10 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
         serializer = self.get_serializer(data=request.data)
         if serializer.is_valid():
             course = serializer.validated_data.get('course')
-            if course and course.credit_hours > 1:
+            slot_count = serializer.validated_data.get('slot_count')
+            effective_slot_count = slot_count if slot_count is not None else (int(course.credit_hours) if course else 1)
+
+            if effective_slot_count > 1:
                 # This is a multi-period course, check for conflicts
                 all_slots = list(TimeSlot.objects.order_by('start_time'))
                 current_slot = serializer.validated_data['time_slot']
@@ -165,7 +555,7 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
                 except ValueError:
                     return Response({'error': 'Current time slot not found in ordered list.'}, status=400)
 
-                additional_slots_needed = int(course.credit_hours) - 1
+                additional_slots_needed = effective_slot_count - 1
                 slots_to_check = 0
                 next_slot_index = current_slot_index + 1
                 
@@ -209,7 +599,8 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
 
                         # Update existing record
                         for attr, value in serializer.validated_data.items():
-                            setattr(existing, attr, value)
+                            if attr != 'slot_count':
+                                setattr(existing, attr, value)
                         
                         try:
                             existing.save()
@@ -220,7 +611,7 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
                             return Response({'error': error_msg}, status=400)
 
                         # After saving, we can check for course credit hours and create hidden slots
-                        hidden_slots = self.create_hidden_slots(existing)
+                        hidden_slots = self.create_hidden_slots(existing, slot_count=slot_count)
                         # Collect all rows: main instance + hidden slots
                         all_rows = [existing] + hidden_slots
                         # Return all rows with status (title and slug) using RoutineDataListSerializer
@@ -230,7 +621,11 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
                         # Create new record
                         try:
                             organization = getattr(self.request, 'organization', None)
-                            new_instance = serializer.save(organization=organization, is_global=False) if organization else serializer.save()
+                            # Remove slot_count before saving to model
+                            save_data = serializer.validated_data.copy()
+                            save_data.pop('slot_count', None)
+                            
+                            new_instance = RoutineData.objects.create(organization=organization, is_global=False, **save_data) if organization else RoutineData.objects.create(**save_data)
                         except ValidationError as e:
                             error_msg = e.message_dict if hasattr(e, 'message_dict') else e.messages
                             if isinstance(error_msg, dict) and '__all__' in error_msg:
@@ -238,7 +633,7 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
                             return Response({'error': error_msg}, status=400)
                         
                         # After creating, we can check for course credit hours and create hidden slots
-                        hidden_slots = self.create_hidden_slots(new_instance)
+                        hidden_slots = self.create_hidden_slots(new_instance, slot_count=slot_count)
                         # Collect all rows: main instance + hidden slots
                         all_rows = [new_instance] + hidden_slots
                         # Return all rows with status (title and slug) using RoutineDataListSerializer
@@ -248,8 +643,10 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
                 return Response({'error': str(e)}, status=400)
         return Response(serializer.errors, status=400)
 
-    def _iterate_hidden_slots(self, routine_data_instance):
-        if not routine_data_instance.course or routine_data_instance.course.credit_hours <= 1:
+    def _iterate_hidden_slots(self, routine_data_instance, slot_count=None):
+        effective_slot_count = slot_count if slot_count is not None else (int(routine_data_instance.course.credit_hours) if routine_data_instance.course else 1)
+        
+        if effective_slot_count <= 1:
             return
 
         try:
@@ -263,7 +660,7 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
         except ValueError:
             return
 
-        additional_slots = int(routine_data_instance.course.credit_hours) - 1
+        additional_slots = effective_slot_count - 1
         processed_count = 0
         next_slot_index = current_slot_index + 1
 
@@ -274,11 +671,11 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
                 processed_count += 1
             next_slot_index += 1
 
-    def create_hidden_slots(self, routine_data_instance):
+    def create_hidden_slots(self, routine_data_instance, slot_count=None):
         """Create hidden slots and return list of created instances"""
         created_slots = []
         organization = getattr(routine_data_instance, 'organization', None)
-        for next_slot, hidden_status in self._iterate_hidden_slots(routine_data_instance):
+        for next_slot, hidden_status in self._iterate_hidden_slots(routine_data_instance, slot_count=slot_count):
             hidden_slot = RoutineData.objects.create(
                 routine=routine_data_instance.routine,
                 day_of_week=routine_data_instance.day_of_week,
@@ -365,31 +762,34 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     
     @action(detail=False, methods=['delete'])
     def delete_slot(self, request):
-        day_of_week = request.data.get('day_of_week')
-        time_slot = request.data.get('time_slot')
-        routine_slug = request.data.get('routine')
+        day_of_week = request.data.get('day_of_week') or request.query_params.get('day_of_week')
+        time_slot = request.data.get('time_slot') or request.query_params.get('time_slot')
+        routine_slug = request.data.get('routine') or request.query_params.get('routine')
         
+        if not all([day_of_week, time_slot, routine_slug]):
+            return Response({'error': 'day_of_week, time_slot, and routine are required.'}, status=400)
+
         try:
             matching_routine_data = RoutineData.objects.filter(
                 day_of_week=day_of_week,
                 time_slot=time_slot,
-                routine__slug=routine_slug,
-                status__slug='available-routine_data' # Still filter for available slots
+                routine__slug=routine_slug
             )
             
+            # If no available slot found, try without the available status filter 
+            # to see if it's a hidden slot or something else that should be cleared
             if not matching_routine_data.exists():
-                return Response({'error': 'Routine data not found'}, status=404)
+                 return Response({'error': 'Routine data not found'}, status=404)
 
             deleted_count = 0
             for routine_data_instance in matching_routine_data:
                 self.delete_hidden_slots(routine_data_instance)
-
                 routine_data_instance.delete()
                 deleted_count += 1
                 
             return Response({'message': f'{deleted_count} routine data entries deleted successfully'}, status=204)
-        except RoutineData.DoesNotExist:
-            return Response({'error': 'Routine data not found'}, status=404)
+        except Exception as e:
+            return Response({'error': str(e)}, status=400)
     
     @action(detail=False, methods=['get'])
     def filtered(self, request):

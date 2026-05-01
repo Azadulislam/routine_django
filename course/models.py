@@ -11,7 +11,7 @@ class Course(BaseTenantModel):
     name = models.CharField(max_length=255, unique=True)
     code = models.CharField(max_length=20, unique=True)
     slug = models.SlugField(max_length=255, unique=True, blank=True)
-    credit = models.DecimalField(max_digits=3, decimal_places=1)
+    credit = models.DecimalField(max_digits=3, decimal_places=2)
     credit_hours = models.DecimalField(max_digits=3, decimal_places=1, default=1.0)
     teachers = models.ManyToManyField(Teacher, through='CourseTeacher')
     department = models.ForeignKey('departments.Department', on_delete=models.CASCADE, null=True, blank=True)

@@ -104,11 +104,21 @@ class TenantManager(models.Manager):
 
     def for_organization(self, organization):
         """Filter data for a specific organization + global data."""
+        queryset = self.get_queryset()
+        
+        # Check if model has is_global field
+        has_is_global = any(f.name == 'is_global' for f in self.model._meta.fields)
+        
         if organization is None:
-            return self.get_queryset().filter(is_global=True)
-        return self.get_queryset().filter(
-            models.Q(organization=organization) | models.Q(is_global=True)
-        )
+            if has_is_global:
+                return queryset.filter(is_global=True)
+            return queryset.none()
+        
+        if has_is_global:
+            return queryset.filter(
+                models.Q(organization=organization) | models.Q(is_global=True)
+            )
+        return queryset.filter(organization=organization)
 
 
 class BaseTenantModel(models.Model):
@@ -126,6 +136,26 @@ class BaseTenantModel(models.Model):
     is_global = models.BooleanField(
         default=True,
         help_text="If true, this data is shared across all organizations."
+    )
+
+    objects = TenantManager()
+
+    class Meta:
+        abstract = True
+
+
+class BaseOrganizationModel(models.Model):
+    """
+    Abstract base model for models that MUST belong to an organization and are NOT global.
+    """
+    organization = models.ForeignKey(
+        Organization,
+        on_delete=models.CASCADE,
+        related_name="%(class)s_private_data",
+        null=False,
+        blank=False,
+        db_index=True,
+        default=1
     )
 
     objects = TenantManager()

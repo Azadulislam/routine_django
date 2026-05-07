@@ -28,7 +28,6 @@ def generate_routine_pdf(routine_slug):
     # Fetch related data for the routine
     serializer = RoutineListSerializer(routine)
     routine_data_for_template_raw = serializer.data
-
     # Fetch days and timeslots from DB
     all_days_db = Day.objects.select_related('status').all()
     all_timeslots_db = TimeSlot.objects.select_related('status').all().order_by('start_time')
@@ -61,7 +60,8 @@ def generate_routine_pdf(routine_slug):
         for timeslot_obj in all_timeslots_db:
             entry = next((
                 rd for rd in routine_data_for_template_raw['routine_data']
-                if rd['time_slot'] == timeslot_obj.id and rd['day_of_week'] == day_obj.id
+                if rd.get('timeslot') and int(rd['timeslot'].get('id')) == timeslot_obj.id and 
+                   rd.get('day') and int(rd['day'].get('id')) == day_obj.id
             ), None)
 
             course = entry['course'] if entry else None
@@ -219,7 +219,11 @@ def generate_routine_pdf(routine_slug):
         course_list.append("No courses found.")
     else:
         for c in template_routine_data['all_courses']:
-            course_list.append(f"{c['code']} - {c['name']}")
+            teachers_str = ""
+            if c.get('teachers'):
+                teachers_list = [f"{t['first_name']} {t['last_name']}" for t in c['teachers']]
+                teachers_str = f" ({', '.join(teachers_list)})"
+            course_list.append(f"{c['code']} - {c['name']}{teachers_str}")
             
     course_para = [Paragraph("<b>Course List</b>", subtitle_style)] + [Paragraph(f"• {c}", table_cell_style) for c in course_list]
     

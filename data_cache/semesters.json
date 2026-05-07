@@ -2,13 +2,13 @@
     {
         "semester_id": 1,
         "title": "Fall",
-        "slug": "2nd-semester-fall",
-        "code": "2nd semester"
+        "slug": "1st-semester-fall",
+        "code": "1st semester"
     },
     {
         "semester_id": 2,
         "title": "Spring",
-        "slug": "1st-semester-spring",
-        "code": "1st semester"
+        "slug": "2nd-semester-spring",
+        "code": "2nd semester"
     }
 ]

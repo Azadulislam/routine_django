@@ -1,10 +1,8 @@
 from django.db import models
 from django.utils.text import slugify
 from teacher_management.models import Teacher
-from departments.models import Department
-from batch_year.models import BatchYear
-from semester.models import Semester
 from organization.models import BaseTenantModel
+
 
 class Course(BaseTenantModel):
     id = models.AutoField(primary_key=True)

@@ -67,16 +67,13 @@ class RoutineViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
             return RoutineListSerializer
         return RoutineSerializer
 
-    def perform_update(self, serializer):
-        serializer.save(is_global=False)
-
     def create(self, request, *args, **kwargs):
         """Override create to return data with slug, semester, and batch"""
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         organization = getattr(request, 'organization', None)
         if organization:
-            serializer.save(organization=organization, is_global=False)
+            serializer.save(organization=organization)
         else:
             serializer.save()
         headers = self.get_success_headers(serializer.data)
@@ -625,7 +622,7 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
                             save_data = serializer.validated_data.copy()
                             save_data.pop('slot_count', None)
                             
-                            new_instance = RoutineData.objects.create(organization=organization, is_global=False, **save_data) if organization else RoutineData.objects.create(**save_data)
+                            new_instance = RoutineData.objects.create(organization=organization, **save_data) if organization else RoutineData.objects.create(**save_data)
                         except ValidationError as e:
                             error_msg = e.message_dict if hasattr(e, 'message_dict') else e.messages
                             if isinstance(error_msg, dict) and '__all__' in error_msg:

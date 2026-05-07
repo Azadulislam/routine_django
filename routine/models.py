@@ -16,6 +16,8 @@ from teacher_management.models import Teacher # Assuming Teacher model exists in
 from classroom.models import Classroom # Assuming Classroom model exists in classroom app
 from timeslot.models import TimeSlot
 from status.models import Status
+from organization.models import BaseOrganizationModel
+
 
 
 def get_draft_status():
@@ -24,7 +26,7 @@ def get_draft_status():
     except Status.DoesNotExist:
         return None
 
-class Routine(BaseTenantModel):
+class Routine(BaseOrganizationModel):
     id = models.AutoField(primary_key=True)
     name = models.CharField(max_length=255)
     slug = models.SlugField(max_length=255)
@@ -86,7 +88,7 @@ def get_available_status():
     except Status.DoesNotExist:
         return None
 
-class RoutineData(BaseTenantModel):
+class RoutineData(BaseOrganizationModel):
     id = models.AutoField(primary_key=True)
     routine = models.ForeignKey(Routine, on_delete=models.CASCADE, related_name='routine_data')
     day_of_week = models.ForeignKey(Day, on_delete=models.CASCADE, related_name='routines')
@@ -105,6 +107,9 @@ class RoutineData(BaseTenantModel):
         unique_together = ('routine', 'day_of_week', 'time_slot', 'room')
         verbose_name = "Routine Data"
         verbose_name_plural = "Routine Data"
+        indexes = [
+            models.Index(fields=['teacher', 'time_slot', 'day_of_week']),
+        ]
 
     def clean(self):
         super().clean()

@@ -11,11 +11,15 @@ class CourseTeacherInline(admin.TabularInline):
 
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
-    list_display = ('id', 'name', 'code', 'credit', 'credit_hours', 'department')
+    list_display = ('id', 'name', 'code', 'credit', 'credit_hours', 'department', 'display_teachers')
     search_fields = ('name', 'code')
     prepopulated_fields = {'slug': ('name',)}
     list_filter = ('credit', 'department')
     inlines = [CourseTeacherInline]
+
+    def display_teachers(self, obj):
+        return ", ".join([str(teacher) for teacher in obj.teachers.all()])
+    display_teachers.short_description = 'Teachers'
 
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == 'department':

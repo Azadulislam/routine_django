@@ -4,7 +4,7 @@
         "name": "Principles of Management",
         "code": "BBA 3101",
         "slug": "bba-3101-principles-of-management",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -61,7 +61,7 @@
         "name": "Financial Accounting",
         "code": "BBA 3102",
         "slug": "bba-3102-financial-accounting",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -118,7 +118,7 @@
         "name": "Business Communication",
         "code": "BBA 3103",
         "slug": "bba-3103-business-communication",
-        "credit": "2.0",
+        "credit": "2.00",
         "credit_hours": "2.0",
         "teachers": [
             {
@@ -175,7 +175,7 @@
         "name": "Marketing Management",
         "code": "BBA 3201",
         "slug": "bba-3201-marketing-management",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -232,7 +232,7 @@
         "name": "Business Statistics",
         "code": "BBA 3202",
         "slug": "bba-3202-business-statistics",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -289,7 +289,7 @@
         "name": "Human Resource Management",
         "code": "BBA 3301",
         "slug": "bba-3301-human-resource-management",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -346,7 +346,7 @@
         "name": "Structural Analysis",
         "code": "CIV 3101",
         "slug": "civ-3101-structural-analysis",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -403,7 +403,7 @@
         "name": "Structural Analysis Lab",
         "code": "CIV 3102",
         "slug": "civ-3102-structural-analysis-lab",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
             {
@@ -460,7 +460,7 @@
         "name": "Geotechnical Engineering",
         "code": "CIV 3103",
         "slug": "civ-3103-geotechnical-engineering",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -517,7 +517,7 @@
         "name": "Geotechnical Engineering Lab",
         "code": "CIV 3104",
         "slug": "civ-3104-geotechnical-engineering-lab",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
             {
@@ -574,7 +574,7 @@
         "name": "Fluid Mechanics",
         "code": "CIV 3201",
         "slug": "civ-3201-fluid-mechanics",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -631,7 +631,7 @@
         "name": "Fluid Mechanics Lab",
         "code": "CIV 3202",
         "slug": "civ-3202-fluid-mechanics-lab",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
             {
@@ -688,9 +688,47 @@
         "name": "Web Based Application Lab/Project",
         "code": "CSE 3100",
         "slug": "cse-3100-web-based-application-labproject",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
+            {
+                "teacher_id": 1,
+                "first_name": "John",
+                "last_name": "Doe",
+                "name": "John Doe",
+                "code": "JD001",
+                "slug": "john-doe-jd001",
+                "department": {
+                    "department_id": 1,
+                    "department_name": "Computer Science and Engineering",
+                    "slug": "computer-science-and-engineering",
+                    "department_code": "CSE",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-04-08T03:23:58.986330Z"
+                },
+                "email": "john.doe@example.com",
+                "phone": "123-456-7890",
+                "hire_date": "2020-08-15",
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            },
             {
                 "teacher_id": 2,
                 "first_name": "Jane",
@@ -735,17 +773,17 @@
         "course_code": "CSE 3100",
         "credits": "1.0",
         "department": 1,
-        "year": 4,
-        "semester": 2,
+        "year": 3,
+        "semester": 1,
         "created_at": "2026-04-08T03:24:06.154237Z",
-        "updated_at": "2026-04-08T03:24:06.154237Z"
+        "updated_at": "2026-05-01T17:27:15.053114Z"
     },
     {
         "id": 2,
         "name": "Database Systems",
         "code": "CSE 3101",
         "slug": "cse-3101-database-systems",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -802,7 +840,7 @@
         "name": "Database Systems Sessional",
         "code": "CSE 3102",
         "slug": "cse-3102-database-systems-sessional",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -859,7 +897,7 @@
         "name": "Data Communication",
         "code": "CSE 3103",
         "slug": "cse-3103-data-communication",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
             {
@@ -916,7 +954,7 @@
         "name": "Data Communication Sessional",
         "code": "CSE 3104",
         "slug": "cse-3104-data-communication-sessional",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
             {
@@ -973,7 +1011,7 @@
         "name": "Microprocessors and Assembly Language",
         "code": "CSE 3105",
         "slug": "cse-3105-microprocessors-and-assembly-language",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
             {
@@ -1030,7 +1068,7 @@
         "name": "Microprocessors and Assembly Language Sessional",
         "code": "CSE 3106",
         "slug": "cse-3106-microprocessors-and-assembly-language-sessional",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
             {
@@ -1087,7 +1125,7 @@
         "name": "Technical Writing and Presentation Sessional",
         "code": "CSE 3108",
         "slug": "cse-3108-technical-writing-and-presentation-sessional",
-        "credit": "2.0",
+        "credit": "2.00",
         "credit_hours": "2.0",
         "teachers": [
             {
@@ -1144,7 +1182,7 @@
         "name": "Operating Systems",
         "code": "CSE 3201",
         "slug": "cse-3201-operating-systems",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -1201,7 +1239,7 @@
         "name": "Operating Systems Sessional",
         "code": "CSE 3202",
         "slug": "cse-3202-operating-systems-sessional",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
             {
@@ -1258,7 +1296,7 @@
         "name": "Software Engineering",
         "code": "CSE 3301",
         "slug": "cse-3301-software-engineering",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -1315,7 +1353,7 @@
         "name": "Electrical Circuits",
         "code": "EEE 3101",
         "slug": "eee-3101-electrical-circuits",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -1372,7 +1410,7 @@
         "name": "Electrical Circuits Lab",
         "code": "EEE 3102",
         "slug": "eee-3102-electrical-circuits-lab",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [],
         "status": "Not Applicable",
@@ -1390,7 +1428,7 @@
         "name": "Electronics I",
         "code": "EEE 3103",
         "slug": "eee-3103-electronics-i",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -1447,7 +1485,7 @@
         "name": "Electronics I Lab",
         "code": "EEE 3104",
         "slug": "eee-3104-electronics-i-lab",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
             {
@@ -1504,7 +1542,7 @@
         "name": "Power Systems",
         "code": "EEE 3201",
         "slug": "eee-3201-power-systems",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -1561,7 +1599,7 @@
         "name": "Power Systems Lab",
         "code": "EEE 3202",
         "slug": "eee-3202-power-systems-lab",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
             {
@@ -1618,7 +1656,7 @@
         "name": "Digital Signal Processing",
         "code": "EEE 3301",
         "slug": "eee-3301-digital-signal-processing",
-        "credit": "3.0",
+        "credit": "3.00",
         "credit_hours": "3.0",
         "teachers": [
             {
@@ -1675,7 +1713,7 @@
         "name": "Industrial Law and Safety Management",
         "code": "Hum 3101",
         "slug": "hum-3101-industrial-law-and-safety-management",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [],
         "status": "Not Applicable",
@@ -1693,7 +1731,7 @@
         "name": "Mathematics-V",
         "code": "Math 3101",
         "slug": "math-3101-mathematics-v",
-        "credit": "1.0",
+        "credit": "1.00",
         "credit_hours": "1.0",
         "teachers": [
             {
@@ -1744,5 +1782,570 @@
         "semester": null,
         "created_at": "2026-04-08T03:24:07.042390Z",
         "updated_at": "2026-04-10T22:11:08.787899Z"
+    },
+    {
+        "id": 38,
+        "name": "Course 1 for TI",
+        "code": "TI-C1",
+        "slug": "ti-c1-course-1-for-ti",
+        "credit": "3.00",
+        "credit_hours": "3.0",
+        "teachers": [],
+        "status": "Not Applicable",
+        "course_name": "Course 1 for TI",
+        "course_code": "TI-C1",
+        "credits": "3.0",
+        "department": 9,
+        "year": null,
+        "semester": null,
+        "created_at": "2026-05-07T11:58:22.575777Z",
+        "updated_at": "2026-05-07T11:58:22.575777Z"
+    },
+    {
+        "id": 39,
+        "name": "Course 2 for TI",
+        "code": "TI-C2",
+        "slug": "ti-c2-course-2-for-ti",
+        "credit": "3.50",
+        "credit_hours": "3.0",
+        "teachers": [],
+        "status": "Not Applicable",
+        "course_name": "Course 2 for TI",
+        "course_code": "TI-C2",
+        "credits": "3.5",
+        "department": 9,
+        "year": null,
+        "semester": null,
+        "created_at": "2026-05-07T11:58:23.055643Z",
+        "updated_at": "2026-05-07T11:58:23.055643Z"
+    },
+    {
+        "id": 40,
+        "name": "Course 3 for TI",
+        "code": "TI-C3",
+        "slug": "ti-c3-course-3-for-ti",
+        "credit": "3.50",
+        "credit_hours": "3.0",
+        "teachers": [],
+        "status": "Not Applicable",
+        "course_name": "Course 3 for TI",
+        "course_code": "TI-C3",
+        "credits": "3.5",
+        "department": 8,
+        "year": null,
+        "semester": null,
+        "created_at": "2026-05-07T11:58:23.311211Z",
+        "updated_at": "2026-05-07T11:58:23.311211Z"
+    },
+    {
+        "id": 41,
+        "name": "Course 4 for TI",
+        "code": "TI-C4",
+        "slug": "ti-c4-course-4-for-ti",
+        "credit": "3.00",
+        "credit_hours": "4.0",
+        "teachers": [],
+        "status": "Not Applicable",
+        "course_name": "Course 4 for TI",
+        "course_code": "TI-C4",
+        "credits": "3.0",
+        "department": 9,
+        "year": null,
+        "semester": null,
+        "created_at": "2026-05-07T11:58:23.561892Z",
+        "updated_at": "2026-05-07T11:58:23.561892Z"
+    },
+    {
+        "id": 42,
+        "name": "Course 5 for TI",
+        "code": "TI-C5",
+        "slug": "ti-c5-course-5-for-ti",
+        "credit": "3.50",
+        "credit_hours": "4.0",
+        "teachers": [],
+        "status": "Not Applicable",
+        "course_name": "Course 5 for TI",
+        "course_code": "TI-C5",
+        "credits": "3.5",
+        "department": 9,
+        "year": null,
+        "semester": null,
+        "created_at": "2026-05-07T11:58:23.804431Z",
+        "updated_at": "2026-05-07T11:58:23.804431Z"
+    },
+    {
+        "id": 33,
+        "name": "Course 1 for UOE",
+        "code": "UOE-C1",
+        "slug": "uoe-c1-course-1-for-uoe",
+        "credit": "4.00",
+        "credit_hours": "4.0",
+        "teachers": [
+            {
+                "teacher_id": 16,
+                "first_name": "Teacher1",
+                "last_name": "OrgUOE",
+                "name": "Teacher1 OrgUOE",
+                "code": "TUOE1",
+                "slug": "teacher1-orguoe-tuoe1",
+                "department": {
+                    "department_id": 7,
+                    "department_name": "UOE Electrical Engineering",
+                    "slug": "uoe-electrical-engineering",
+                    "department_code": "UOE-ELE2",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:20.837531Z"
+                },
+                "email": "teacher1.uoe@example.com",
+                "phone": "555-100-1000",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            },
+            {
+                "teacher_id": 20,
+                "first_name": "Teacher5",
+                "last_name": "OrgUOE",
+                "name": "Teacher5 OrgUOE",
+                "code": "TUOE5",
+                "slug": "teacher5-orguoe-tuoe5",
+                "department": {
+                    "department_id": 7,
+                    "department_name": "UOE Electrical Engineering",
+                    "slug": "uoe-electrical-engineering",
+                    "department_code": "UOE-ELE2",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:20.837531Z"
+                },
+                "email": "teacher5.uoe@example.com",
+                "phone": "555-100-1004",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            }
+        ],
+        "status": "Not Applicable",
+        "course_name": "Course 1 for UOE",
+        "course_code": "UOE-C1",
+        "credits": "4.0",
+        "department": 6,
+        "year": null,
+        "semester": null,
+        "created_at": "2026-05-07T11:58:20.979228Z",
+        "updated_at": "2026-05-07T11:58:20.979228Z"
+    },
+    {
+        "id": 34,
+        "name": "Course 2 for UOE",
+        "code": "UOE-C2",
+        "slug": "uoe-c2-course-2-for-uoe",
+        "credit": "3.00",
+        "credit_hours": "4.0",
+        "teachers": [
+            {
+                "teacher_id": 17,
+                "first_name": "Teacher2",
+                "last_name": "OrgUOE",
+                "name": "Teacher2 OrgUOE",
+                "code": "TUOE2",
+                "slug": "teacher2-orguoe-tuoe2",
+                "department": {
+                    "department_id": 6,
+                    "department_name": "UOE Computer Science",
+                    "slug": "uoe-computer-science",
+                    "department_code": "UOE-COM1",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:20.825909Z"
+                },
+                "email": "teacher2.uoe@example.com",
+                "phone": "555-100-1001",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            },
+            {
+                "teacher_id": 20,
+                "first_name": "Teacher5",
+                "last_name": "OrgUOE",
+                "name": "Teacher5 OrgUOE",
+                "code": "TUOE5",
+                "slug": "teacher5-orguoe-tuoe5",
+                "department": {
+                    "department_id": 7,
+                    "department_name": "UOE Electrical Engineering",
+                    "slug": "uoe-electrical-engineering",
+                    "department_code": "UOE-ELE2",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:20.837531Z"
+                },
+                "email": "teacher5.uoe@example.com",
+                "phone": "555-100-1004",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            }
+        ],
+        "status": "Not Applicable",
+        "course_name": "Course 2 for UOE",
+        "course_code": "UOE-C2",
+        "credits": "3.0",
+        "department": 7,
+        "year": null,
+        "semester": null,
+        "created_at": "2026-05-07T11:58:21.290306Z",
+        "updated_at": "2026-05-07T11:58:21.290306Z"
+    },
+    {
+        "id": 35,
+        "name": "Course 3 for UOE",
+        "code": "UOE-C3",
+        "slug": "uoe-c3-course-3-for-uoe",
+        "credit": "3.50",
+        "credit_hours": "3.0",
+        "teachers": [
+            {
+                "teacher_id": 16,
+                "first_name": "Teacher1",
+                "last_name": "OrgUOE",
+                "name": "Teacher1 OrgUOE",
+                "code": "TUOE1",
+                "slug": "teacher1-orguoe-tuoe1",
+                "department": {
+                    "department_id": 7,
+                    "department_name": "UOE Electrical Engineering",
+                    "slug": "uoe-electrical-engineering",
+                    "department_code": "UOE-ELE2",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:20.837531Z"
+                },
+                "email": "teacher1.uoe@example.com",
+                "phone": "555-100-1000",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            },
+            {
+                "teacher_id": 17,
+                "first_name": "Teacher2",
+                "last_name": "OrgUOE",
+                "name": "Teacher2 OrgUOE",
+                "code": "TUOE2",
+                "slug": "teacher2-orguoe-tuoe2",
+                "department": {
+                    "department_id": 6,
+                    "department_name": "UOE Computer Science",
+                    "slug": "uoe-computer-science",
+                    "department_code": "UOE-COM1",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:20.825909Z"
+                },
+                "email": "teacher2.uoe@example.com",
+                "phone": "555-100-1001",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            }
+        ],
+        "status": "Not Applicable",
+        "course_name": "Course 3 for UOE",
+        "course_code": "UOE-C3",
+        "credits": "3.5",
+        "department": 6,
+        "year": null,
+        "semester": null,
+        "created_at": "2026-05-07T11:58:21.664776Z",
+        "updated_at": "2026-05-07T11:58:21.664776Z"
+    },
+    {
+        "id": 36,
+        "name": "Course 4 for UOE",
+        "code": "UOE-C4",
+        "slug": "uoe-c4-course-4-for-uoe",
+        "credit": "4.00",
+        "credit_hours": "4.0",
+        "teachers": [
+            {
+                "teacher_id": 16,
+                "first_name": "Teacher1",
+                "last_name": "OrgUOE",
+                "name": "Teacher1 OrgUOE",
+                "code": "TUOE1",
+                "slug": "teacher1-orguoe-tuoe1",
+                "department": {
+                    "department_id": 7,
+                    "department_name": "UOE Electrical Engineering",
+                    "slug": "uoe-electrical-engineering",
+                    "department_code": "UOE-ELE2",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:20.837531Z"
+                },
+                "email": "teacher1.uoe@example.com",
+                "phone": "555-100-1000",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            },
+            {
+                "teacher_id": 18,
+                "first_name": "Teacher3",
+                "last_name": "OrgUOE",
+                "name": "Teacher3 OrgUOE",
+                "code": "TUOE3",
+                "slug": "teacher3-orguoe-tuoe3",
+                "department": {
+                    "department_id": 7,
+                    "department_name": "UOE Electrical Engineering",
+                    "slug": "uoe-electrical-engineering",
+                    "department_code": "UOE-ELE2",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:20.837531Z"
+                },
+                "email": "teacher3.uoe@example.com",
+                "phone": "555-100-1002",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            }
+        ],
+        "status": "Not Applicable",
+        "course_name": "Course 4 for UOE",
+        "course_code": "UOE-C4",
+        "credits": "4.0",
+        "department": 7,
+        "year": null,
+        "semester": null,
+        "created_at": "2026-05-07T11:58:21.917947Z",
+        "updated_at": "2026-05-07T11:58:21.917947Z"
+    },
+    {
+        "id": 37,
+        "name": "Course 5 for UOE",
+        "code": "UOE-C5",
+        "slug": "uoe-c5-course-5-for-uoe",
+        "credit": "3.50",
+        "credit_hours": "3.0",
+        "teachers": [
+            {
+                "teacher_id": 16,
+                "first_name": "Teacher1",
+                "last_name": "OrgUOE",
+                "name": "Teacher1 OrgUOE",
+                "code": "TUOE1",
+                "slug": "teacher1-orguoe-tuoe1",
+                "department": {
+                    "department_id": 7,
+                    "department_name": "UOE Electrical Engineering",
+                    "slug": "uoe-electrical-engineering",
+                    "department_code": "UOE-ELE2",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:20.837531Z"
+                },
+                "email": "teacher1.uoe@example.com",
+                "phone": "555-100-1000",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            },
+            {
+                "teacher_id": 20,
+                "first_name": "Teacher5",
+                "last_name": "OrgUOE",
+                "name": "Teacher5 OrgUOE",
+                "code": "TUOE5",
+                "slug": "teacher5-orguoe-tuoe5",
+                "department": {
+                    "department_id": 7,
+                    "department_name": "UOE Electrical Engineering",
+                    "slug": "uoe-electrical-engineering",
+                    "department_code": "UOE-ELE2",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:20.837531Z"
+                },
+                "email": "teacher5.uoe@example.com",
+                "phone": "555-100-1004",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            }
+        ],
+        "status": "Not Applicable",
+        "course_name": "Course 5 for UOE",
+        "course_code": "UOE-C5",
+        "credits": "3.5",
+        "department": 6,
+        "year": null,
+        "semester": null,
+        "created_at": "2026-05-07T11:58:22.132125Z",
+        "updated_at": "2026-05-07T11:58:22.132125Z"
     }
 ]

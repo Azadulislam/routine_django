@@ -1,11 +1,12 @@
-import json
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from teacher_management.models import Teacher
 from departments.models import Department
 from status.models import Status
 from course.models import Course, CourseTeacher
+from organization.models import Organization
 import os
+import json
 
 class Command(BaseCommand):
     help = 'Loads initial teacher data from a JSON file into the database'
@@ -57,10 +58,6 @@ class Command(BaseCommand):
                         except Course.DoesNotExist:
                             self.stdout.write(self.style.WARNING(f'  - Course not found: {course_name}'))
 
-                except Department.DoesNotExist:
-                    self.stdout.write(self.style.ERROR(f'Department not found: {department_name}'))
-                except Status.DoesNotExist:
-                    self.stdout.write(self.style.ERROR(f'Status not found: {status_name}'))
                 except Exception as e:
                     self.stdout.write(self.style.ERROR(f'Error creating teacher: {e}'))
 

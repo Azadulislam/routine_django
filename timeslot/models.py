@@ -2,7 +2,7 @@ from django.db import models
 from django.utils.text import slugify
 import uuid
 from status.models import Status
-from organization.models import BaseTenantModel
+from organization.models import BaseTenantModel, BaseOrganizationModel
 
 def get_default_status_pk():
     try:

@@ -35,13 +35,9 @@ class CourseSerializer(serializers.ModelSerializer):
 
     def get_status(self, obj):
         timeslot_id = self.context.get('timeslot')
-        day_of_week = self.context.get('day_of_week')
         if not timeslot_id:
             return "Not Applicable"
-        
-        # Check if the course is already scheduled for this timeslot
-        # if RoutineData.objects.filter(time_slot_id=timeslot_id, day_of_week_id=day_of_week, course=obj.id).exists():
-        #     return "Unavailable"
+        busy_teacher_ids = self.context.get('busy_teacher_ids', set())
 
         course_teachers = obj.teachers.all()
 
@@ -50,7 +46,7 @@ class CourseSerializer(serializers.ModelSerializer):
 
         for teacher in course_teachers:
             # If we find at least one available teacher, the course is available.
-            if not RoutineData.objects.filter(teacher=teacher, time_slot_id=timeslot_id, day_of_week_id=day_of_week).exists():
+            if teacher.teacher_id not in busy_teacher_ids:
                 return "Available"
 
         # If the loop completes without finding any available teacher, the course is unavailable.

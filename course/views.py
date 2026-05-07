@@ -3,9 +3,12 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from .models import Course
+from teacher_management.models import Teacher
+from routine.models import RoutineData
 from .serializers import CourseSerializer
 from permissions import DynamicModelPermission
 from organization.mixins import TenantViewSetMixin
+from django.db.models import Prefetch
 
 class CourseViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     queryset = Course.objects.all()
@@ -18,6 +21,7 @@ class CourseViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
         year = request.data.get('year', None)
         semester = request.data.get('semester', None)
         timeslot_id = request.data.get('timeslot', None)
+        day_of_week = request.data.get('day_of_week')
 
         if year is None or semester is None:
             return Response({'error': 'Year and semester parameters are required.'}, status=status.HTTP_400_BAD_REQUEST)
@@ -28,9 +32,22 @@ class CourseViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
             Q(department__slug__iexact=department) | Q(department__isnull=True),
             Q(year__slug__iexact=year) | Q(year__isnull=True),
             Q(semester__slug__iexact=semester) | Q(semester__isnull=True)
+        ).prefetch_related(
+            Prefetch(
+                'teachers',
+                queryset=Teacher.objects.select_related('department')
+            )
         )
         if organization:
             courses = courses.filter(Q(organization=organization) | Q(is_global=True))
 
-        serializer = CourseSerializer(courses, many=True, context={'timeslot': timeslot_id, 'day_of_week': request.data.get('day_of_week', None)})
+        busy_teacher_ids = set(
+            RoutineData.objects.filter(
+                time_slot_id=timeslot_id,
+                day_of_week_id=day_of_week,
+                organization=organization,
+                routine__status__slug='draft-routine'
+            ).values_list('teacher_id', flat=True)
+        )
+        serializer = CourseSerializer(courses, many=True, context={'timeslot': timeslot_id, 'day_of_week': day_of_week, 'busy_teacher_ids': busy_teacher_ids})
         return Response(serializer.data)

@@ -15,10 +15,10 @@ class DepartmentAdmin(admin.ModelAdmin):
     def formfield_for_foreignkey(self, db_field, request, **kwargs):
         if db_field.name == 'head_teacher':
             kwargs['queryset'] = Teacher.objects.filter(
-                Q(is_global=True) | Q(organization__isnull=False)
+                Q(organization__isnull=False)
             )
         elif db_field.name == 'status':
             kwargs['queryset'] = Status.objects.filter(
-                Q(type='department') & (Q(is_global=True) | Q(organization__isnull=False))
+                Q(type='department') & (Q(organization__isnull=False))
             )
         return super().formfield_for_foreignkey(db_field, request, **kwargs)

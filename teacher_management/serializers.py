@@ -75,7 +75,7 @@ class TeacherListSerializer(serializers.ModelSerializer):
         return f"{obj.first_name} {obj.last_name or ''}".strip()
 
     def get_department(self, obj):
-        from departments.serializers import DepartmentListSerializer # Local import
+        from departments.serializers import DepartmentListSerializer
         return DepartmentListSerializer(obj.department).data
     
     def get_availability(self, obj):
@@ -84,7 +84,8 @@ class TeacherListSerializer(serializers.ModelSerializer):
         if not timeslot_id or not day_of_week:
             return "Not Applicable"
         
-        is_busy = RoutineData.objects.filter(teacher=obj, time_slot_id=timeslot_id, day_of_week_id=day_of_week).exists()
+        busy_teacher_ids = self.context.get('busy_teacher_ids', set())
+        is_busy = obj.teacher_id in busy_teacher_ids
         
         if is_busy:
             return "Unavailable"

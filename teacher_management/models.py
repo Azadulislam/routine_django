@@ -1,7 +1,7 @@
 from django.db import models
 from django.utils.text import slugify
 from status.models import Status  # Import the Status model
-from organization.models import BaseTenantModel
+from organization.models import BaseTenantModel, BaseOrganizationModel
 
 def get_default_status_pk():
     try:
@@ -9,7 +9,7 @@ def get_default_status_pk():
     except Status.DoesNotExist:
         return None
 
-class Teacher(BaseTenantModel):
+class Teacher(BaseOrganizationModel):
     teacher_id = models.AutoField(primary_key=True)
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100, blank=True, null=True)

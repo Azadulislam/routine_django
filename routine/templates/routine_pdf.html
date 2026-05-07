@@ -149,7 +149,14 @@
                                         <li>No courses found in this routine.</li>
                                         {% endif %}
                                         {% for course in routine.all_courses %}
-                                        <li>{{ course.code }} - {{ course.name }}</li>
+                                        <li>
+                                            {{ course.code }} - {{ course.name }}
+                                            {% if course.teachers %}
+                                            <span style="color: #6b7280; font-size: 0.875em; font-style: italic;">
+                                                ({% for teacher in course.teachers %}{{ teacher.first_name }} {{ teacher.last_name }}{% if not forloop.last %}, {% endif %}{% endfor %})
+                                            </span>
+                                            {% endif %}
+                                        </li>
                                         {% endfor %}
                                     </ul>
                                 </div>

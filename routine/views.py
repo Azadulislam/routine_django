@@ -530,6 +530,27 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     queryset = RoutineData.objects.all()
     permission_classes = [IsAuthenticated, DynamicModelPermission]
 
+    def check_routine_status(self, routine):
+        if not routine.status or routine.status.slug != 'draft-routine':
+            raise serializers.ValidationError(
+                {"detail": "Only routines in draft status can be modified."}
+            )
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        routine_slug = self.request.query_params.get('routine')
+        organization = getattr(self.request, 'organization', None)
+
+        if routine_slug:
+            if organization:
+                # Explicitly validate that the routine belongs to the current organization
+                queryset = queryset.filter(
+                    routine__slug=routine_slug, routine__organization=organization
+                )
+            else:
+                queryset = queryset.filter(routine__slug=routine_slug)
+        return queryset
+
     def get_serializer_class(self):
         if self.action == 'list' or self.action == 'retrieve':
             return RoutineDataListSerializer
@@ -538,6 +559,9 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     def create(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
         if serializer.is_valid():
+            routine = serializer.validated_data.get('routine')
+            self.check_routine_status(routine)
+            
             course = serializer.validated_data.get('course')
             slot_count = serializer.validated_data.get('slot_count')
             effective_slot_count = slot_count if slot_count is not None else (int(course.credit_hours) if course else 1)
@@ -723,6 +747,10 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
         
         validated_data = serializer.validated_data
         room = validated_data.get('room')
+        routine = validated_data.get('routine')
+        
+        # Check routine status
+        self.check_routine_status(routine)
         
         # Validate room exists
         if room and not Classroom.objects.filter(classroom_id=room.classroom_id).exists():
@@ -767,10 +795,13 @@ class RoutineDataViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
             return Response({'error': 'day_of_week, time_slot, and routine are required.'}, status=400)
 
         try:
+            routine = Routine.objects.get(slug=routine_slug)
+            self.check_routine_status(routine)
+            
             matching_routine_data = RoutineData.objects.filter(
                 day_of_week=day_of_week,
                 time_slot=time_slot,
-                routine__slug=routine_slug
+                routine=routine
             )
             
             # If no available slot found, try without the available status filter 

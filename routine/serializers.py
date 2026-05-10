@@ -3,6 +3,7 @@ from course.models import Course
 from course.serializers import CourseSerializer
 from rest_framework import serializers
 from .models import Routine, RoutineData
+from datetime import date
 from semester.serializers import SemesterSerializer
 from departments.serializers import DepartmentListSerializer
 from batch.serializers import BatchSerializer
@@ -83,6 +84,25 @@ class RoutineSerializer(serializers.ModelSerializer):
     class Meta:
         model = Routine
         fields = ('name', 'department', 'batch', 'year', 'semester', 'status', 'routine_year', 'routine_data', 'effective_from', 'organization')
+
+    def validate(self, data):
+        status = data.get('status')
+        # If status is not provided in partial update, get it from instance
+        if status is None and self.instance:
+            status = self.instance.status
+            
+        effective_from = data.get('effective_from')
+        # If effective_from is not provided in partial update, get it from instance
+        if effective_from is None and self.instance:
+            effective_from = self.instance.effective_from
+
+        if status and status.slug == 'published-routine':
+            if not effective_from:
+                raise serializers.ValidationError({'effective_from': 'Effective date is required when publishing.'})
+            if effective_from <= date.today():
+                raise serializers.ValidationError({'effective_from': 'Effective date must be a future date when publishing.'})
+        
+        return data
 
 class RoutineListSerializer(serializers.ModelSerializer):
     department = DepartmentListSerializer()

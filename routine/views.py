@@ -5,7 +5,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-from rest_framework import viewsets
+from rest_framework import viewsets, filters
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -61,6 +61,9 @@ class RoutineViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     queryset = Routine.objects.all()
     lookup_field = 'slug'
     permission_classes = [IsAuthenticated, DynamicModelPermission]
+    filter_backends = [filters.OrderingFilter]
+    ordering_fields = ['created_at', 'name', 'routine_year']
+    ordering = ['-created_at']
 
     def get_serializer_class(self):
         if self.action == 'list' or self.action == 'retrieve':
@@ -82,6 +85,26 @@ class RoutineViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
         routine = Routine.objects.get(pk=serializer.instance.pk)
         response_serializer = RoutineListSerializer(routine)
         return Response(response_serializer.data, status=201, headers=headers)
+
+    def update(self, request, *args, **kwargs):
+        """Override update to return data with nested objects"""
+        partial = kwargs.pop('partial', False)
+        instance = self.get_object()
+        serializer = self.get_serializer(instance, data=request.data, partial=partial)
+        serializer.is_valid(raise_exception=True)
+        self.perform_update(serializer)
+
+        if getattr(instance, '_prefetched_objects_cache', None):
+            # If 'prefetch_related' has been applied to a queryset, we need to
+            # forcibly invalidate the prefetch cache on the instance.
+            instance._prefetched_objects_cache = {}
+
+        response_serializer = RoutineListSerializer(instance)
+        return Response(response_serializer.data)
+
+    def partial_update(self, request, *args, **kwargs):
+        kwargs['partial'] = True
+        return self.update(request, *args, **kwargs)
 
     def _get_use_cache(self, request):
         """Get use_cache parameter from request, default to 0 (database)"""
@@ -145,6 +168,54 @@ class RoutineViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     @action(detail=True, methods=['get'])
     def generate_pdf(self, request, slug=None):
         return generate_routine_pdf(slug)
+
+    @action(detail=True, methods=['post'])
+    def duplicate(self, request, slug=None):
+        original_routine = self.get_object()
+        new_name = request.data.get('name')
+        
+        if not new_name:
+            return Response({'error': 'New name is required.'}, status=400)
+            
+        # Check for uniqueness of the new name
+        if Routine.objects.filter(organization=original_routine.organization, name=new_name).exists():
+            return Response({'error': 'A routine with this name already exists.'}, status=400)
+            
+        try:
+            with transaction.atomic():
+                # Create the new routine
+                new_routine = Routine.objects.create(
+                    organization=original_routine.organization,
+                    name=new_name,
+                    department=original_routine.department,
+                    batch=original_routine.batch,
+                    year=original_routine.year,
+                    semester=original_routine.semester,
+                    routine_year=original_routine.routine_year,
+                    effective_from=original_routine.effective_from,
+                    status=Status.objects.get(slug='draft-routine')
+                )
+                
+                # Copy all routine data (slots)
+                original_data = RoutineData.objects.filter(routine=original_routine)
+                for data in original_data:
+                    RoutineData.objects.create(
+                        organization=data.organization,
+                        routine=new_routine,
+                        day_of_week=data.day_of_week,
+                        course=data.course,
+                        teacher=data.teacher,
+                        room=data.room,
+                        time_slot=data.time_slot,
+                        status=data.status,
+                        slot_count=data.slot_count
+                    )
+                
+                # Return the new routine
+                serializer = RoutineListSerializer(new_routine)
+                return Response(serializer.data, status=201)
+        except Exception as e:
+            return Response({'error': str(e)}, status=400)
 
     @action(detail=False, methods=['post'], url_path='upload')
     def upload(self, request):

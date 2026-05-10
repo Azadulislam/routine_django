@@ -9,6 +9,15 @@
         "created_at": "2026-04-08 03:23:57.587423+00:00"
     },
     {
+        "id": "38",
+        "start_time": "09:00:00",
+        "end_time": "09:50:00",
+        "slot_name": "1st",
+        "slug": "1st-city-col-0900-0950",
+        "status": "Available",
+        "created_at": "2026-05-10 18:25:13.117997+00:00"
+    },
+    {
         "id": "2",
         "start_time": "09:50:00",
         "end_time": "10:40:00",
@@ -16,6 +25,15 @@
         "slug": "2nd",
         "status": "Available",
         "created_at": "2026-04-08 03:23:57.606032+00:00"
+    },
+    {
+        "id": "39",
+        "start_time": "09:50:00",
+        "end_time": "10:40:00",
+        "slot_name": "2nd",
+        "slug": "2nd-city-col-0950-1040",
+        "status": "Available",
+        "created_at": "2026-05-10 18:25:13.151109+00:00"
     },
     {
         "id": "3",
@@ -27,6 +45,15 @@
         "created_at": "2026-04-08 03:23:57.615735+00:00"
     },
     {
+        "id": "40",
+        "start_time": "10:40:00",
+        "end_time": "11:30:00",
+        "slot_name": "3rd",
+        "slug": "3rd-city-col-1040-1130",
+        "status": "Available",
+        "created_at": "2026-05-10 18:25:13.192236+00:00"
+    },
+    {
         "id": "4",
         "start_time": "11:30:00",
         "end_time": "11:45:00",
@@ -34,6 +61,15 @@
         "slug": "break",
         "status": "Break",
         "created_at": "2026-04-08 03:23:57.624684+00:00"
+    },
+    {
+        "id": "41",
+        "start_time": "11:30:00",
+        "end_time": "11:45:00",
+        "slot_name": "Break",
+        "slug": "break-city-col-1130-1145",
+        "status": "Break",
+        "created_at": "2026-05-10 18:25:13.236019+00:00"
     },
     {
         "id": "5",
@@ -45,6 +81,15 @@
         "created_at": "2026-04-08 03:23:57.636637+00:00"
     },
     {
+        "id": "42",
+        "start_time": "11:45:00",
+        "end_time": "12:35:00",
+        "slot_name": "4th",
+        "slug": "4th-city-col-1145-1235",
+        "status": "Available",
+        "created_at": "2026-05-10 18:25:13.285866+00:00"
+    },
+    {
         "id": "6",
         "start_time": "12:35:00",
         "end_time": "13:25:00",
@@ -52,6 +97,15 @@
         "slug": "5th",
         "status": "Available",
         "created_at": "2026-04-08 03:23:57.648897+00:00"
+    },
+    {
+        "id": "43",
+        "start_time": "12:35:00",
+        "end_time": "13:25:00",
+        "slot_name": "5th",
+        "slug": "5th-city-col-1235-1325",
+        "status": "Available",
+        "created_at": "2026-05-10 18:25:13.323778+00:00"
     },
     {
         "id": "7",
@@ -63,6 +117,15 @@
         "created_at": "2026-04-08 03:23:57.659294+00:00"
     },
     {
+        "id": "44",
+        "start_time": "13:25:00",
+        "end_time": "14:30:00",
+        "slot_name": "Lunch Break",
+        "slug": "lunch-break-city-col-1325-1430",
+        "status": "Break",
+        "created_at": "2026-05-10 18:25:13.368087+00:00"
+    },
+    {
         "id": "8",
         "start_time": "14:30:00",
         "end_time": "15:20:00",
@@ -70,6 +133,15 @@
         "slug": "6th",
         "status": "Available",
         "created_at": "2026-04-08 03:23:57.670414+00:00"
+    },
+    {
+        "id": "45",
+        "start_time": "14:30:00",
+        "end_time": "15:20:00",
+        "slot_name": "6th",
+        "slug": "6th-city-col-1430-1520",
+        "status": "Available",
+        "created_at": "2026-05-10 18:25:13.418128+00:00"
     },
     {
         "id": "9",
@@ -81,6 +153,15 @@
         "created_at": "2026-04-08 03:23:57.685188+00:00"
     },
     {
+        "id": "46",
+        "start_time": "15:20:00",
+        "end_time": "16:10:00",
+        "slot_name": "7th",
+        "slug": "7th-city-col-1520-1610",
+        "status": "Available",
+        "created_at": "2026-05-10 18:25:13.474257+00:00"
+    },
+    {
         "id": "10",
         "start_time": "16:10:00",
         "end_time": "17:00:00",
@@ -88,6 +169,15 @@
         "slug": "8th",
         "status": "Available",
         "created_at": "2026-04-08 03:23:57.699089+00:00"
+    },
+    {
+        "id": "47",
+        "start_time": "16:10:00",
+        "end_time": "17:00:00",
+        "slot_name": "8th",
+        "slug": "8th-city-col-1610-1700",
+        "status": "Available",
+        "created_at": "2026-05-10 18:25:13.527697+00:00"
     },
     {
         "id": "11",
@@ -99,6 +189,15 @@
         "created_at": "2026-04-08 03:23:57.711643+00:00"
     },
     {
+        "id": "48",
+        "start_time": "17:00:00",
+        "end_time": "17:10:00",
+        "slot_name": "Short Break",
+        "slug": "short-break-city-col-1700-1710",
+        "status": "Break",
+        "created_at": "2026-05-10 18:25:13.587576+00:00"
+    },
+    {
         "id": "12",
         "start_time": "17:10:00",
         "end_time": "18:00:00",
@@ -106,5 +205,14 @@
         "slug": "9th",
         "status": "Available",
         "created_at": "2026-04-08 03:23:57.726408+00:00"
+    },
+    {
+        "id": "49",
+        "start_time": "17:10:00",
+        "end_time": "18:00:00",
+        "slot_name": "9th",
+        "slug": "9th-city-col-1710-1800",
+        "status": "Available",
+        "created_at": "2026-05-10 18:25:13.642819+00:00"
     }
 ]

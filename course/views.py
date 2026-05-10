@@ -22,6 +22,7 @@ class CourseViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
         semester = request.data.get('semester', None)
         timeslot_id = request.data.get('timeslot', None)
         day_of_week = request.data.get('day_of_week')
+        routine_slug = request.data.get('routine_slug', None)
 
         if year is None or semester is None:
             return Response({'error': 'Year and semester parameters are required.'}, status=status.HTTP_400_BAD_REQUEST)
@@ -41,13 +42,17 @@ class CourseViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
         if organization:
             courses = courses.filter(Q(organization=organization) | Q(is_global=True))
 
+        routine_data_filter = Q(
+            time_slot_id=timeslot_id,
+            day_of_week_id=day_of_week,
+            organization=organization,
+            routine__status__slug='draft-routine',
+        )
+        if routine_slug:
+            routine_data_filter &= ~Q(routine__slug=routine_slug)
+
         busy_teacher_ids = set(
-            RoutineData.objects.filter(
-                time_slot_id=timeslot_id,
-                day_of_week_id=day_of_week,
-                organization=organization,
-                routine__status__slug='draft-routine'
-            ).values_list('teacher_id', flat=True)
+            RoutineData.objects.filter(routine_data_filter).values_list('teacher_id', flat=True)
         )
         serializer = CourseSerializer(courses, many=True, context={'timeslot': timeslot_id, 'day_of_week': day_of_week, 'busy_teacher_ids': busy_teacher_ids})
         return Response(serializer.data)

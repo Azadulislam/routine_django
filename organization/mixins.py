@@ -47,30 +47,38 @@ class TenantViewSetMixin:
         has_is_global = hasattr(model, 'is_global')
         has_organization = hasattr(model, 'organization')
 
+        # Only superusers can explicitly set is_global to True
         if (
             has_is_global
-            and 'is_global' in serializer.validated_data
+            and serializer.validated_data.get('is_global') is True
             and not getattr(self.request.user, 'is_superuser', False)
         ):
-            raise PermissionDenied("Only superusers can manage global data.")
+            raise PermissionDenied("Only superusers can create global data.")
         
         organization = getattr(self.request, 'organization', None)
         save_kwargs = {}
         
         if organization and has_organization:
             save_kwargs['organization'] = organization
-            if has_is_global:
+            # If creating for an organization, ensure it's not global unless superuser explicitly allowed it
+            if has_is_global and 'is_global' not in save_kwargs:
                 save_kwargs['is_global'] = False
         
         serializer.save(**save_kwargs)
 
     def perform_update(self, serializer):
-        if (
-            hasattr(serializer.Meta.model, 'is_global')
-            and 'is_global' in serializer.validated_data
-            and not getattr(self.request.user, 'is_superuser', False)
-        ):
-            raise PermissionDenied("Only superusers can manage global data.")
+        model = serializer.Meta.model
+        has_is_global = hasattr(model, 'is_global')
+
+        if has_is_global and not getattr(self.request.user, 'is_superuser', False):
+            # 1. Prevent non-superusers from updating existing global records
+            if getattr(serializer.instance, 'is_global', False):
+                raise PermissionDenied("Only superusers can edit global data.")
+            
+            # 2. Prevent non-superusers from changing a record to global
+            if serializer.validated_data.get('is_global') is True:
+                raise PermissionDenied("Only superusers can promote data to global.")
+
         serializer.save()
 
 

@@ -41,7 +41,7 @@ class Routine(BaseOrganizationModel):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['batch', 'semester', 'year', 'department']
+        ordering = ['-created_at']
         verbose_name = "Routine"
         verbose_name_plural = "Routines"
         constraints = [
@@ -50,10 +50,6 @@ class Routine(BaseOrganizationModel):
         ]
 
     def save(self, *args, **kwargs):
-        # Validate effective_from is a future date
-        if self.effective_from and self.effective_from <= date.today():
-            raise ValidationError({'effective_from': 'Effective date must be a future date.'})
-            
         # If this routine is being published
         if self.status and self.status.slug == 'published-routine':
             try:

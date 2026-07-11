@@ -51,7 +51,7 @@ from django.shortcuts import get_object_or_404 # For cleaner object retrieval
 from .utils import generate_routine_pdf # New import
 from .services.ocr_service import OCRService
 from .services.parser_service import ParserService
-from .services.slot_count_service import SlotCountService
+# from .services.slot_count_service import SlotCountService # Moved inside upload method
 from django.core.files.storage import default_storage
 from django.core.files.base import ContentFile
 
@@ -120,7 +120,7 @@ class RoutineViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
     def _get_timeslots_from_db(self):
         """Get timeslots from database in cache format"""
         timeslots = TimeSlot.objects.select_related('status').all()
-        return [_serialize_timeslot_for_cache(timeslot) for timeslot in timeslots]
+        return [_serialize_timeslot_for_cache(timeslots) for timeslots in timeslots]
 
     @action(detail=False, methods=['get'])
     def days(self, request):
@@ -224,6 +224,7 @@ class RoutineViewSet(TenantViewSetMixin, viewsets.ModelViewSet):
         Supports both images (JPG, PNG) and PDFs.
         Note: PDF processing requires poppler-utils to be installed on the system.
         """
+        from .services.slot_count_service import SlotCountService # Moved import here
         from settings.models import AppSettings
         
         enable_image_processing = AppSettings.get_setting('enable_image_processing', default=True)

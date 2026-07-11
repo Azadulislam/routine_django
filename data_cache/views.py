@@ -1,6 +1,7 @@
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from django.db.models import Q
 from classroom.models import Classroom
 from status.models import Status
 from departments.models import Department
@@ -96,9 +97,14 @@ def _serialize_department_for_cache(department):
         "created_at": department.created_at.isoformat() if department.created_at else None
     }
 
-def _get_departments_from_db():
+def _get_departments_from_db(organization=None):
     """Get departments from database in cache format"""
-    departments = Department.objects.select_related('status').all()
+    query = Q()
+    if organization:
+        query = Q(organization=organization) | Q(is_global=True)
+    else:
+        query = Q(is_global=True)
+    departments = Department.objects.select_related('status').filter(query).all()
     return [_serialize_department_for_cache(dept) for dept in departments]
 
 def _serialize_batch_for_cache(batch):
@@ -116,9 +122,14 @@ def _serialize_batch_for_cache(batch):
         "status": batch.status.title if batch.status else "Active"
     }
 
-def _get_batches_from_db():
+def _get_batches_from_db(organization=None):
     """Get batches from database in cache format"""
-    batches = Batch.objects.select_related('department', 'advisor', 'status').all()
+    query = Q()
+    if organization:
+        query = Q(organization=organization) | Q(is_global=True)
+    else:
+        query = Q(is_global=True)
+    batches = Batch.objects.select_related('department', 'advisor', 'status').filter(query).all()
     return [_serialize_batch_for_cache(batch) for batch in batches]
 
 def _serialize_year_for_cache(year):
@@ -132,9 +143,14 @@ def _serialize_year_for_cache(year):
         "year_name": year.title
     }
 
-def _get_years_from_db():
+def _get_years_from_db(organization=None):
     """Get years from database in cache format"""
-    years = BatchYear.objects.all()
+    query = Q()
+    if organization:
+        query = Q(organization=organization) | Q(is_global=True)
+    else:
+        query = Q(is_global=True)
+    years = BatchYear.objects.filter(query).all()
     return [_serialize_year_for_cache(year) for year in years]
 
 def _serialize_semester_for_cache(semester):
@@ -148,9 +164,14 @@ def _serialize_semester_for_cache(semester):
         "semester_code": semester.code
     }
 
-def _get_semesters_from_db():
+def _get_semesters_from_db(organization=None):
     """Get semesters from database in cache format"""
-    semesters = Semester.objects.all()
+    query = Q()
+    if organization:
+        query = Q(organization=organization) | Q(is_global=True)
+    else:
+        query = Q(is_global=True)
+    semesters = Semester.objects.filter(query).all()
     return [_serialize_semester_for_cache(semester) for semester in semesters]
 
 def _serialize_teacher_for_cache(teacher):
@@ -169,9 +190,12 @@ def _serialize_teacher_for_cache(teacher):
         "status": teacher.status.title if teacher.status else "Active"
     }
 
-def _get_teachers_from_db():
+def _get_teachers_from_db(organization=None):
     """Get teachers from database in cache format"""
-    teachers = Teacher.objects.select_related('department', 'status').all()
+    query = Q()
+    if organization:
+        query = Q(organization=organization)
+    teachers = Teacher.objects.select_related('department', 'status').filter(query).all()
     return [_serialize_teacher_for_cache(teacher) for teacher in teachers]
 
 def _serialize_classroom_for_cache(classroom):
@@ -185,9 +209,14 @@ def _serialize_classroom_for_cache(classroom):
         "status": classroom.status.title if classroom.status else "Available"
     }
 
-def _get_classrooms_from_db():
+def _get_classrooms_from_db(organization=None):
     """Get classrooms from database in cache format"""
-    classrooms = Classroom.objects.select_related('status').all()
+    query = Q()
+    if organization:
+        query = Q(organization=organization) | Q(is_global=True)
+    else:
+        query = Q(is_global=True)
+    classrooms = Classroom.objects.select_related('status').filter(query).all()
     return [_serialize_classroom_for_cache(classroom) for classroom in classrooms]
 
 def _serialize_course_for_cache(course):
@@ -234,9 +263,14 @@ def _serialize_course_for_cache(course):
         "credits": float(course.credit) if course.credit else 0.0
     }
 
-def _get_courses_from_db():
+def _get_courses_from_db(organization=None):
     """Get courses from database in cache format"""
-    courses = Course.objects.prefetch_related('teachers__department__status', 'teachers__status').all()
+    query = Q()
+    if organization:
+        query = Q(organization=organization) | Q(is_global=True)
+    else:
+        query = Q(is_global=True)
+    courses = Course.objects.prefetch_related('teachers__department__status', 'teachers__status').filter(query).all()
     return [_serialize_course_for_cache(course) for course in courses]
 
 def _serialize_day_for_cache(day):
@@ -250,9 +284,14 @@ def _serialize_day_for_cache(day):
         "day_name": day.name
     }
 
-def _get_days_from_db():
+def _get_days_from_db(organization=None):
     """Get days from database in cache format"""
-    days = Day.objects.select_related('status').all()
+    query = Q()
+    if organization:
+        query = Q(organization=organization) | Q(is_global=True)
+    else:
+        query = Q(is_global=True)
+    days = Day.objects.filter(query).all()
     return [_serialize_day_for_cache(day) for day in days]
 
 def _serialize_timeslot_for_cache(timeslot):
@@ -267,9 +306,14 @@ def _serialize_timeslot_for_cache(timeslot):
         "created_at": timeslot.created_at.isoformat() if timeslot.created_at else None
     }
 
-def _get_timeslots_from_db():
+def _get_timeslots_from_db(organization=None):
     """Get timeslots from database in cache format"""
-    timeslots = TimeSlot.objects.select_related('status').all()
+    query = Q(is_active=True)
+    if organization:
+        query &= (Q(organization=organization) | Q(is_global=True))
+    else:
+        query &= Q(is_global=True)
+    timeslots = TimeSlot.objects.select_related('status').filter(query).all()
     return [_serialize_timeslot_for_cache(timeslot) for timeslot in timeslots]
     
 @api_view(['GET'])
@@ -287,9 +331,8 @@ def form_data(request):
             "batches": _read_cache_file('batches.json'),
             "years": _read_cache_file('batch_year.json'),
             "semesters": _read_cache_file('semesters.json'),
-            # "courses": _read_cache_file('courses.json'),
-            # "days": _read_cache_file('days.json'),
-            # "timeslots": _read_cache_file('timeslots.json'),
+            "days": _read_cache_file('days.json'),
+            "timeslots": _read_cache_file('timeslots.json'),
         }
     else:
         # Read from database
@@ -300,9 +343,8 @@ def form_data(request):
             "batches": _get_batches_from_db(),
             "years": _get_years_from_db(),
             "semesters": _get_semesters_from_db(),
-            # "courses": _get_courses_from_db(),
-            # "days": _get_days_from_db(),
-            # "timeslots": _get_timeslots_from_db(),
+            "days": _get_days_from_db(),
+            "timeslots": _get_timeslots_from_db(),
         }
         
     enable_image_processing = AppSettings.get_setting('enable_image_processing', default=True)

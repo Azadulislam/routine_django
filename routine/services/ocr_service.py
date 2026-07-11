@@ -1,4 +1,4 @@
-import pytesseract
+# import pytesseract
 from PIL import Image
 import os
 from django.conf import settings

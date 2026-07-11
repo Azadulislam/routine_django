@@ -624,7 +624,7 @@
         "year": 2,
         "semester": 1,
         "created_at": "2026-04-08T03:24:06.949447Z",
-        "updated_at": "2026-04-08T03:24:06.949447Z"
+        "updated_at": "2026-05-21T17:06:49.906918Z"
     },
     {
         "id": 30,
@@ -1727,25 +1727,25 @@
         "updated_at": "2026-04-08T03:24:07.081481Z"
     },
     {
-        "id": 31,
-        "name": "Mathematics-V",
-        "code": "Math 3101",
-        "slug": "math-3101-mathematics-v",
-        "credit": "1.00",
-        "credit_hours": "1.0",
+        "id": 38,
+        "name": "Course 1 for TI",
+        "code": "TI-C1",
+        "slug": "ti-c1-course-1-for-ti",
+        "credit": "3.00",
+        "credit_hours": "3.0",
         "teachers": [
             {
-                "teacher_id": 2,
-                "first_name": "Jane",
-                "last_name": "Smith",
-                "name": "Jane Smith",
-                "code": "JS002",
-                "slug": "jane-smith-js002",
+                "teacher_id": 23,
+                "first_name": "Teacher3",
+                "last_name": "OrgTI",
+                "name": "Teacher3 OrgTI",
+                "code": "TTI3",
+                "slug": "teacher3-orgti-tti3",
                 "department": {
-                    "department_id": 2,
-                    "department_name": "Civil Engineering",
-                    "slug": "civil-engineering",
-                    "department_code": "CE",
+                    "department_id": 8,
+                    "department_name": "TI Computer Science",
+                    "slug": "ti-computer-science",
+                    "department_code": "TI-COM1",
                     "head_teacher": null,
                     "status": {
                         "id": 4,
@@ -1756,11 +1756,49 @@
                         "is_global": true,
                         "organization": null
                     },
-                    "created_at": "2026-04-08T03:23:59.008308Z"
+                    "created_at": "2026-05-07T11:58:22.378353Z"
                 },
-                "email": "jane.smith@example.com",
-                "phone": "987-654-3210",
-                "hire_date": "2021-09-01",
+                "email": "teacher3.ti@example.com",
+                "phone": "555-100-1002",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            },
+            {
+                "teacher_id": 24,
+                "first_name": "Teacher4",
+                "last_name": "OrgTI",
+                "name": "Teacher4 OrgTI",
+                "code": "TTI4",
+                "slug": "teacher4-orgti-tti4",
+                "department": {
+                    "department_id": 8,
+                    "department_name": "TI Computer Science",
+                    "slug": "ti-computer-science",
+                    "department_code": "TI-COM1",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:22.378353Z"
+                },
+                "email": "teacher4.ti@example.com",
+                "phone": "555-100-1003",
+                "hire_date": null,
                 "status": {
                     "id": 1,
                     "title": "Active",
@@ -1773,24 +1811,6 @@
                 "availability": "Not Applicable"
             }
         ],
-        "status": "Not Applicable",
-        "course_name": "Mathematics-V",
-        "course_code": "Math 3101",
-        "credits": "1.0",
-        "department": null,
-        "year": null,
-        "semester": null,
-        "created_at": "2026-04-08T03:24:07.042390Z",
-        "updated_at": "2026-04-10T22:11:08.787899Z"
-    },
-    {
-        "id": 38,
-        "name": "Course 1 for TI",
-        "code": "TI-C1",
-        "slug": "ti-c1-course-1-for-ti",
-        "credit": "3.00",
-        "credit_hours": "3.0",
-        "teachers": [],
         "status": "Not Applicable",
         "course_name": "Course 1 for TI",
         "course_code": "TI-C1",
@@ -1808,7 +1828,84 @@
         "slug": "ti-c2-course-2-for-ti",
         "credit": "3.50",
         "credit_hours": "3.0",
-        "teachers": [],
+        "teachers": [
+            {
+                "teacher_id": 21,
+                "first_name": "Teacher1",
+                "last_name": "OrgTI",
+                "name": "Teacher1 OrgTI",
+                "code": "TTI1",
+                "slug": "teacher1-orgti-tti1",
+                "department": {
+                    "department_id": 8,
+                    "department_name": "TI Computer Science",
+                    "slug": "ti-computer-science",
+                    "department_code": "TI-COM1",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:22.378353Z"
+                },
+                "email": "teacher1.ti@example.com",
+                "phone": "555-100-1000",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            },
+            {
+                "teacher_id": 22,
+                "first_name": "Teacher2",
+                "last_name": "OrgTI",
+                "name": "Teacher2 OrgTI",
+                "code": "TTI2",
+                "slug": "teacher2-orgti-tti2",
+                "department": {
+                    "department_id": 9,
+                    "department_name": "TI Electrical Engineering",
+                    "slug": "ti-electrical-engineering",
+                    "department_code": "TI-ELE2",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:22.389670Z"
+                },
+                "email": "teacher2.ti@example.com",
+                "phone": "555-100-1001",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable",
         "course_name": "Course 2 for TI",
         "course_code": "TI-C2",
@@ -1826,7 +1923,84 @@
         "slug": "ti-c3-course-3-for-ti",
         "credit": "3.50",
         "credit_hours": "3.0",
-        "teachers": [],
+        "teachers": [
+            {
+                "teacher_id": 21,
+                "first_name": "Teacher1",
+                "last_name": "OrgTI",
+                "name": "Teacher1 OrgTI",
+                "code": "TTI1",
+                "slug": "teacher1-orgti-tti1",
+                "department": {
+                    "department_id": 8,
+                    "department_name": "TI Computer Science",
+                    "slug": "ti-computer-science",
+                    "department_code": "TI-COM1",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:22.378353Z"
+                },
+                "email": "teacher1.ti@example.com",
+                "phone": "555-100-1000",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            },
+            {
+                "teacher_id": 22,
+                "first_name": "Teacher2",
+                "last_name": "OrgTI",
+                "name": "Teacher2 OrgTI",
+                "code": "TTI2",
+                "slug": "teacher2-orgti-tti2",
+                "department": {
+                    "department_id": 9,
+                    "department_name": "TI Electrical Engineering",
+                    "slug": "ti-electrical-engineering",
+                    "department_code": "TI-ELE2",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:22.389670Z"
+                },
+                "email": "teacher2.ti@example.com",
+                "phone": "555-100-1001",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable",
         "course_name": "Course 3 for TI",
         "course_code": "TI-C3",
@@ -1844,7 +2018,84 @@
         "slug": "ti-c4-course-4-for-ti",
         "credit": "3.00",
         "credit_hours": "4.0",
-        "teachers": [],
+        "teachers": [
+            {
+                "teacher_id": 21,
+                "first_name": "Teacher1",
+                "last_name": "OrgTI",
+                "name": "Teacher1 OrgTI",
+                "code": "TTI1",
+                "slug": "teacher1-orgti-tti1",
+                "department": {
+                    "department_id": 8,
+                    "department_name": "TI Computer Science",
+                    "slug": "ti-computer-science",
+                    "department_code": "TI-COM1",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:22.378353Z"
+                },
+                "email": "teacher1.ti@example.com",
+                "phone": "555-100-1000",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            },
+            {
+                "teacher_id": 24,
+                "first_name": "Teacher4",
+                "last_name": "OrgTI",
+                "name": "Teacher4 OrgTI",
+                "code": "TTI4",
+                "slug": "teacher4-orgti-tti4",
+                "department": {
+                    "department_id": 8,
+                    "department_name": "TI Computer Science",
+                    "slug": "ti-computer-science",
+                    "department_code": "TI-COM1",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:22.378353Z"
+                },
+                "email": "teacher4.ti@example.com",
+                "phone": "555-100-1003",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable",
         "course_name": "Course 4 for TI",
         "course_code": "TI-C4",
@@ -1862,7 +2113,84 @@
         "slug": "ti-c5-course-5-for-ti",
         "credit": "3.50",
         "credit_hours": "4.0",
-        "teachers": [],
+        "teachers": [
+            {
+                "teacher_id": 21,
+                "first_name": "Teacher1",
+                "last_name": "OrgTI",
+                "name": "Teacher1 OrgTI",
+                "code": "TTI1",
+                "slug": "teacher1-orgti-tti1",
+                "department": {
+                    "department_id": 8,
+                    "department_name": "TI Computer Science",
+                    "slug": "ti-computer-science",
+                    "department_code": "TI-COM1",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:22.378353Z"
+                },
+                "email": "teacher1.ti@example.com",
+                "phone": "555-100-1000",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            },
+            {
+                "teacher_id": 23,
+                "first_name": "Teacher3",
+                "last_name": "OrgTI",
+                "name": "Teacher3 OrgTI",
+                "code": "TTI3",
+                "slug": "teacher3-orgti-tti3",
+                "department": {
+                    "department_id": 8,
+                    "department_name": "TI Computer Science",
+                    "slug": "ti-computer-science",
+                    "department_code": "TI-COM1",
+                    "head_teacher": null,
+                    "status": {
+                        "id": 4,
+                        "title": "Active",
+                        "slug": "active-department",
+                        "type": "department",
+                        "description": "",
+                        "is_global": true,
+                        "organization": null
+                    },
+                    "created_at": "2026-05-07T11:58:22.378353Z"
+                },
+                "email": "teacher3.ti@example.com",
+                "phone": "555-100-1002",
+                "hire_date": null,
+                "status": {
+                    "id": 1,
+                    "title": "Active",
+                    "slug": "active-teacher",
+                    "type": "teacher",
+                    "description": "",
+                    "is_global": true,
+                    "organization": null
+                },
+                "availability": "Not Applicable"
+            }
+        ],
         "status": "Not Applicable",
         "course_name": "Course 5 for TI",
         "course_code": "TI-C5",
